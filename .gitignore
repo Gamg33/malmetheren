@@ -52,3 +52,7 @@ eula.txt
 secrets/
 *.pem
 *.key
+
+### Generated landmark templates (rebuild with tools/landmarks/build.py; CI uploads them) ###
+pack/datapacks/livingworld_landmarks/data/
+__pycache__/

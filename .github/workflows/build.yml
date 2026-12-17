@@ -28,3 +28,22 @@ jobs:
         with:
           name: test-reports
           path: game/build/reports/tests/
+
+  landmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install pillow numpy
+      - name: Validate and test landmark generators
+        run: python3 tools/landmarks/test_landmarks.py
+      - name: Build landmark datapack
+        run: python3 tools/landmarks/build.py
+      - name: Upload landmark datapack
+        uses: actions/upload-artifact@v4
+        with:
+          name: landmark-datapack
+          path: pack/datapacks/livingworld_landmarks/
