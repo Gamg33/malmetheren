@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17",
+  "platform": {
+    "minecraft": "1.21.1",
+    "loader": "neoforge",
+    "loaderVersion": "21.1.268",
+    "java": "21"
+  },
+  "notes": "Nothing here is verified yet. Versions come from the Aeronautics 1.3.3 source tree; release jars, hashes and the jars' own neoforge.mods.toml must be checked before any entry moves to 'verified'. See docs/compatibility/COMPATIBILITY_REGISTER.md.",
+  "mods": [
+    {
+      "id": "create-aeronautics",
+      "name": "Create Aeronautics",
+      "modId": "aeronautics_bundled",
+      "version": "1.3.3+mc1.21.1",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "status": "candidate-unverified",
+      "license": "Code MIT; assets All Rights Reserved (upstream LICENSE.md)",
+      "sha512": null,
+      "source": {
+        "project": "https://modrinth.com/mod/create-aeronautics",
+        "modrinthProjectId": "oWaK0Q19",
+        "sourceRepo": "https://github.com/Creators-of-Aeronautics/Simulated-Project",
+        "sourceCommit": "1080f2a98658bd4444586c5b8fd2d7776eadb4ab",
+        "downloadUrl": null
+      },
+      "evidence": "gradle.properties at sourceCommit: mod_version=1.3.3. The published jar is built from aeronautics-bundled, which appears to carry the simulated, aeronautics and offroad mods. Confirm by opening the jar.",
+      "dependencies": [
+        { "id": "create", "range": "[6.0.10,)" },
+        { "id": "sable", "range": "[2.0.0,3.0.0)" }
+      ]
+    },
+    {
+      "id": "create",
+      "name": "Create",
+      "modId": "create",
+      "version": "6.0.10",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "status": "candidate-unverified",
+      "license": "MIT (code, per upstream repo; verify against jar)",
+      "sha512": null,
+      "source": {
+        "project": "https://modrinth.com/mod/create",
+        "mavenCoordinate": "com.simibubi.create:create-1.21.1:6.0.10-280",
+        "downloadUrl": null
+      },
+      "evidence": "Aeronautics 1.3.3 builds against create_version=6.0.10-280 and declares create >= 6.0.10.",
+      "dependencies": []
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "modId": "sable",
+      "version": "2.0.4",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "status": "candidate-unverified",
+      "license": "UNKNOWN, check upstream before distribution",
+      "sha512": null,
+      "source": {
+        "project": "https://modrinth.com/mod/sable",
+        "mavenCoordinate": "dev.ryanhcode.sable:sable-neoforge-1.21.1:2.0.4-37",
+        "downloadUrl": null
+      },
+      "evidence": "Aeronautics 1.3.3 builds against sable_version=2.0.4-37 and declares sable [2.0.0,3.0.0). Aeronautics excludes foundry.veil from Sable and compiles against Veil 4.3.2; whether Veil must be installed separately is open.",
+      "dependencies": []
+    }
+  ]
+}

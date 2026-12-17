@@ -1,0 +1,54 @@
+### Gradle ###
+.gradle/
+build/
+!game/gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IDEs ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+.run/
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+!**/src/**/bin/
+.DS_Store
+
+### Minecraft / NeoForge dev ###
+run/
+run-*/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+logs/
+crash-reports/
+
+### Never commit: binaries, live worlds, backups, secrets, player data ###
+*.jar
+!game/gradle/wrapper/gradle-wrapper.jar
+mods/
+/staging/
+/backups/
+*.mca
+level.dat
+level.dat_old
+playerdata/
+usercache.json
+ops.json
+whitelist.json
+banned-*.json
+server.properties
+eula.txt
+.env
+*.env
+secrets/
+*.pem
+*.key
