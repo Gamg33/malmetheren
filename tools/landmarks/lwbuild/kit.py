@@ -528,3 +528,74 @@ def rope_bridge(s, a, b, deck="spruce_slab[type=bottom]", rope="spruce_fence", s
         for w in (-1, 2):
             px, pz = (x, z + w) if horiz else (x + w, z)
             s.set(px, y + 1, pz, rope if i % 4 else "spruce_log[axis=y]")
+
+
+# ---------------------------------------------------------------- fortification helpers
+def curtain_wall(s, a, b, y, h, block, thick=3, walk="stone_bricks", crenel=None, inner_side=None):
+    """Thick wall between a=(x,z) and b=(x,z) (axis aligned), with a wall-walk and crenellations."""
+    (ax, az), (bx, bz) = a, b
+    crenel = crenel or block
+    horiz = az == bz
+    for i in range(min(ax, bx) if horiz else min(az, bz), (max(ax, bx) if horiz else max(az, bz)) + 1):
+        for t in range(thick):
+            x, z = (i, az + t) if horiz else (ax + t, i)
+            for yy in range(y, y + h):
+                put(s, x, yy, z, block)
+            if t not in (0, thick - 1):
+                put(s, x, y + h - 1, z, walk)
+        for t in (0, thick - 1):
+            x, z = (i, az + t) if horiz else (ax + t, i)
+            if i % 2 == 0:
+                put(s, x, y + h, z, crenel)
+
+
+def square_tower(s, x0, z0, size, y, h, block, roof=None, roof_block=None, crenel=None, floors=(), window=None):
+    x1, z1 = x0 + size - 1, z0 + size - 1
+    for yy in range(y, y + h):
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                if x in (x0, x1) or z in (z0, z1):
+                    put(s, x, yy, z, block)
+                else:
+                    s.set(x, yy, z, "air")
+    for fy in floors:
+        for x in range(x0 + 1, x1):
+            for z in range(z0 + 1, z1):
+                s.set(x, fy, z, "spruce_planks")
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            if not (x in (x0, x1) or z in (z0, z1)):
+                s.set(x, y + h - 1, z, "stone_bricks")
+    if crenel:
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                if (x in (x0, x1) or z in (z0, z1)) and (x + z) % 2 == 0:
+                    put(s, x, y + h, z, crenel)
+    if roof:
+        from .shapes import spire
+        spire(s, (x0 + x1) // 2, (z0 + z1) // 2, size // 2, y + h, roof, roof_block, height_per_ring=2)
+    if window:
+        for yy in range(y + 3, y + h - 2, 5):
+            for x, z in (((x0 + x1) // 2, z1), ((x0 + x1) // 2, z0), (x0, (z0 + z1) // 2), (x1, (z0 + z1) // 2)):
+                s.set(x, yy, z, window)
+                s.set(x, yy + 1, z, window)
+
+
+def brazier(s, x, y, z, base="polished_blackstone_bricks", fire="campfire[lit=true]"):
+    s.set(x, y, z, base)
+    s.set(x, y + 1, z, "polished_blackstone_wall")
+    s.set(x, y + 2, z, fire)
+
+
+def cannon(s, x, y, z, facing="south", barrel="polished_blackstone", wood="spruce"):
+    """Vanilla stand-in for a manual cannon: wheeled carriage and a 4-long barrel."""
+    d = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[facing]
+    side = (d[1], d[0])
+    for k in (-1, 1):
+        s.set(x + side[0] * k, y, z + side[1] * k, "grindstone[face=wall,facing=" +
+              {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}[(side[0] * k, side[1] * k)] + "]")
+    s.set(x, y, z, f"{wood}_planks")
+    s.set(x - d[0], y, z - d[1], f"{wood}_slab[type=bottom]")
+    for i in range(0, 4):
+        s.set(x + d[0] * i, y + 1, z + d[1] * i, barrel if i < 3 else "coal_block")
+    s.set(x - d[0], y + 1, z - d[1], "iron_block")
