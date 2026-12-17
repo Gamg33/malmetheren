@@ -73,6 +73,11 @@ class SiteTests(unittest.TestCase):
                     x, y, z = b["pos"]
                     self.assertTrue(0 <= x < s.sx and 0 <= y < s.sy and 0 <= z < s.sz)
 
+    def test_no_dead_code_in_sites(self):
+        for name in SITES:
+            src = open(os.path.join(HERE, "sites", f"{name}.py")).read()
+            self.assertNotIn("if False", src, name)
+
     def test_deterministic(self):
         mod = importlib.import_module(f"sites.{SITES[0]}")
         self.assertEqual(nbt.dumps(mod.build().to_nbt()), nbt.dumps(mod.build().to_nbt()))

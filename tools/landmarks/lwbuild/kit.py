@@ -276,3 +276,180 @@ def lava_pool(s, x0, z0, x1, z1, y, rim="blackstone"):
         for z in range(z0, z1 + 1):
             s.set(x, y, z, "lava")
             s.set(x, y - 1, z, rim)
+
+
+# ---------------------------------------------------------------- nature / ruins helpers
+def leaf_blob(s, rng, cx, cy, cz, r, leaves, vines=0.0, ry=None):
+    ry = ry or max(2, r * 2 // 3)
+    for dx in range(-r, r + 1):
+        for dz in range(-r, r + 1):
+            for dy in range(-ry, ry + 1):
+                d = (dx / r) ** 2 + (dz / r) ** 2 + (dy / ry) ** 2
+                if d <= 1 - rng.random() * 0.25 and s.get(cx + dx, cy + dy, cz + dz) is None:
+                    if s.inside(cx + dx, cy + dy, cz + dz):
+                        s.set(cx + dx, cy + dy, cz + dz, leaves)
+    if vines:
+        for dx in range(-r, r + 1):
+            for dz in range(-r, r + 1):
+                if rng.random() < vines:
+                    # find leaf bottom
+                    for dy in range(-ry, ry + 1):
+                        p = (cx + dx, cy + dy, cz + dz)
+                        if s.get(*p) is not None and s.name_at(*p).endswith("leaves"):
+                            n = rng.randint(1, 5)
+                            for k in range(1, n + 1):
+                                q = (p[0], p[1] - k, p[2])
+                                if not (s.inside(*q) and s.get(*q) is None):
+                                    break
+                                berries = "true" if rng.random() < 0.2 else "false"
+                                last = k == n or not s.inside(q[0], q[1] - 1, q[2]) or s.get(q[0], q[1] - 1, q[2])
+                                s.set(*q, f"cave_vines[berries={berries}]" if last else
+                                      f"cave_vines_plant[berries={berries}]")
+                            break
+
+
+def giant_tree(s, rng, cx, y0, cz, r=4, h=28, log="dark_oak_log", wood="dark_oak_wood",
+               leaves="oak_leaves[persistent=true]", canopy=10, vines=0.15, hollow_door=None):
+    """Huge tree: tapered round trunk, radiating roots, branches and a layered canopy.
+    hollow_door=(facing) carves an entrance chamber in the trunk base."""
+    import math as _m
+    for y in range(y0, y0 + h):
+        rr = r - (y - y0) * r / (h * 1.4)
+        for dx in range(-r - 1, r + 2):
+            for dz in range(-r - 1, r + 2):
+                if dx * dx + dz * dz <= rr * rr + 0.5:
+                    s.set(cx + dx, y, cz + dz, wood)
+    # roots
+    for k in range(8):
+        a = k * _m.pi / 4 + rng.uniform(-0.2, 0.2)
+        L = r + rng.randint(4, 8)
+        for i in range(r - 1, L):
+            x = int(round(cx + _m.cos(a) * i))
+            z = int(round(cz + _m.sin(a) * i))
+            yy = y0 + max(0, (L - i) // 3)
+            for y in range(y0 - 1, yy + 1):
+                if s.inside(x, y, z):
+                    s.set(x, y, z, wood)
+    # branches and canopy
+    top = y0 + h
+    leaf_blob(s, rng, cx, top + 2, cz, canopy, leaves, vines=vines, ry=canopy // 2)
+    for k in range(5):
+        a = k * 2 * _m.pi / 5 + rng.uniform(-0.3, 0.3)
+        L = canopy - 2
+        by = top - rng.randint(2, 8)
+        for i in range(L):
+            x = int(round(cx + _m.cos(a) * i))
+            z = int(round(cz + _m.sin(a) * i))
+            y = by + i // 2
+            if s.inside(x, y, z):
+                s.set(x, y, z, wood)
+        ex = int(round(cx + _m.cos(a) * L))
+        ez = int(round(cz + _m.sin(a) * L))
+        leaf_blob(s, rng, ex, by + L // 2 + 1, ez, max(4, canopy // 2), leaves, vines=vines, ry=3)
+    if hollow_door:
+        dx, dz = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[hollow_door]
+        for y in range(y0, y0 + 6):
+            for ox in range(-(r - 2), r - 1):
+                for oz in range(-(r - 2), r - 1):
+                    s.set(cx + ox, y, cz + oz, "air")
+        for i in range(r - 2, r + 2):
+            for w in (-1, 0, 1):
+                for y in range(y0, y0 + 4 - (1 if abs(w) == 1 else 0)):
+                    x = cx + dx * i + (w if dz else 0)
+                    z = cz + dz * i + (w if dx else 0)
+                    s.set(x, y, z, "air")
+        s.set(cx, y0 + 5, cz, "lantern[hanging=true]")
+    return top
+
+
+def arch_wall(s, x0, x1, y, z, h, block, opening=True, axis="x", depth=1):
+    """Wall from x0..x1 (or along z if axis='z') with a round-headed arch opening in the middle."""
+    import math as _m
+    w = x1 - x0
+    c = (x0 + x1) / 2
+    half = max(1, (w - 2) / 2)
+    for a in range(x0, x1 + 1):
+        for yy in range(y, y + h):
+            inside = False
+            if opening:
+                dx = abs(a - c)
+                spring = y + h - 1 - half
+                if dx <= half - 0.5:
+                    if yy < spring or (yy - spring) ** 2 + dx * dx <= (half) ** 2:
+                        inside = True
+            for d in range(depth):
+                p = (a, yy, z + d) if axis == "x" else (z + d, yy, a)
+                if inside:
+                    s.set(*p, "air")
+                else:
+                    put(s, *p, block)
+
+
+def knight_statue(s, x, y, z, facing="south", stone="stone_bricks", moss="mossy_stone_bricks",
+                  sword="iron_block"):
+    """Kneeling knight resting both hands on a planted sword (about 7 wide, 11 tall)."""
+    f = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[facing]
+    side = (f[1], f[0])  # perpendicular
+
+    def P(a, up, fw):  # a = sideways, fw = forward
+        return (x + side[0] * a + f[0] * fw, y + up, z + side[1] * a + f[1] * fw)
+    # kneeling legs: one knee forward, one foot back
+    for up in range(0, 3):
+        for a in (-2, -1):
+            s.set(*P(a, up, -1), moss if up == 0 else stone)
+    for a in (1, 2):
+        for fw in (0, 1, 2):
+            s.set(*P(a, 0, fw), stone)
+        s.set(*P(a, 1, 1), stone)
+        s.set(*P(a, 2, 0), stone)
+    # torso
+    for up in range(3, 7):
+        for a in range(-2, 3):
+            for fw in (-1, 0):
+                s.set(*P(a, up, fw), moss if (a + up) % 4 == 0 else stone)
+    # pauldrons and arms reaching forward to the hilt
+    for a in (-3, 3):
+        s.set(*P(a, 6, 0), "polished_andesite")
+        s.set(*P(a, 5, 0), stone)
+        s.set(*P(a, 5, 1), stone)
+    for a in (-2, -1, 1, 2):
+        s.set(*P(a, 5, 2), stone)
+    # head (helmet) with visor slit
+    for up in (7, 8, 9):
+        for a in (-1, 0, 1):
+            for fw in (-1, 0):
+                s.set(*P(a, up, fw), "polished_andesite")
+    s.set(*P(0, 8, 0), "polished_blackstone")
+    s.set(*P(0, 10, -1), "polished_andesite_slab[type=bottom]")
+    # sword planted in front
+    for up in range(0, 5):
+        s.set(*P(0, up, 3), sword)
+    for a in (-1, 0, 1):
+        s.set(*P(a, 5, 3), "gold_block")
+    s.set(*P(0, 6, 3), "stripped_dark_oak_log[axis=y]")
+
+
+def stone_bridge(s, x0, x1, z, y_deck, width, axis, block, water_y, arches=2, rail="stone_brick_wall"):
+    """Arched stone bridge along `axis` from x0..x1 (or z), deck at y_deck, `width` wide starting at z."""
+    L = x1 - x0 + 1
+    span = L // arches
+    for a in range(x0, x1 + 1):
+        k = (a - x0) % span
+        c = span / 2
+        rr = span / 2 - 1.5
+        for w in range(width):
+            for yy in range(water_y - 2, y_deck + 1):
+                dx = abs(k - c + 0.5)
+                arch_top = water_y + max(0.0, rr * rr - dx * dx) ** 0.5
+                hollow = dx < rr and yy <= arch_top and yy >= water_y - 2 and w not in ()
+                p = (a, yy, z + w) if axis == "x" else (z + w, yy, a)
+                if hollow and yy < y_deck - 0:
+                    if s.get(*p) is None or s.name_at(*p) not in ("water",):
+                        s.set(*p, "air" if yy > water_y else "water")
+                else:
+                    put(s, *p, block)
+        for w in (-1, width):
+            p = (a, y_deck + 1, z + w) if axis == "x" else (z + w, y_deck + 1, a)
+            s.set(*p, rail)
+            p2 = (a, y_deck, z + w) if axis == "x" else (z + w, y_deck, a)
+            put(s, *p2, block)
