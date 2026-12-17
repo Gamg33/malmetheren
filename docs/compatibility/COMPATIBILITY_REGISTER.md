@@ -13,6 +13,12 @@ Machine-readable copy: `pack/manifest/mods.lock.json`. Last updated 2026-12-17.
 | Veil | `veil` | 4.3.2? | open question | Aeronautics compiles against Veil 4.3.2 and excludes it from Sable's transitive deps. Unknown whether players must install it separately or Sable bundles it. | unknown |
 | Flywheel / Ponder | | 1.0.6 / 1.0.81 | open question | Normally bundled inside Create 6; confirm from the Create jar | |
 
+## Combat and magic (P0-03, not in the pack lock yet)
+
+| Mod | mod id | Version | Status | Evidence | License |
+|---|---|---|---|---|---|
+| Iron's Spells 'n Spellbooks | `irons_spellbooks` | 1.21.1-3.16.4 (branch `1.21` @ c636928, 2026-12-15) | candidate-unverified | Source read for ADR 0004; spell defaults extracted to `livingworld_irons_catalog/spells.json`. Release jar, hash and its dependencies (GeckoLib 4.7.5.1, Curios 9.5.1, player-animator 2.0.1, irons_lib 2.1.0) not yet resolved. Built against NeoForge 21.1.228. | All Rights Reserved; addon use of code allowed, assets may not be reused |
+
 ## How an entry becomes verified
 1. Download the exact file from Modrinth or CurseForge; record URL, file id, sha512.
 2. Open the jar: read `META-INF/neoforge.mods.toml` and `META-INF/jarjar/metadata.json`; record declared dependency ranges and bundled jars.

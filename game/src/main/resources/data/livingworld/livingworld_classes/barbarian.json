@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "id": "barbarian",
+  "name": "Barbarian",
+  "playable_slice": false,
+  "summary": "Bruiser who feeds on the fight: Rage builds as blows land and is spent on raw power.",
+  "resource": "rage",
+  "attributes": [
+    "strength",
+    "constitution"
+  ],
+  "base_stats": {
+    "max_health_bonus": 6,
+    "max_mana": 0,
+    "armor_training": "medium"
+  },
+  "scroll_schools": [],
+  "specializations": [
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "role": "skirmisher",
+      "description": "Grows deadlier as health drops."
+    },
+    {
+      "id": "totem",
+      "name": "Totem",
+      "role": "defender",
+      "description": "Calls ancestral spirits to guard the party."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "thick_hide",
+      "name": "Thick Hide",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "defense": 1,
+        "offense": 2
+      },
+      "description": "+6 max health. Taking damage builds Rage, and high Rage makes your swings hit harder."
+    },
+    {
+      "id": "cleave",
+      "name": "Cleave",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 0
+      },
+      "cooldown_s": 3,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Heavy overhead swing that builds Rage."
+    },
+    {
+      "id": "rage",
+      "name": "Rage",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 30
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "offense": 2,
+        "defense": 2
+      },
+      "description": "Enter a rage: 20% more damage and 20% less damage taken while Rage lasts (drains 5/s)."
+    },
+    {
+      "id": "challenge_roar",
+      "name": "Challenge Roar",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 15
+      },
+      "cooldown_s": 16,
+      "budget": {
+        "control": 1,
+        "defense": 1
+      },
+      "description": "Taunt and slow nearby enemies."
+    },
+    {
+      "id": "earthshaker_leap",
+      "name": "Earthshaker Leap",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 40
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "mobility": 2,
+        "control": 2,
+        "offense": 2
+      },
+      "description": "Leap to a location and slam, knocking enemies up."
+    },
+    {
+      "id": "frenzy",
+      "name": "Frenzy",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "berserker",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 0
+      },
+      "cooldown_s": 0,
+      "budget": {
+        "offense": 4
+      },
+      "description": "Passive: attack speed rises as your health falls (up to +40%)."
+    },
+    {
+      "id": "bloodrush",
+      "name": "Bloodrush",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "berserker",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 25
+      },
+      "cooldown_s": 10,
+      "budget": {
+        "offense": 3,
+        "mobility": 2
+      },
+      "description": "Charge through enemies, healing 2 health per enemy hit."
+    },
+    {
+      "id": "undying_fury",
+      "name": "Undying Fury",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "berserker",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 100
+      },
+      "cooldown_s": 180,
+      "budget": {
+        "offense": 5,
+        "defense": 3
+      },
+      "description": "For 6 seconds you cannot die; afterwards heal 25% of the damage you dealt."
+    },
+    {
+      "id": "spirit_totem",
+      "name": "Spirit Totem",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "totem",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 30
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "support": 2,
+        "defense": 2
+      },
+      "description": "Plant a totem: allies within 6 blocks take 10% less damage for 10 seconds."
+    },
+    {
+      "id": "bear_spirit",
+      "name": "Bear Spirit",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "totem",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:summon_polar_bear",
+      "cost": {
+        "resource": "rage",
+        "amount": 40
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 2,
+        "defense": 2,
+        "support": 1
+      },
+      "description": "Summon a spirit bear that fights beside you for 60 seconds."
+    },
+    {
+      "id": "ancestral_storm",
+      "name": "Ancestral Storm",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "totem",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "rage",
+        "amount": 100
+      },
+      "cooldown_s": 120,
+      "budget": {
+        "offense": 3,
+        "control": 2,
+        "support": 2,
+        "defense": 1
+      },
+      "description": "Your totem calls lightning on nearby enemies for 10 seconds and shields allies beside it."
+    }
+  ]
+}

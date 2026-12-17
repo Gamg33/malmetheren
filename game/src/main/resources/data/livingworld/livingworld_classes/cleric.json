@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "id": "cleric",
+  "name": "Cleric",
+  "playable_slice": true,
+  "summary": "Devoted healer and warder who keeps the party standing and burns the undead.",
+  "resource": "mana",
+  "attributes": [
+    "wisdom"
+  ],
+  "base_stats": {
+    "max_health_bonus": 2,
+    "max_mana": 110,
+    "armor_training": "medium"
+  },
+  "scroll_schools": [
+    "holy",
+    "nature"
+  ],
+  "specializations": [
+    {
+      "id": "dawn",
+      "name": "Dawn",
+      "role": "support",
+      "description": "Radiant damage that heals as it burns."
+    },
+    {
+      "id": "sanctuary",
+      "name": "Sanctuary",
+      "role": "support",
+      "description": "Wards, barriers and sustained group healing."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "devotion",
+      "name": "Devotion",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "support": 2,
+        "offense": 1
+      },
+      "description": "Healing an ally grants Devotion stacks (max 3), each increasing your healing and radiant damage by 5%."
+    },
+    {
+      "id": "guiding_light",
+      "name": "Guiding Light",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:guiding_bolt",
+      "cost": {
+        "resource": "mana",
+        "amount": 6
+      },
+      "cooldown_s": 2,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Radiant bolt; the target glows and takes slightly more damage from allies."
+    },
+    {
+      "id": "mending_word",
+      "name": "Mending Word",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:blessing_of_life",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 8,
+      "budget": {
+        "support": 4
+      },
+      "description": "Heal a targeted ally."
+    },
+    {
+      "id": "purify",
+      "name": "Purify",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:cleanse",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "support": 1,
+        "utility": 1
+      },
+      "description": "Remove harmful effects from yourself and nearby allies."
+    },
+    {
+      "id": "ward_circle",
+      "name": "Ward Circle",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:healing_circle",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 25,
+      "budget": {
+        "support": 4,
+        "defense": 1,
+        "offense": 1
+      },
+      "description": "Consecrate the ground: allies inside heal over time and enemies inside are seared."
+    },
+    {
+      "id": "radiant_pulse",
+      "name": "Radiant Pulse",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "dawn",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:sunbeam",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 16,
+      "budget": {
+        "offense": 3,
+        "support": 1
+      },
+      "description": "A column of light that burns enemies; undead take double damage."
+    },
+    {
+      "id": "dawn_wisp",
+      "name": "Dawn Wisp",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "dawn",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:wisp",
+      "cost": {
+        "resource": "mana",
+        "amount": 14
+      },
+      "cooldown_s": 4,
+      "budget": {
+        "offense": 4,
+        "support": 1
+      },
+      "description": "Homing wisp; kills grant a small heal to the lowest-health ally nearby."
+    },
+    {
+      "id": "dawnbreak",
+      "name": "Dawnbreak",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "dawn",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 70
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 4,
+        "support": 4
+      },
+      "description": "Telegraphed 2-second channel ending in a radiant burst that damages enemies and heals allies."
+    },
+    {
+      "id": "fortify",
+      "name": "Fortify",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "sanctuary",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:fortify",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 60,
+      "budget": {
+        "defense": 2,
+        "support": 2
+      },
+      "description": "Grant absorption to allies around you."
+    },
+    {
+      "id": "cloud_of_renewal",
+      "name": "Cloud of Renewal",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "sanctuary",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:cloud_of_regeneration",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 35,
+      "concentration": true,
+      "budget": {
+        "support": 4,
+        "offense": 1
+      },
+      "description": "Channel a healing cloud that also sears undead. Concentration."
+    },
+    {
+      "id": "sanctuary_dome",
+      "name": "Sanctuary",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "sanctuary",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 80
+      },
+      "cooldown_s": 150,
+      "budget": {
+        "defense": 3,
+        "support": 4,
+        "offense": 1
+      },
+      "description": "An 8-block dome for 6 seconds; allies inside take 30% less damage and ignore knockback; enemies inside burn."
+    }
+  ]
+}

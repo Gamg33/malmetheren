@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "ranger",
+  "name": "Ranger",
+  "playable_slice": false,
+  "summary": "Wilderness hunter: marks prey, scouts ahead and controls fights from range.",
+  "resource": "focus",
+  "attributes": [
+    "dexterity",
+    "wisdom"
+  ],
+  "base_stats": {
+    "max_health_bonus": 2,
+    "max_mana": 0,
+    "armor_training": "medium"
+  },
+  "scroll_schools": [],
+  "specializations": [
+    {
+      "id": "beast",
+      "name": "Beast",
+      "role": "striker",
+      "description": "Fights alongside an animal companion."
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "role": "controller",
+      "description": "Snares and arrow storms that hold ground."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "quarry_sense",
+      "name": "Quarry Sense",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "offense": 2,
+        "utility": 1
+      },
+      "description": "Marked targets glow; you deal 10% more bow damage to them. Ranged hits build Focus."
+    },
+    {
+      "id": "mark_quarry",
+      "name": "Mark Quarry",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 0
+      },
+      "cooldown_s": 6,
+      "budget": {
+        "offense": 1,
+        "utility": 1
+      },
+      "description": "Mark a target for 15 seconds."
+    },
+    {
+      "id": "volley",
+      "name": "Volley",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:arrow_volley",
+      "cost": {
+        "resource": "focus",
+        "amount": 40
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "offense": 3,
+        "control": 1
+      },
+      "description": "A rain of arrows on an area."
+    },
+    {
+      "id": "tracking",
+      "name": "Tracking",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 20
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "utility": 2
+      },
+      "description": "Reveal creatures within 48 blocks for 10 seconds (mobs only, never players)."
+    },
+    {
+      "id": "piercing_shot",
+      "name": "Piercing Shot",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:magic_arrow",
+      "cost": {
+        "resource": "focus",
+        "amount": 50
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "offense": 5,
+        "utility": 1
+      },
+      "description": "An arrow that pierces through every enemy in a line."
+    },
+    {
+      "id": "animal_companion",
+      "name": "Animal Companion",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "beast",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 0
+      },
+      "cooldown_s": 60,
+      "budget": {
+        "offense": 2,
+        "defense": 1,
+        "support": 1
+      },
+      "description": "Call a persistent wolf companion that follows commands."
+    },
+    {
+      "id": "coordinated_hunt",
+      "name": "Coordinated Hunt",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "beast",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 30
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "offense": 4,
+        "control": 1
+      },
+      "description": "Your companion pounces on your marked target and pins it."
+    },
+    {
+      "id": "alphas_call",
+      "name": "Alpha's Call",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "beast",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 80
+      },
+      "cooldown_s": 120,
+      "budget": {
+        "offense": 5,
+        "support": 2,
+        "control": 1
+      },
+      "description": "Summon a pack for 15 seconds; your companion becomes an alpha."
+    },
+    {
+      "id": "snare_shot",
+      "name": "Snare Shot",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "warden",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 30
+      },
+      "cooldown_s": 15,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 3,
+        "offense": 1
+      },
+      "description": "An arrow that roots its target."
+    },
+    {
+      "id": "evasive_roll",
+      "name": "Evasive Roll",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "warden",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 20
+      },
+      "cooldown_s": 8,
+      "budget": {
+        "mobility": 3,
+        "offense": 2
+      },
+      "description": "Roll away and fire a quick shot."
+    },
+    {
+      "id": "arrow_storm",
+      "name": "Arrow Storm",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "warden",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "focus",
+        "amount": 100
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 5,
+        "control": 3
+      },
+      "description": "For 4 seconds arrows rain on a large area, slowing everything inside."
+    }
+  ]
+}

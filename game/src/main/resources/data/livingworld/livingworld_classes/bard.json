@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "id": "bard",
+  "name": "Bard",
+  "playable_slice": false,
+  "summary": "Battlefield conductor who buffs the party and disrupts foes through rhythm.",
+  "resource": "mana",
+  "attributes": [
+    "charisma"
+  ],
+  "base_stats": {
+    "max_health_bonus": 0,
+    "max_mana": 100,
+    "armor_training": "light"
+  },
+  "scroll_schools": [
+    "evocation",
+    "holy"
+  ],
+  "specializations": [
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "role": "support",
+      "description": "Battle songs from the front line."
+    },
+    {
+      "id": "lore",
+      "name": "Lore",
+      "role": "controller",
+      "description": "Words that weaken, silence and confuse."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "rhythm",
+      "name": "Rhythm",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "utility": 1,
+        "support": 2
+      },
+      "description": "Casting a different ability than your last builds Rhythm (max 3); each stack speeds party cooldown recovery by 3%."
+    },
+    {
+      "id": "discord_note",
+      "name": "Discord Note",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 1.5,
+      "budget": {
+        "offense": 2
+      },
+      "description": "A jarring note that damages and briefly slows."
+    },
+    {
+      "id": "rally_ward",
+      "name": "Rally Ward",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 28
+      },
+      "cooldown_s": 18,
+      "budget": {
+        "support": 3,
+        "defense": 1
+      },
+      "description": "Allies within 8 blocks take 20% less damage for 5 seconds."
+    },
+    {
+      "id": "lullaby",
+      "name": "Lullaby",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:slow",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 30,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 1,
+        "offense": 1
+      },
+      "description": "A dissonant lullaby: enemies in an area are slowed and take light damage."
+    },
+    {
+      "id": "anthem_of_haste",
+      "name": "Anthem of Haste",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:haste",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 45,
+      "budget": {
+        "support": 5,
+        "mobility": 1
+      },
+      "description": "Grant Haste and speed to nearby allies."
+    },
+    {
+      "id": "battle_hymn",
+      "name": "Battle Hymn",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "vanguard",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 25,
+      "budget": {
+        "offense": 2,
+        "support": 2
+      },
+      "description": "Allies within 8 blocks deal 10% more melee damage for 8 seconds."
+    },
+    {
+      "id": "spectral_hammer",
+      "name": "Spectral Hammer",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "vanguard",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:spectral_hammer",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 6,
+      "budget": {
+        "offense": 4,
+        "control": 1
+      },
+      "description": "Summon a spectral hammer strike."
+    },
+    {
+      "id": "crescendo",
+      "name": "Crescendo",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "vanguard",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 180,
+      "budget": {
+        "support": 6,
+        "offense": 2
+      },
+      "description": "For 10 seconds party cooldowns recover 50% faster and allies deal 15% more damage."
+    },
+    {
+      "id": "cutting_words",
+      "name": "Cutting Words",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "lore",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "control": 3,
+        "offense": 1
+      },
+      "description": "A psychic jab: the target takes light damage and deals 30% less damage for 5 seconds."
+    },
+    {
+      "id": "mirror_double",
+      "name": "Mirror Double",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "lore",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:scapegoat",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 45,
+      "budget": {
+        "defense": 1,
+        "control": 2,
+        "utility": 1,
+        "offense": 1
+      },
+      "description": "Conjure a decoy that draws enemy attention and bursts when destroyed."
+    },
+    {
+      "id": "song_of_unmaking",
+      "name": "Song of Unmaking",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "lore",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 120,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 5,
+        "utility": 1,
+        "offense": 2
+      },
+      "description": "A discordant blast: damage, silence enemies within 10 blocks for 4 seconds and strip their buffs."
+    }
+  ]
+}

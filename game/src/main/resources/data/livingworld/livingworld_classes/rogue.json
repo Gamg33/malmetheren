@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "id": "rogue",
+  "name": "Rogue",
+  "playable_slice": true,
+  "summary": "Scout and burst striker who builds Combo with quick hits and cashes it in with finishers.",
+  "resource": "combo",
+  "attributes": [
+    "dexterity"
+  ],
+  "base_stats": {
+    "max_health_bonus": 0,
+    "max_mana": 0,
+    "armor_training": "light"
+  },
+  "scroll_schools": [],
+  "specializations": [
+    {
+      "id": "shadow",
+      "name": "Shadow",
+      "role": "striker",
+      "description": "Vanishes, reappears behind the target and ends fights quickly."
+    },
+    {
+      "id": "saboteur",
+      "name": "Saboteur",
+      "role": "controller",
+      "description": "Traps, acids and charges; disarms dungeon mechanisms."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "flanking_instinct",
+      "name": "Flanking Instinct",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "offense": 3
+      },
+      "description": "25% more damage against enemies that are not targeting you."
+    },
+    {
+      "id": "quick_cut",
+      "name": "Quick Cut",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 0
+      },
+      "cooldown_s": 1.5,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Fast strike that builds 1 Combo."
+    },
+    {
+      "id": "eviscerate",
+      "name": "Eviscerate",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 1
+      },
+      "cooldown_s": 6,
+      "budget": {
+        "offense": 4
+      },
+      "description": "Finisher: spends all Combo (1 to 5); damage scales per point."
+    },
+    {
+      "id": "smoke_veil",
+      "name": "Smoke Veil",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 1
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "defense": 1,
+        "utility": 1
+      },
+      "description": "Smoke cloud: enemies inside lose track of you and allies."
+    },
+    {
+      "id": "shadowstep",
+      "name": "Shadowstep",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 2
+      },
+      "cooldown_s": 16,
+      "tags": [
+        "teleport"
+      ],
+      "budget": {
+        "offense": 3,
+        "mobility": 3
+      },
+      "description": "Step behind a target within 10 blocks; your next hit is critical. Blocked where teleporting is restricted."
+    },
+    {
+      "id": "vanish",
+      "name": "Vanish",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "shadow",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 2
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "defense": 2,
+        "mobility": 1,
+        "utility": 1
+      },
+      "description": "Become invisible for 4 seconds; attacking breaks it."
+    },
+    {
+      "id": "shadow_slash",
+      "name": "Shadow Slash",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "shadow",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:shadow_slash",
+      "cost": {
+        "resource": "combo",
+        "amount": 3
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "offense": 5
+      },
+      "description": "A sweeping blade of shadow."
+    },
+    {
+      "id": "death_mark",
+      "name": "Death Mark",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "shadow",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 5
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 7,
+        "utility": 1
+      },
+      "description": "Mark a target for 8 seconds; 30% of the damage you dealt to it repeats when the mark ends."
+    },
+    {
+      "id": "snare_kit",
+      "name": "Snare Kit",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "saboteur",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 1
+      },
+      "cooldown_s": 15,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 2,
+        "utility": 2
+      },
+      "description": "Place a snare that roots the first enemy for 3 seconds. Also lets you disarm dungeon traps."
+    },
+    {
+      "id": "acid_flask",
+      "name": "Acid Flask",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "saboteur",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:acid_orb",
+      "cost": {
+        "resource": "combo",
+        "amount": 2
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "control": 2,
+        "offense": 3
+      },
+      "description": "Acid that shreds armor."
+    },
+    {
+      "id": "sabotage_charge",
+      "name": "Sabotage Charge",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "saboteur",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "combo",
+        "amount": 5
+      },
+      "cooldown_s": 75,
+      "budget": {
+        "offense": 5,
+        "control": 3
+      },
+      "description": "Sticky charge: after 3 seconds it deals heavy damage and stuns. Double damage to constructs. Never breaks blocks."
+    }
+  ]
+}

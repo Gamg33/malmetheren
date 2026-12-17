@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "monk",
+  "name": "Monk",
+  "playable_slice": false,
+  "summary": "Unarmored martial artist with the best mobility, using a few Ki points for decisive moves.",
+  "resource": "ki",
+  "attributes": [
+    "dexterity",
+    "wisdom"
+  ],
+  "base_stats": {
+    "max_health_bonus": 2,
+    "max_mana": 0,
+    "armor_training": "none"
+  },
+  "scroll_schools": [],
+  "specializations": [
+    {
+      "id": "wind",
+      "name": "Wind",
+      "role": "skirmisher",
+      "description": "Gusts and lightning-fast movement."
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "role": "defender",
+      "description": "An unbreakable body and crushing fists."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "unarmored_defense",
+      "name": "Unarmored Defense",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "defense": 2,
+        "mobility": 1
+      },
+      "description": "Without chest armor you gain armor and speed. Ki recovers 1 point every 6 seconds."
+    },
+    {
+      "id": "flurry",
+      "name": "Flurry",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 0
+      },
+      "cooldown_s": 2,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Three quick strikes."
+    },
+    {
+      "id": "dash_strike",
+      "name": "Dash Strike",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 1
+      },
+      "cooldown_s": 8,
+      "budget": {
+        "offense": 2,
+        "mobility": 2
+      },
+      "description": "Dash 8 blocks, striking enemies along the line."
+    },
+    {
+      "id": "deflect",
+      "name": "Deflect",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 1
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "defense": 2
+      },
+      "description": "Reflect projectiles for 1.5 seconds."
+    },
+    {
+      "id": "stunning_palm",
+      "name": "Stunning Palm",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 2
+      },
+      "cooldown_s": 20,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 4,
+        "offense": 2
+      },
+      "description": "Stagger a target for 2 seconds (shorter on bosses)."
+    },
+    {
+      "id": "gale_step",
+      "name": "Gale Step",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "wind",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:gust",
+      "cost": {
+        "resource": "ki",
+        "amount": 1
+      },
+      "cooldown_s": 10,
+      "budget": {
+        "control": 2,
+        "mobility": 2
+      },
+      "description": "A gust that knocks enemies back while you leap away."
+    },
+    {
+      "id": "thunder_step",
+      "name": "Thunder Step",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "wind",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:thunder_step",
+      "cost": {
+        "resource": "ki",
+        "amount": 2
+      },
+      "cooldown_s": 10,
+      "tags": [
+        "teleport"
+      ],
+      "budget": {
+        "mobility": 3,
+        "offense": 2
+      },
+      "description": "Blink in a crack of thunder. Blocked where teleporting is restricted."
+    },
+    {
+      "id": "eye_of_the_storm",
+      "name": "Eye of the Storm",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "wind",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 4
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 4,
+        "control": 3,
+        "mobility": 1
+      },
+      "description": "Whirlwind for 5 seconds that pulls and lifts nearby enemies."
+    },
+    {
+      "id": "iron_body",
+      "name": "Iron Body",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "iron",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 1
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "defense": 2,
+        "offense": 2
+      },
+      "description": "For 4 seconds take 30% less damage; hits taken restore Ki and empower your next strike."
+    },
+    {
+      "id": "shattering_fist",
+      "name": "Shattering Fist",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "iron",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 2
+      },
+      "cooldown_s": 14,
+      "budget": {
+        "offense": 4,
+        "control": 1
+      },
+      "description": "A blow that breaks armor."
+    },
+    {
+      "id": "thousand_fists",
+      "name": "Thousand Fists",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "iron",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "ki",
+        "amount": 4
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 5,
+        "defense": 3
+      },
+      "description": "Rooted 3-second barrage; immune to knockback and taking 20% less damage."
+    }
+  ]
+}

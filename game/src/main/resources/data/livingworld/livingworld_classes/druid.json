@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "druid",
+  "name": "Druid",
+  "playable_slice": false,
+  "summary": "Keeper of the wilds who shapes terrain, roots enemies and heals through growth.",
+  "resource": "mana",
+  "attributes": [
+    "wisdom"
+  ],
+  "base_stats": {
+    "max_health_bonus": 2,
+    "max_mana": 110,
+    "armor_training": "medium"
+  },
+  "scroll_schools": [
+    "nature",
+    "ice"
+  ],
+  "specializations": [
+    {
+      "id": "grove",
+      "name": "Grove",
+      "role": "support",
+      "description": "Living healing and growth."
+    },
+    {
+      "id": "wild",
+      "name": "Wild",
+      "role": "skirmisher",
+      "description": "Venom, climbing and beast forms."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "natures_bond",
+      "name": "Nature's Bond",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "utility": 1,
+        "support": 1,
+        "defense": 1
+      },
+      "description": "Standing on natural blocks increases mana regeneration by 25%."
+    },
+    {
+      "id": "thorn_shot",
+      "name": "Thorn Shot",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 1.2,
+      "budget": {
+        "offense": 2
+      },
+      "description": "A thorn projectile that briefly slows."
+    },
+    {
+      "id": "entangle",
+      "name": "Entangle",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:root",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 20,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 3,
+        "offense": 1
+      },
+      "description": "Thorny roots hold a target in place and wound it. Bosses are slowed instead."
+    },
+    {
+      "id": "barkskin",
+      "name": "Barkskin",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:oakskin",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 45,
+      "budget": {
+        "defense": 2
+      },
+      "description": "Bark armor reduces damage taken."
+    },
+    {
+      "id": "earthquake",
+      "name": "Earthquake",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:earthquake",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "control": 3,
+        "offense": 3
+      },
+      "description": "The ground shakes, damaging and slowing enemies. No terrain damage."
+    },
+    {
+      "id": "regeneration",
+      "name": "Regeneration",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "grove",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 18
+      },
+      "cooldown_s": 10,
+      "budget": {
+        "support": 4
+      },
+      "description": "Heal-over-time on an ally."
+    },
+    {
+      "id": "spore_garden",
+      "name": "Spore Garden",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "grove",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 25,
+      "budget": {
+        "support": 4,
+        "offense": 1
+      },
+      "description": "Plant pods that heal allies who pop them and burst thorns at enemies."
+    },
+    {
+      "id": "heart_of_the_grove",
+      "name": "Heart of the Grove",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "grove",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 70
+      },
+      "cooldown_s": 150,
+      "budget": {
+        "support": 5,
+        "control": 3
+      },
+      "description": "Raise a grove for 10 seconds: allies inside regenerate; enemies at the edge are rooted."
+    },
+    {
+      "id": "spider_aspect",
+      "name": "Spider Aspect",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "wild",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:spider_aspect",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 60,
+      "budget": {
+        "mobility": 2,
+        "offense": 2
+      },
+      "description": "Climb walls and poison with melee hits."
+    },
+    {
+      "id": "poison_splash",
+      "name": "Poison Splash",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "wild",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:poison_splash",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 14,
+      "budget": {
+        "offense": 4,
+        "control": 1
+      },
+      "description": "A burst of poison on an area."
+    },
+    {
+      "id": "wild_shape",
+      "name": "Wild Shape",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "wild",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 120,
+      "budget": {
+        "offense": 4,
+        "defense": 2,
+        "mobility": 2
+      },
+      "description": "Take a beast form for 20 seconds. Feasibility spike required."
+    }
+  ]
+}

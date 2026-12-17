@@ -76,6 +76,9 @@ dependencies {
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Class-system tests read JSON through Gson. Minecraft 1.21.1 ships Gson 2.10.1, but the unit-test classpath
+    // does not see it, so declare the same version explicitly.
+    testImplementation 'com.google.code.gson:gson:2.10.1'
 
     // Create / Sable / Aeronautics are NOT compile dependencies yet (ADR 0003).
     // They are pinned in pack/manifest/mods.lock.json and checked at runtime by /livingworld diagnostics.
@@ -83,6 +86,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // Pass -Dlivingworld.writeReport=true to regenerate the class reports in docs/ from class data.
+    systemProperty 'livingworld.writeReport', System.getProperty('livingworld.writeReport', 'false')
+    inputs.dir('src/main/resources/data')
+    inputs.file('../docs/balancing/CLASS_BUDGET_REPORT.md')
+    inputs.file('../docs/design/CLASS_KITS.md')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
