@@ -24,6 +24,17 @@ class Palette:
         return self.items[-1][0]
 
 
+def full_block_of(stair):
+    """Full block matching a stairs block, e.g. deepslate_tile_stairs -> deepslate_tiles."""
+    from .structure import _states
+    base = stair.split("[")[0].replace("_stairs", "")
+    for cand in (base, base + "s", base + "_planks", base.replace("brick", "bricks"),
+                 base.replace("tile", "tiles"), base + "_block"):
+        if cand in _states():
+            return cand
+    raise ValueError(f"no full block for {stair}")
+
+
 def put(s, x, y, z, b):
     s.set(x, y, z, b.pick() if isinstance(b, Palette) else b)
 
@@ -78,7 +89,7 @@ def gable_roof(s, x0, z0, x1, z1, y, stair, ridge="x", overhang=1, gable=None, s
     else:
         a0, a1 = x0 - overhang, x1 + overhang
         b0, b1 = z0 - overhang, z1 + overhang
-    solid = solid or stair.replace("_stairs", "s").replace("brick_s", "bricks").replace("tile_s", "tiles")
+    solid = solid or full_block_of(stair)
     i = 0
     while a0 + i <= a1 - i:
         lo, hi = a0 + i, a1 - i
