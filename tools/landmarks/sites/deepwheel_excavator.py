@@ -6,7 +6,7 @@ maintenance walkway. Vanilla stand-ins only: players are meant to build the work
 system on the drill pad. Quarry opens toward the south-west.
 """
 from lwbuild.kit import gear, ore_cart, rock_mass, trestle, tree, value_noise
-from lwbuild.shapes import Palette, banner, fill, gable_roof, lamp_post, new_rng, put, stair_flight, circle_points
+from lwbuild.shapes import Palette, banner, fill, gable_roof, lamp_post, new_rng, stair_flight, circle_points
 from lwbuild.structure import Structure
 
 META = {"id": "deepwheel_excavator", "concept": "07", "name": "Deepwheel Excavator", "region": "ironspine",

@@ -6,7 +6,7 @@ glowing with ember light. Towers with red banners and braziers. Front faces sout
 The interior beyond the vault door is Chamber of the Ember (concept 18), a separate template.
 """
 from lwbuild.kit import brazier, curtain_wall, square_tower, value_noise
-from lwbuild.shapes import Palette, banner, circle_points, fill, new_rng, put, scatter, spire, stair_flight
+from lwbuild.shapes import Palette, banner, circle_points, fill, new_rng, put, spire, stair_flight
 from lwbuild.structure import Structure
 
 META = {"id": "sovereign_vault", "concept": "17", "name": "The Sovereign Vault", "region": "ashen_reach",

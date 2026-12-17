@@ -75,7 +75,8 @@ class SiteTests(unittest.TestCase):
 
     def test_no_dead_code_in_sites(self):
         for name in SITES:
-            src = open(os.path.join(HERE, "sites", f"{name}.py")).read()
+            with open(os.path.join(HERE, "sites", f"{name}.py")) as fh:
+                src = fh.read()
             self.assertNotIn("if False", src, name)
 
     def test_deterministic(self):

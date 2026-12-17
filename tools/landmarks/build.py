@@ -29,11 +29,16 @@ def write_pack_meta():
         f.write("\n")
 
 
+def auto_scale(s):
+    """Keep big sites readable without huge images: ~8 px/block for small builds, down to 3."""
+    return max(3, min(8, round(600 / max(s.sx, s.sz))))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sites", nargs="*", default=SITES)
     ap.add_argument("--preview", help="directory for PNG previews")
-    ap.add_argument("--scale", type=int, default=8)
+    ap.add_argument("--scale", type=int, default=0, help="pixels per block; 0 = pick from the site's size")
     ap.add_argument("--no-nbt", action="store_true")
     a = ap.parse_args()
     write_pack_meta()
@@ -53,10 +58,11 @@ def main():
             from lwbuild import render
             os.makedirs(a.preview, exist_ok=True)
             cut = getattr(mod, "PREVIEW_CUT", None)
-            render.contact_sheet(s, os.path.join(a.preview, f"{name}.png"), scale=a.scale, cut_y=cut)
+            scale = a.scale or auto_scale(s)
+            render.contact_sheet(s, os.path.join(a.preview, f"{name}.png"), scale=scale, cut_y=cut)
             for extra_name, kw in getattr(mod, "EXTRA_VIEWS", {}).items():
                 kw = dict(kw)
-                sc = kw.pop("scale", a.scale)
+                sc = kw.pop("scale", scale)
                 render.autocrop(render.render(s, scale=sc, **kw)).save(
                     os.path.join(a.preview, f"{name}_{extra_name}.png"))
             msg += f", preview {time.time() - t:.1f}s"

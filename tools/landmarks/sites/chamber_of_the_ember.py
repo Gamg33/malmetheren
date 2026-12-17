@@ -7,7 +7,7 @@ an oculus, and a safe entrance stair from the south. Enclosed interior; the boss
 ember pickup are mod logic.
 """
 from lwbuild.shapes import Palette, banner, circle_points, new_rng, put
-from lwbuild.kit import arch_wall, brazier
+from lwbuild.kit import brazier
 from lwbuild.structure import Structure
 
 META = {"id": "chamber_of_the_ember", "concept": "18", "name": "Chamber of the Ember", "region": "ashen_reach",

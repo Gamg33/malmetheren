@@ -4,7 +4,7 @@ Timber-framed guild hall on a raised stone plinth, bell tower on the east side, 
 with stalls and a contract board in front, guild quarters upstairs.
 Front faces south (+z).
 """
-from lwbuild.shapes import (Palette, awning_stall, banner, door, double_door, fill, gable_roof, hanging_lantern,
+from lwbuild.shapes import (Palette, awning_stall, banner, double_door, fill, gable_roof, hanging_lantern,
                             lamp_post, new_rng, put, scatter, spire, stair_flight, timber_walls, walls, window)
 from lwbuild.structure import Structure
 

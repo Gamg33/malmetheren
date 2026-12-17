@@ -6,7 +6,7 @@ arched corridor of sealed stacks (behind iron bars), a gear mechanism, and an es
 small ruined entrance on the surface. Solid rock block with the archive carved inside.
 """
 from lwbuild.kit import arch_wall, gear
-from lwbuild.shapes import Palette, banner, circle_points, fill, hanging_lantern, new_rng, put
+from lwbuild.shapes import Palette, banner, circle_points, hanging_lantern, new_rng, put
 from lwbuild.structure import Structure
 
 META = {"id": "lantern_archive", "concept": "10", "name": "The Lantern Archive", "region": "verdant_march",

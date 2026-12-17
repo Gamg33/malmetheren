@@ -30,3 +30,11 @@ cannot run a Minecraft client to look at the results.
 - Detail level is a first pass (shape, palette, rooms, props), below a hand-built showpiece.
 - Block entities with data (banner patterns, signs, armour-stand equipment) use the 1.21.1 formats as we
   understand them; verify in game (see tests/scenarios/LANDMARKS-placement.md).
+
+## Addendum (atlas 05-24)
+- Small and medium sites write explicit air above ground level inside their volume, so `/place` clears
+  terrain and trees. Very large or open sites (19, 20, 23, 24) and the floating 14 do not, to keep the
+  templates small; they expect flattened or open ground.
+- Mod-only effects are drawn with vanilla stand-ins that cannot trigger behaviour: rift and portal
+  surfaces are stained glass (never nether portal blocks), cannons are blackstone and grindstone props,
+  automatic tower sites are capped with dispensers that hold nothing, and airships are decorative.

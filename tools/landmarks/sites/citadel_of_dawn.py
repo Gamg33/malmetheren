@@ -172,19 +172,16 @@ def build():
     for x in range(a0 + 6, a1, 12):
         if not 78 <= x <= 100:
             banner(s, x, G + WH - 3, b1 + 3, "blue", "south", BLUE)
-    # artillery bastions: corners and mid-walls, each with two cannons
-    for cx, cz in ((a0 + 1, b0 + 1), (a1 + 1, b0 + 1), (a0 + 1, b1 + 1), (a1 + 1, b1 + 1),
-                   (a0 + 1, 56), (a1 + 1, 56)):
-        if (cx, cz) == (a1 + 1, b0 + 1):
-            continue   # the sky pier tower stands near this corner
-        top = round_tower(s, cx, cz, 5, G, WH + 6, stone, windows=True) if cz == 56 else None
-        if top is None:
-            square_tower(s, cx - 5, cz - 5, 11, G, WH + 4, stone, crenel="stone_brick_wall",
-                         floors=(G + WH - 1,))
-            y = G + WH + 3
-            cannon(s, cx, y, cz + 2, facing="south" if cz > 50 else "north")
-            cannon(s, cx + (2 if cx > 90 else -2), y, cz, facing="east" if cx > 90 else "west")
-            brazier(s, cx - 3, y, cz - 3, base="stone_bricks")
+    # artillery bastions on three corners (the sky pier stands at the fourth), each with two cannons
+    for cx, cz in ((a0 + 1, b0 + 1), (a0 + 1, b1 + 1), (a1 + 1, b1 + 1)):
+        square_tower(s, cx - 5, cz - 5, 11, G, WH + 4, stone, crenel="stone_brick_wall", floors=(G + WH - 1,))
+        y = G + WH + 3
+        cannon(s, cx, y, cz + 2, facing="south" if cz > 50 else "north")
+        cannon(s, cx + (2 if cx > 90 else -2), y, cz, facing="east" if cx > 90 else "west")
+        brazier(s, cx - 3, y, cz - 3, base="stone_bricks")
+    # roofed watch towers halfway along the east and west walls
+    for cx in (a0 + 1, a1 + 1):
+        round_tower(s, cx, 56, 5, G, WH + 6, stone)
     # mid-wall gun platforms on the north and south walls
     for x in (46, 132):
         for z, f in ((b0, "north"), (b1, "south")):
