@@ -3,4 +3,6 @@ SITES = ["wayfarer_hall", "war_room", "greenwheel_farmstead", "emberwatch_outpos
          "ironspine_mine_gate", "buried_foundry",
          "deepwheel_excavator", "cinderforge_hall",
          "rootwoven_shrine", "lantern_archive", "stonebridge_exchange",
-         "barrow_of_oaths"]
+         "barrow_of_oaths", "saltwind_skyport",
+         "skybreak_monastery", "frostwatch_observatory",
+         "wreck_of_starling"]

@@ -453,3 +453,78 @@ def stone_bridge(s, x0, x1, z, y_deck, width, axis, block, water_y, arches=2, ra
             s.set(*p, rail)
             p2 = (a, y_deck, z + w) if axis == "x" else (z + w, y_deck, a)
             put(s, *p2, block)
+
+
+# ---------------------------------------------------------------- sky / aviation helpers
+def floating_island(s, rng, cx, cz, top, r, depth, rock=None, soil="dirt", grass="grass_block", noise=None):
+    """Island with a flat grassy top at y=top-1 and a tapering rocky underside `depth` deep."""
+    import math as _m
+    for dx in range(-r - 2, r + 3):
+        for dz in range(-r - 2, r + 3):
+            d = _m.hypot(dx, dz)
+            jitter = (noise(cx + dx, cz + dz) - 0.5) * 3 if noise else rng.uniform(-0.6, 0.6)
+            rr = r + jitter
+            if d > rr:
+                continue
+            frac = d / max(rr, 1)
+            hole = int(depth * (1 - frac ** 1.6)) + 1
+            for k in range(hole):
+                y = top - 1 - k
+                if not s.inside(cx + dx, y, cz + dz):
+                    continue
+                if k == 0:
+                    b = grass
+                elif k < 3:
+                    b = soil
+                else:
+                    b = rock
+                put(s, cx + dx, y, cz + dz, b)
+
+
+def ellipsoid(s, cx, cy, cz, rx, ry, rz, block, hollow=False, shell=1.0):
+    for dx in range(-rx, rx + 1):
+        for dy in range(-ry, ry + 1):
+            for dz in range(-rz, rz + 1):
+                d = (dx / rx) ** 2 + (dy / ry) ** 2 + (dz / rz) ** 2
+                if d <= 1:
+                    if hollow:
+                        inner = (dx / max(rx - shell, 1)) ** 2 + (dy / max(ry - shell, 1)) ** 2 + \
+                                (dz / max(rz - shell, 1)) ** 2
+                        if inner <= 1:
+                            continue
+                    if s.inside(cx + dx, cy + dy, cz + dz):
+                        put(s, cx + dx, cy + dy, cz + dz, block)
+
+
+def dome(s, cx, cy, cz, r, block, slit=None):
+    """Hemisphere shell; slit=('x' or 'z', width, block) cuts an observatory slot."""
+    for dx in range(-r, r + 1):
+        for dy in range(0, r + 1):
+            for dz in range(-r, r + 1):
+                d = (dx * dx + dy * dy + dz * dz) ** 0.5
+                if r - 1 <= d <= r + 0.3:
+                    b = block
+                    if slit and abs(dx if slit[0] == "x" else dz) <= slit[1] // 2 and (dz if slit[0] == "x" else dx) >= 0:
+                        b = slit[2]
+                    put(s, cx + dx, cy + dy, cz + dz, b)
+
+
+def rope_bridge(s, a, b, deck="spruce_slab[type=bottom]", rope="spruce_fence", sag=2):
+    """Plank bridge with fence railings between points a=(x,y,z) and b=(x,y,z), sagging in the middle."""
+    import math as _m
+    (x0, y0, z0), (x1, y1, z1) = a, b
+    n = max(abs(x1 - x0), abs(z1 - z0))
+    if n == 0:
+        return
+    for i in range(n + 1):
+        t = i / n
+        x = round(x0 + (x1 - x0) * t)
+        z = round(z0 + (z1 - z0) * t)
+        y = round(y0 + (y1 - y0) * t - sag * _m.sin(_m.pi * t))
+        horiz = abs(x1 - x0) >= abs(z1 - z0)
+        for w in (0, 1):
+            px, pz = (x, z + w) if horiz else (x + w, z)
+            s.set(px, y, pz, deck)
+        for w in (-1, 2):
+            px, pz = (x, z + w) if horiz else (x + w, z)
+            s.set(px, y + 1, pz, rope if i % 4 else "spruce_log[axis=y]")

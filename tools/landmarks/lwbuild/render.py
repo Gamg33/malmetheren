@@ -285,7 +285,7 @@ def render(struct, rot=0, scale=10, cut_y=None, background=(34, 38, 46), margin=
         V = cam.project_vec(Vw)
         key_u = (round(U[0], 3), round(U[1], 3))
         key_v = (round(V[0], 3), round(V[1], 3))
-        tint = _tint_for(tex) if tinted else None
+        tint = _tint_for(tex) if tinted and not any(k in tex for k in ("cherry", "azalea", "pale")) else None
         alpha = 0.8 if bname == "water" else 1.0
         arr, mnx, mny, s_, t_ = _sprite(tex, tuple(uv), key_u, key_v, SHADE[fd], tint, alpha)
         if arr is None:
