@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "wizard",
+  "name": "Wizard",
+  "playable_slice": true,
+  "summary": "Scholar of the arcane with the largest mana pool, strong cantrips and the best area control.",
+  "resource": "mana",
+  "attributes": [
+    "intelligence"
+  ],
+  "base_stats": {
+    "max_health_bonus": 0,
+    "max_mana": 130,
+    "armor_training": "light"
+  },
+  "scroll_schools": [
+    "ender",
+    "ice",
+    "fire",
+    "lightning"
+  ],
+  "specializations": [
+    {
+      "id": "evoker",
+      "name": "Evoker",
+      "role": "striker",
+      "description": "Shapes raw arcane power into telegraphed, devastating attacks."
+    },
+    {
+      "id": "controller",
+      "name": "Controller",
+      "role": "controller",
+      "description": "Locks down the battlefield with wards, prisons and gravity."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "arcane_reservoir",
+      "name": "Arcane Reservoir",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "utility": 2,
+        "offense": 1
+      },
+      "description": "Larger mana pool (130). Out of combat, mana returns 50% faster."
+    },
+    {
+      "id": "arcane_dart",
+      "name": "Arcane Dart",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:magic_missile",
+      "cost": {
+        "resource": "mana",
+        "amount": 5
+      },
+      "cooldown_s": 1,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Fast homing bolt of arcane force. The Wizard's reliable cantrip."
+    },
+    {
+      "id": "frost_lattice",
+      "name": "Frost Lattice",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:frostwave",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 10,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 3,
+        "offense": 1
+      },
+      "description": "Ring of frost that slows and builds freeze. Reduced effect on bosses."
+    },
+    {
+      "id": "blink",
+      "name": "Blink",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:teleport",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 12,
+      "tags": [
+        "teleport"
+      ],
+      "budget": {
+        "mobility": 2
+      },
+      "description": "Short-range teleport. Blocked inside expeditions and protected sites."
+    },
+    {
+      "id": "chain_lightning",
+      "name": "Chain Lightning",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:chain_lightning",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "offense": 5,
+        "control": 1
+      },
+      "description": "Lightning that arcs between up to five enemies."
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "evoker",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:fireball",
+      "cost": {
+        "resource": "mana",
+        "amount": 35
+      },
+      "cooldown_s": 18,
+      "budget": {
+        "offense": 4
+      },
+      "description": "Slow, telegraphed explosive orb. No terrain damage."
+    },
+    {
+      "id": "lightning_lance",
+      "name": "Lightning Lance",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "evoker",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:lightning_lance",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 8,
+      "budget": {
+        "offense": 5
+      },
+      "description": "Charged spear of lightning with high single-target damage."
+    },
+    {
+      "id": "starfall",
+      "name": "Starfall",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "evoker",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:starfall",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 60,
+      "concentration": true,
+      "budget": {
+        "offense": 6,
+        "control": 2
+      },
+      "description": "Channel: rain stars on an area. Concentration; interrupted by heavy hits."
+    },
+    {
+      "id": "counter_ward",
+      "name": "Counter Ward",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "controller",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:counterspell",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "control": 2,
+        "defense": 2
+      },
+      "description": "Dispel nearby magic and interrupt enemy casters."
+    },
+    {
+      "id": "ice_tomb",
+      "name": "Ice Tomb",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "controller",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:ice_tomb",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 30,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 4,
+        "defense": 1
+      },
+      "description": "Encase a target in ice. Bosses are slowed instead of frozen."
+    },
+    {
+      "id": "gravity_well",
+      "name": "Gravity Well",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "controller",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:black_hole",
+      "cost": {
+        "resource": "mana",
+        "amount": 80
+      },
+      "cooldown_s": 120,
+      "concentration": true,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 6,
+        "offense": 2
+      },
+      "description": "Channel: a singularity pulls enemies together. Concentration."
+    }
+  ]
+}

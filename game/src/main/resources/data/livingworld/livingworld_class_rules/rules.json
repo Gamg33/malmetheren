@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "level_cap": 30,
+  "mvp_level_cap": 10,
+  "xp_curve": { "base": 100, "exponent": 1.5 },
+  "slots": {
+    "passive":   { "unlock_level": 1,  "budget": 3, "spec_only": false },
+    "basic":     { "unlock_level": 1,  "budget": 2, "spec_only": false },
+    "core":      { "unlock_level": 1,  "budget": 4, "spec_only": false },
+    "utility":   { "unlock_level": 2,  "budget": 2, "spec_only": false },
+    "spec":      { "unlock_level": 3,  "budget": 4, "spec_only": true },
+    "signature": { "unlock_level": 5,  "budget": 6, "spec_only": false },
+    "spec_adv":  { "unlock_level": 7,  "budget": 5, "spec_only": true },
+    "capstone":  { "unlock_level": 10, "budget": 8, "spec_only": true }
+  },
+  "specialization_level": 3,
+  "ranks": { "step_levels": 3, "max_rank": 3 },
+  "resources": {
+    "mana":    { "engine": "irons" },
+    "resolve": { "engine": "livingworld", "max": 100 },
+    "combo":   { "engine": "livingworld", "max": 5 },
+    "rage":    { "engine": "livingworld", "max": 100 },
+    "ki":      { "engine": "livingworld", "max": 4 },
+    "focus":   { "engine": "livingworld", "max": 100 }
+  },
+  "mana": {
+    "combat_regen_fraction_per_s": 0.03,
+    "out_of_combat_regen_fraction_per_s": 0.08,
+    "cantrip_min_sustain_s": 60,
+    "min_rotation_pressure": 2.0
+  },
+  "balance": {
+    "milestone_levels": [1, 2, 3, 5, 7, 10],
+    "min_offense_share": 0.15,
+    "max_defense_share": 0.45,
+    "max_axis_share": 0.75,
+    "max_classes_per_irons_spell": 2,
+    "exclusive_slots": ["signature", "capstone"],
+    "roles": {
+      "striker":    { "offense": [0.50, 0.75] },
+      "skirmisher": { "offense": [0.35, 0.65], "mobility": [0.10, 1.0] },
+      "defender":   { "defense": [0.25, 0.45] },
+      "support":    { "support": [0.35, 0.70] },
+      "controller": { "control": [0.20, 0.50] }
+    }
+  },
+  "cast_policy": {
+    "scrolls": "class_schools",
+    "allow_command_casts": true,
+    "granted_spell_mana_multiplier": 1.25,
+    "denied_spells": [
+      "irons_spellbooks:angel_wing",
+      "irons_spellbooks:portal",
+      "irons_spellbooks:recall",
+      "irons_spellbooks:pocket_dimension",
+      "irons_spellbooks:touch_dig"
+    ],
+    "teleport_spells": [
+      "irons_spellbooks:teleport",
+      "irons_spellbooks:blood_step",
+      "irons_spellbooks:frost_step",
+      "irons_spellbooks:thunder_step"
+    ]
+  }
+}

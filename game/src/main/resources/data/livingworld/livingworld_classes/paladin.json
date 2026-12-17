@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "paladin",
+  "name": "Paladin",
+  "playable_slice": false,
+  "summary": "Holy knight who blends heavy armor, smites and protective auras.",
+  "resource": "mana",
+  "attributes": [
+    "strength",
+    "charisma"
+  ],
+  "base_stats": {
+    "max_health_bonus": 4,
+    "max_mana": 70,
+    "armor_training": "heavy"
+  },
+  "scroll_schools": [
+    "holy"
+  ],
+  "specializations": [
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "role": "defender",
+      "description": "Oathbound protector."
+    },
+    {
+      "id": "radiant",
+      "name": "Radiant",
+      "role": "striker",
+      "description": "Holy vengeance."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "divine_health",
+      "name": "Divine Health",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "defense": 2,
+        "support": 1
+      },
+      "description": "+4 max health; immune to poison."
+    },
+    {
+      "id": "radiant_strike",
+      "name": "Radiant Strike",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 3
+      },
+      "cooldown_s": 2,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Your next melee hit deals bonus radiant damage."
+    },
+    {
+      "id": "smite",
+      "name": "Smite",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:divine_smite",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 10,
+      "budget": {
+        "offense": 3,
+        "control": 1
+      },
+      "description": "A holy hammer blow that staggers."
+    },
+    {
+      "id": "lay_on_hands",
+      "name": "Lay on Hands",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:blessing_of_life",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 30,
+      "budget": {
+        "support": 2
+      },
+      "description": "Heal a targeted ally."
+    },
+    {
+      "id": "protective_aura",
+      "name": "Protective Aura",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 35
+      },
+      "cooldown_s": 40,
+      "budget": {
+        "defense": 3,
+        "support": 3
+      },
+      "description": "Allies within 8 blocks take 15% less damage for 10 seconds."
+    },
+    {
+      "id": "oathbound_guard",
+      "name": "Oathbound Guard",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "sentinel",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "defense": 2,
+        "support": 2
+      },
+      "description": "Link to an ally; 30% of their damage is redirected to you for 8 seconds."
+    },
+    {
+      "id": "binding_oath",
+      "name": "Binding Oath",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "sentinel",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 20,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 3,
+        "defense": 1,
+        "offense": 1
+      },
+      "description": "Radiant chains taunt, root and damage a target."
+    },
+    {
+      "id": "aegis_of_the_oath",
+      "name": "Aegis of the Oath",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "sentinel",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 150,
+      "budget": {
+        "defense": 5,
+        "support": 3
+      },
+      "description": "For 6 seconds you and allies within 6 blocks ignore spell damage."
+    },
+    {
+      "id": "radiant_wisp",
+      "name": "Radiant Wisp",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "radiant",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:wisp",
+      "cost": {
+        "resource": "mana",
+        "amount": 14
+      },
+      "cooldown_s": 4,
+      "budget": {
+        "offense": 3,
+        "support": 1
+      },
+      "description": "Homing radiant wisp."
+    },
+    {
+      "id": "holy_charge",
+      "name": "Holy Charge",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "radiant",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 20
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "offense": 3,
+        "mobility": 2
+      },
+      "description": "Charge forward, damaging enemies and leaving a short trail of light."
+    },
+    {
+      "id": "avenging_light",
+      "name": "Avenging Light",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "radiant",
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 150,
+      "budget": {
+        "offense": 6,
+        "support": 2
+      },
+      "description": "For 10 seconds Smite has no cooldown and you deal 20% more damage. No flight."
+    }
+  ]
+}

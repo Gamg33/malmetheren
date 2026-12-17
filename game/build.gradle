@@ -83,6 +83,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    // Pass -Dlivingworld.writeReport=true to regenerate the class reports in docs/ from class data.
+    systemProperty 'livingworld.writeReport', System.getProperty('livingworld.writeReport', 'false')
+    inputs.dir('src/main/resources/data')
+    inputs.file('../docs/balancing/CLASS_BUDGET_REPORT.md')
+    inputs.file('../docs/design/CLASS_KITS.md')
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

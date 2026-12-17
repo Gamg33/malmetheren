@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "sorcerer",
+  "name": "Sorcerer",
+  "playable_slice": false,
+  "summary": "Innate caster with a small pool and the highest burst, who can overcast at a cost.",
+  "resource": "mana",
+  "attributes": [
+    "charisma"
+  ],
+  "base_stats": {
+    "max_health_bonus": 0,
+    "max_mana": 90,
+    "armor_training": "light"
+  },
+  "scroll_schools": [
+    "fire",
+    "lightning",
+    "ice"
+  ],
+  "specializations": [
+    {
+      "id": "storm",
+      "name": "Storm",
+      "role": "striker",
+      "description": "Lightning that chains and channels."
+    },
+    {
+      "id": "flame",
+      "name": "Flame",
+      "role": "striker",
+      "description": "Fire that explodes and lingers."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "wild_surge",
+      "name": "Wild Surge",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "offense": 2,
+        "utility": 1
+      },
+      "description": "Casting below 30% mana has a 25% chance to empower your next spell by one rank."
+    },
+    {
+      "id": "firebolt",
+      "name": "Firebolt",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:firebolt",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 1,
+      "budget": {
+        "offense": 2
+      },
+      "description": "Quick bolt of fire."
+    },
+    {
+      "id": "overcast",
+      "name": "Overcast",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 0
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "offense": 3,
+        "utility": 1
+      },
+      "description": "Your next spell is cast one rank higher; costs 15% of your current health."
+    },
+    {
+      "id": "frost_step",
+      "name": "Frost Step",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:frost_step",
+      "cost": {
+        "resource": "mana",
+        "amount": 12
+      },
+      "cooldown_s": 12,
+      "tags": [
+        "teleport"
+      ],
+      "budget": {
+        "mobility": 2
+      },
+      "description": "Blink and leave a frost decoy. Blocked where teleporting is restricted."
+    },
+    {
+      "id": "elemental_shaping",
+      "name": "Elemental Shaping",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 35
+      },
+      "cooldown_s": 20,
+      "concentration": true,
+      "budget": {
+        "offense": 4,
+        "control": 2
+      },
+      "description": "Channel a cone of the element you last used. Concentration."
+    },
+    {
+      "id": "electrocute",
+      "name": "Electrocute",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "storm",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:electrocute",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 12,
+      "concentration": true,
+      "budget": {
+        "offense": 4
+      },
+      "description": "Channel a stream of lightning at a target."
+    },
+    {
+      "id": "ball_lightning",
+      "name": "Ball Lightning",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "storm",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:ball_lightning",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 4,
+      "budget": {
+        "offense": 4,
+        "control": 1
+      },
+      "description": "A slow orb that shocks everything it passes."
+    },
+    {
+      "id": "thunderstorm",
+      "name": "Thunderstorm",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "storm",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:thunderstorm",
+      "cost": {
+        "resource": "mana",
+        "amount": 70
+      },
+      "cooldown_s": 120,
+      "concentration": true,
+      "budget": {
+        "offense": 6,
+        "control": 2
+      },
+      "description": "Call a storm that strikes enemies around you. Concentration."
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "flame",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:scorch",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "offense": 3,
+        "control": 1
+      },
+      "description": "Blast an area with fire; burning ground makes enemies flee."
+    },
+    {
+      "id": "flaming_barrage",
+      "name": "Flaming Barrage",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "flame",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:flaming_barrage",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 15,
+      "budget": {
+        "offense": 5
+      },
+      "description": "A rapid volley of fire bolts."
+    },
+    {
+      "id": "raise_hell",
+      "name": "Raise Hell",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "flame",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:raise_hell",
+      "cost": {
+        "resource": "mana",
+        "amount": 80
+      },
+      "cooldown_s": 90,
+      "budget": {
+        "offense": 6,
+        "control": 2
+      },
+      "description": "Erupt the ground in fire, knocking enemies up. No terrain damage."
+    }
+  ]
+}

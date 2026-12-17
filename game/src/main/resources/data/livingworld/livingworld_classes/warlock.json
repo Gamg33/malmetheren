@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "id": "warlock",
+  "name": "Warlock",
+  "playable_slice": false,
+  "summary": "Pact caster with a small, fast-refilling pool built for sustained curses and beams.",
+  "resource": "mana",
+  "attributes": [
+    "charisma"
+  ],
+  "base_stats": {
+    "max_health_bonus": 0,
+    "max_mana": 70,
+    "mana_regen_multiplier": 2.0,
+    "armor_training": "light"
+  },
+  "scroll_schools": [
+    "eldritch",
+    "blood",
+    "ender"
+  ],
+  "specializations": [
+    {
+      "id": "abyss",
+      "name": "Abyss",
+      "role": "striker",
+      "description": "Drains life and calls tentacles from below."
+    },
+    {
+      "id": "astral",
+      "name": "Astral",
+      "role": "controller",
+      "description": "Binds and crushes with otherworldly force."
+    }
+  ],
+  "abilities": [
+    {
+      "id": "pact_magic",
+      "name": "Pact Magic",
+      "slot": "passive",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "budget": {
+        "offense": 1,
+        "utility": 2
+      },
+      "description": "Small mana pool (70) that regenerates twice as fast."
+    },
+    {
+      "id": "eldritch_bolt",
+      "name": "Eldritch Bolt",
+      "slot": "basic",
+      "unlock_level": 1,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:wither_skull",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 1,
+      "budget": {
+        "offense": 2
+      },
+      "description": "A dark projectile that briefly withers."
+    },
+    {
+      "id": "hex",
+      "name": "Hex",
+      "slot": "core",
+      "unlock_level": 1,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 10,
+      "budget": {
+        "offense": 3,
+        "utility": 1
+      },
+      "description": "Curse a target: it takes 15% more damage from you, and you heal when it dies."
+    },
+    {
+      "id": "soul_tether",
+      "name": "Soul Tether",
+      "slot": "utility",
+      "unlock_level": 2,
+      "engine": "livingworld",
+      "status": "planned",
+      "cost": {
+        "resource": "mana",
+        "amount": 15
+      },
+      "cooldown_s": 20,
+      "budget": {
+        "control": 1,
+        "defense": 1
+      },
+      "description": "Tether an enemy so it cannot move more than 8 blocks from where it was."
+    },
+    {
+      "id": "eldritch_blast",
+      "name": "Eldritch Blast",
+      "slot": "signature",
+      "unlock_level": 5,
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:eldritch_blast",
+      "cost": {
+        "resource": "mana",
+        "amount": 30
+      },
+      "cooldown_s": 12,
+      "budget": {
+        "offense": 6
+      },
+      "description": "A beam of eldritch power."
+    },
+    {
+      "id": "siphon",
+      "name": "Siphon",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "abyss",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:ray_of_siphoning",
+      "cost": {
+        "resource": "mana",
+        "amount": 4
+      },
+      "cooldown_s": 10,
+      "concentration": true,
+      "budget": {
+        "offense": 2,
+        "defense": 2
+      },
+      "description": "Channel a ray that drains life. Concentration."
+    },
+    {
+      "id": "tentacles_of_the_deep",
+      "name": "Tentacles of the Deep",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "abyss",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:sculk_tentacles",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 30,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 4,
+        "offense": 1
+      },
+      "description": "Tentacles erupt and grab enemies."
+    },
+    {
+      "id": "abyssal_shroud",
+      "name": "Abyssal Shroud",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "abyss",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:abyssal_shroud",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 180,
+      "budget": {
+        "defense": 4,
+        "offense": 3,
+        "utility": 1
+      },
+      "description": "Shroud yourself: incoming attacks are evaded for a short time."
+    },
+    {
+      "id": "arcane_shackle",
+      "name": "Arcane Shackle",
+      "slot": "spec",
+      "unlock_level": 3,
+      "specialization": "astral",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:arcane_shackle",
+      "cost": {
+        "resource": "mana",
+        "amount": 25
+      },
+      "cooldown_s": 30,
+      "tags": [
+        "cc"
+      ],
+      "budget": {
+        "control": 3,
+        "offense": 1
+      },
+      "description": "Shackle a target in place."
+    },
+    {
+      "id": "astral_blades",
+      "name": "Astral Blades",
+      "slot": "spec_adv",
+      "unlock_level": 7,
+      "specialization": "astral",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:summon_swords",
+      "cost": {
+        "resource": "mana",
+        "amount": 40
+      },
+      "cooldown_s": 60,
+      "budget": {
+        "offense": 4,
+        "defense": 1
+      },
+      "description": "Summon spectral blades that fight for you."
+    },
+    {
+      "id": "gravity_fissure",
+      "name": "Gravity Fissure",
+      "slot": "capstone",
+      "unlock_level": 10,
+      "specialization": "astral",
+      "engine": "irons",
+      "irons_spell": "irons_spellbooks:gravity_fissure",
+      "cost": {
+        "resource": "mana",
+        "amount": 60
+      },
+      "cooldown_s": 45,
+      "budget": {
+        "offense": 4,
+        "control": 4
+      },
+      "description": "Tear the ground with gravity, launching enemies."
+    }
+  ]
+}
