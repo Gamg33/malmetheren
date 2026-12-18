@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "_comment": "Full five-wave covenant from the master plan (scouts, shield/ranged, breachers, disruptors and flyers, commander). For stronghold tier and up; not the default.",
+  "id": "covenant_full",
+  "core_hp": 800,
+  "waves": [
+    { "id": "scouts", "budget_bonus": -2, "timeout_ticks": 3600,
+      "pool": [ { "enemy": "raider_scout", "weight": 3 }, { "enemy": "raider_infantry", "weight": 1 } ] },
+    { "id": "shieldwall", "budget_bonus": 0, "timeout_ticks": 4800,
+      "pool": [ { "enemy": "raider_shieldbearer", "weight": 2 }, { "enemy": "raider_archer", "weight": 2 }, { "enemy": "raider_infantry", "weight": 1 } ] },
+    { "id": "breach", "budget_bonus": 0, "timeout_ticks": 4800,
+      "pool": [ { "enemy": "siege_breacher", "weight": 3 }, { "enemy": "raider_infantry", "weight": 2 } ] },
+    { "id": "disruption", "budget_bonus": 0, "timeout_ticks": 4800,
+      "pool": [ { "enemy": "hex_disruptor", "weight": 2 }, { "enemy": "ash_wing", "weight": 2 }, { "enemy": "raider_archer", "weight": 1 } ] },
+    { "id": "warlord", "budget_bonus": 4, "timeout_ticks": 7200,
+      "required": [ { "enemy": "ember_warlord", "count": 1 } ],
+      "pool": [ { "enemy": "raider_infantry", "weight": 2 }, { "enemy": "raider_shieldbearer", "weight": 1 }, { "enemy": "siege_breacher", "weight": 1 } ] }
+  ],
+  "rewards": {
+    "wave_clear": "livingworld:siege/wave_clear",
+    "victory": "livingworld:siege/victory_full",
+    "defeat": "livingworld:siege/defeat_supplies",
+    "town_victory": "livingworld:siege/town_repair_cache"
+  }
+}
