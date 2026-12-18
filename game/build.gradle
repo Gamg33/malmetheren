@@ -76,6 +76,9 @@ dependencies {
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Class-system tests read JSON through Gson. Minecraft 1.21.1 ships Gson 2.10.1, but the unit-test classpath
+    // does not see it, so declare the same version explicitly.
+    testImplementation 'com.google.code.gson:gson:2.10.1'
 
     // Create / Sable / Aeronautics are NOT compile dependencies yet (ADR 0003).
     // They are pinned in pack/manifest/mods.lock.json and checked at runtime by /livingworld diagnostics.
