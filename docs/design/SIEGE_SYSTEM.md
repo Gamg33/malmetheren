@@ -74,7 +74,8 @@ All files carry `schema_version: 1`, are validated as a set (foreign keys, cost 
    the `SettlementSnapshot` the siege core consumes, and the mayor's covenant/ready-vote actions.
 2. **In-world siege adapter** (rest of P2-02): server tick hook, spawning at anchors, siege-tagged entities,
    waypoint pathing to objective nodes, objective hit detection, HUD, announcements.
-3. **Defences** (P2-03): one manual and one automatic emplacement, ammo depot, targeting and fire validation.
-   Depends on the P0-05 build/buy evaluation (Create Big Cannons, turret mods, custom ballista).
+3. **Defences** (P2-03): tower-defence style towers on build pads, upgrades, engineer builder role, lanes,
+   crewed towers and an ammo depot. Design in [DEFENCE_SYSTEM.md](DEFENCE_SYSTEM.md). Heavy cannon / third-party
+   turrets still depend on the P0-05 build/buy evaluation.
 4. **Reward delivery and repair loop** (P2-04): loot tables for the reward ids, claim UI, repair projects from
    `RepairReport`, crash-window tests.
