@@ -25,6 +25,8 @@ jobs:
           python3 tools/towers/build_tower_pack.py
           git diff --exit-code -- pack/datapacks/livingworld_towers
           test -z "$(git status --porcelain -- pack/datapacks/livingworld_towers)"
+      - name: Fetch the demo pack branch (until it is merged)
+        run: git fetch --depth=1 origin claude/project-thread-wga201
       - name: Dedicated server test (vanilla 1.21.1, demo + towers packs)
         run: python3 tests/towers/tower_test.py towers-work 2>&1 | tee towers-test.log; exit ${PIPESTATUS[0]}
       - name: Upload logs and pack

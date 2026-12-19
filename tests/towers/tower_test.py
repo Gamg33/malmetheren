@@ -13,6 +13,7 @@ Needs java 21 and network access to piston-meta.mojang.com / piston-data.mojang.
 Exit code 0 only if every check passed.
 """
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -66,8 +67,15 @@ def install():
     dp = world / "datapacks"
     dp.mkdir(parents=True)
     # test exactly what is committed
+    # The demo pack lives on the Hall of Beginnings branch until it merges; DEMO_REF overrides (default: HEAD if it
+    # has the pack, else FETCH_HEAD, which the workflow fetches from that branch).
     for pack in ("livingworld_demo", "livingworld_towers"):
-        arc = subprocess.run(["git", "-C", str(REPO), "archive", "HEAD", f"pack/datapacks/{pack}"], check=True,
+        ref = "HEAD"
+        if pack == "livingworld_demo":
+            has = subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", f"HEAD:pack/datapacks/{pack}/pack.mcmeta"]).returncode == 0
+            ref = os.environ.get("DEMO_REF") or ("HEAD" if has else "FETCH_HEAD")
+        print(f"installing {pack} from {ref}", flush=True)
+        arc = subprocess.run(["git", "-C", str(REPO), "archive", ref, f"pack/datapacks/{pack}"], check=True,
                              capture_output=True).stdout
         with tarfile.open(fileobj=io.BytesIO(arc)) as t:
             t.extractall(WORK / "src")
