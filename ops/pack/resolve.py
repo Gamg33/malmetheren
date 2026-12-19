@@ -70,8 +70,8 @@ def parse_mods_txt(path):
     return entries
 
 
-def read_pin(mods_dir, slug):
-    p = os.path.join(mods_dir, slug + ".pw.toml")
+def read_pin(pack_dir, slug):
+    p = next((q for q in (os.path.join(pack_dir, f, slug + ".pw.toml") for f in FOLDERS.values()) if os.path.exists(q)), "")
     if not os.path.exists(p):
         return None
     with open(p, "rb") as fh:
@@ -85,10 +85,14 @@ def version_matches(version_number, want):
     return re.search(r"(?<![0-9.])" + re.escape(want) + r"(?![0-9])", version_number) is not None
 
 
-def compatible_versions(project_id):
+FOLDERS = {"mod": "mods", "resourcepack": "resourcepacks"}
+
+
+def compatible_versions(project_id, project_type="mod"):
+    loader = LOADER if project_type == "mod" else "minecraft"
     vs = get(f"/project/{project_id}/version",
-             {"loaders": json.dumps([LOADER]), "game_versions": json.dumps([MC_VERSION])}) or []
-    return [v for v in vs if LOADER in v.get("loaders", []) and MC_VERSION in v.get("game_versions", [])]
+             {"loaders": json.dumps([loader]), "game_versions": json.dumps([MC_VERSION])}) or []
+    return [v for v in vs if loader in v.get("loaders", []) and MC_VERSION in v.get("game_versions", [])]
 
 
 def choose(versions, want, pinned_id, upgrade):
@@ -125,7 +129,9 @@ def toml_str(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def write_metafile(mods_dir, slug, project, version, side):
+def write_metafile(pack_dir, slug, project, version, side):
+    mods_dir = os.path.join(pack_dir, FOLDERS.get(project.get("project_type"), "mods"))
+    os.makedirs(mods_dir, exist_ok=True)
     files = version["files"]
     f = next((x for x in files if x.get("primary")), files[0])
     text = (
@@ -155,8 +161,7 @@ def main():
     ap.add_argument("--upgrade", action="store_true", help="re-resolve 'latest' entries to the newest release")
     args = ap.parse_args()
 
-    mods_dir = os.path.join(args.pack, "mods")
-    os.makedirs(mods_dir, exist_ok=True)
+    pack_dir = args.pack
     entries = parse_mods_txt(os.path.join(args.pack, "mods.txt"))
 
     resolved = {}   # project_id -> record
@@ -177,26 +182,30 @@ def main():
             r["layer"] = min(r["layer"], e["layer"])
             if e.get("parentSide") == "both" and r["side"] != "both" and r["auto"]:
                 r["side"] = "both"
-                write_metafile(mods_dir, r["slug"], r["_project"], r["_version"], "both")
+                write_metafile(pack_dir, r["slug"], r["_project"], r["_version"], "both")
             if not e["auto"] and r["auto"]:
                 problems.append(f"{e['slug']}: also listed explicitly; resolve order put it after an auto dependency")
             continue
         slug = project["slug"]
-        versions = compatible_versions(pid)
-        version, how = choose(versions, e["want"], read_pin(mods_dir, slug), args.upgrade)
+        ptype = project.get("project_type", "mod")
+        if ptype not in FOLDERS:
+            problems.append(f"{slug}: project type '{ptype}' is not supported (mods and resource packs only)")
+            continue
+        versions = compatible_versions(pid, ptype)
+        version, how = choose(versions, e["want"], read_pin(pack_dir, slug), args.upgrade)
         if not version:
             avail = ", ".join(v["version_number"] for v in versions[:8]) or "none"
-            problems.append(f"{slug}: no NeoForge {MC_VERSION} version matching '{e['want']}' (available: {avail})")
+            problems.append(f"{slug}: no {'NeoForge ' if ptype == 'mod' else ''}{MC_VERSION} {ptype} version matching '{e['want']}' (available: {avail})")
             continue
-        side = e["side"] or default_side(project)
+        side = e["side"] or ("client" if ptype == "resourcepack" else default_side(project))
         if e["auto"] and e.get("parentSide") == "both":
             # NeoForge checks mods.toml dependencies on both sides, so a library required by a mod that
             # players install must be installed by players too, even if Modrinth calls it server-only.
             side = "both"
-        f = write_metafile(mods_dir, slug, project, version, side)
+        f = write_metafile(pack_dir, slug, project, version, side)
         lic = project.get("license") or {}
         resolved[pid] = {
-            "slug": slug, "title": project["title"], "projectId": pid, "versionId": version["id"],
+            "slug": slug, "type": ptype, "title": project["title"], "projectId": pid, "versionId": version["id"],
             "versionNumber": version["version_number"], "versionType": version.get("version_type"),
             "datePublished": version.get("date_published"), "how": how,
             "layer": e["layer"], "side": side, "auto": e["auto"], "requiredBy": e["parent"],
@@ -220,11 +229,25 @@ def main():
             if d.get("dependency_type") == "incompatible" and d.get("project_id") in ids:
                 problems.append(f"{r['slug']} declares itself incompatible with {resolved[d['project_id']]['slug']}")
 
-    keep = {r["slug"] + ".pw.toml" for r in resolved.values()}
-    for name in os.listdir(mods_dir):
-        if name.endswith(".pw.toml") and name not in keep and not problems:
-            os.remove(os.path.join(mods_dir, name))
-            print(f"removed stale {name}")
+    keep = {f"{FOLDERS[r['type']]}/{r['slug']}.pw.toml" for r in resolved.values()}
+    for folder in FOLDERS.values():
+        d = os.path.join(pack_dir, folder)
+        for name in (os.listdir(d) if os.path.isdir(d) else []):
+            if name.endswith(".pw.toml") and f"{folder}/{name}" not in keep and not problems:
+                os.remove(os.path.join(d, name))
+                print(f"removed stale {folder}/{name}")
+
+    # Resource packs listed in mods.txt are switched on for new players: options.txt is shipped with
+    # preserve = true (see build_index.py), so packwiz writes it only when the player has none yet.
+    rps = [r for r in sorted(resolved.values(), key=lambda r: (r["layer"], r["slug"])) if r["type"] == "resourcepack"]
+    opts = os.path.join(pack_dir, "options.txt")
+    if rps:
+        with open(opts, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("version:3955\n")  # 1.21.1 data version, so no options data-fixers run on this file
+            fh.write("resourcePacks:" + json.dumps(["vanilla", "mod_resources"] + [f"file/{r['filename']}" for r in rps],
+                                                   separators=(",", ":")) + "\n")
+    elif os.path.exists(opts):
+        os.remove(opts)
 
     for r in resolved.values():
         r.pop("_project", None); r.pop("_version", None)

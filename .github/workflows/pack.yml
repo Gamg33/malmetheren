@@ -139,9 +139,10 @@ jobs:
       - name: Collect client jars for the client launch test
         if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/client-mods"
-          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
-          ls "$RUNNER_TEMP/client-mods"
+          mkdir -p "$RUNNER_TEMP/client-mods/mods" "$RUNNER_TEMP/client-mods/resourcepacks"
+          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]+('/resourcepacks/' if m.get('type')=='resourcepack' else '/mods/')) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
+          [ -f pack/options.txt ] && cp pack/options.txt "$RUNNER_TEMP/client-mods/"
+          ls -R "$RUNNER_TEMP/client-mods"
 
       - name: Upload client jars
         if: always()
@@ -174,8 +175,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: client-mods
-          path: run/mods
-      - run: ls run/mods
+          path: run
+      - run: ls -R run
       - name: Launch client and join a singleplayer world
         uses: headlesshq/mc-runtime-test@5.0.0
         with:
@@ -190,3 +191,9 @@ jobs:
           # World-load check only. With game tests on, the mods' own tests run (Sable's physics tests did,
           # one optional one failed) and the harness waited until the job timed out (run 50514180313).
           headlessmc-command: '--jvm "-Djava.awt.headless=true -DMcRuntimeGameTest=false"'
+      - name: Check the shipped resource packs were switched on
+        if: hashFiles('run/options.txt') != ''
+        run: |
+          grep -o '"file/[^"]*"' run/options.txt | tr -d '"' | while read -r p; do
+            if grep -rlF --include='*.log' "$p" . >/dev/null 2>&1; then echo "loaded: $p"; else echo "::error::resource pack $p not in the client's resource reload log"; grep -rh --include='*.log' "Reloading ResourceManager" . | head -3; exit 1; fi
+          done

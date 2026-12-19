@@ -53,8 +53,12 @@ def read_jar(path):
                         "owner": owner, "modId": d.get("modId"),
                         "type": (d.get("type") or ("required" if d.get("mandatory", True) else "optional")).lower(),
                         "range": d.get("versionRange", "*"), "side": d.get("side", "BOTH")})
-        elif "pack.mcmeta" in names:
-            info["datapackOnly"] = True
+        if "pack.mcmeta" in names:
+            try:
+                mc = json.loads(z.read("pack.mcmeta").decode("utf-8-sig")).get("pack", {})
+                info["packFormat"] = {"pack_format": mc.get("pack_format"), "supported_formats": mc.get("supported_formats")}
+            except ValueError:
+                info["packFormat"] = "unreadable pack.mcmeta"
         if "META-INF/jarjar/metadata.json" in names:
             jj = json.loads(z.read("META-INF/jarjar/metadata.json"))
             for j in jj.get("jars", []):
@@ -139,6 +143,8 @@ def main():
                        "modrinthVersionId": r["versionId"], "downloadUrl": r["url"], "filename": r["filename"]},
             "evidence": f"Modrinth version {r['versionNumber']} ({r['versionType']}, {r['datePublished'][:10] if r['datePublished'] else '?'}) for NeoForge {res['minecraft']}; sha512 checked on download; jar metadata read from the file. "
                         + ("Dedicated server boot passed for its layer." if layer_ok else "Boot not yet confirmed."),
+            "type": r.get("type", "mod"),
+            "packFormat": j.get("packFormat"),
             "bundledJars": j["bundled"],
             "declaredDependencies": j["deps"],
             "dependencies": deps,
@@ -168,7 +174,7 @@ def main():
     ]
     for m in mods:
         why = f"needed by {m['autoDependencyOf']}" if m["autoDependencyOf"] else "listed"
-        lines.append(f"| {m['layer']} | [{m['name']}]({m['source']['project']}) | {m['version']} | {m['side']} | {', '.join(m['modIds']) or '(datapack)'} | {m['license'].split(' (')[0]} | {why} | {'pass' if m['bootTested'] else '-'} |")
+        lines.append(f"| {m['layer']} | [{m['name']}]({m['source']['project']}) | {m['version']} | {m['side']} | {', '.join(m['modIds']) or ('resource pack, format ' + str((m['packFormat'] or {}).get('pack_format')) if m['type'] == 'resourcepack' else '(datapack)')} | {m['license'].split(' (')[0]} | {why} | {'pass' if m['bootTested'] else '-'} |")
     if boot:
         lines += ["", "## Boot results", "", "| Layers | Result | Mods loaded | Time to Done | Notes |", "|---|---|---|---|---|"]
         for k in sorted(boot, key=int):
