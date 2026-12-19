@@ -174,10 +174,13 @@ def main():
     time.sleep(1)
 
     # --- A: one of each tower on the free range pads
-    for i, (px, pz) in enumerate(RANGE_PADS[:7]):
+    # flak first, on the pad nearest the phantoms' spawn point
+    for t, (px, pz) in zip([4, 1, 2, 3, 5, 6, 7], RANGE_PADS[:7]):
         buyer(s, px, pz, 0)
-        s.cmd(f"function lwtower:test/build {{type:{i + 1}}}")
+        s.cmd(f"function lwtower:test/build {{type:{t}}}")
         time.sleep(0.3)
+    s.cmd("execute as @e[type=minecraft:marker,tag=lwt.tower] run data get entity @s Pos")
+    time.sleep(0.5)
     r = report(s)
     check(r["towers"] == 7, "7 towers built on free range pads", str(r))
     check(r["heads"] == 7, "each tower has its head display", str(r))
@@ -205,6 +208,8 @@ def main():
     check(report(s)["towers"] == 8 and marks(s) == 80, "sell refused during a wave")
     s.cmd("function lwtower:test/act_in_trial {act:2,phase:1}")
     time.sleep(0.3)
+    s.cmd("execute as @e[type=minecraft:marker,tag=lwt.tower] run scoreboard players get @s lwt.lvl")
+    time.sleep(0.5)
     check(s.test(lvl2) and marks(s) == 60, "upgrade to level II in the build phase costs 20")
     s.cmd("function lwtower:test/act_in_trial {act:3,phase:1}")
     time.sleep(0.3)
