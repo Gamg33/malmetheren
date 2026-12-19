@@ -28,8 +28,8 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 15s / 12s |  |
-| 0..1 | pass | 5 | 21s / 18s |  |
-| 0..2 | pass | 14 | 24s / 18s |  |
-| 0..3 | pass | 16 | 27s / 21s |  |
-| 0..4 | pass | 19 | 27s / 21s |  |
+| 0..0 | pass | 1 | 18s / 12s |  |
+| 0..1 | pass | 5 | 24s / 18s |  |
+| 0..2 | pass | 14 | 27s / 21s |  |
+| 0..3 | pass | 16 | 33s / 21s |  |
+| 0..4 | pass | 19 | 33s / 25s |  |

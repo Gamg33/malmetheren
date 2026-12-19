@@ -3,6 +3,7 @@ package io.github.gamg33.livingworld;
 import com.mojang.logging.LogUtils;
 import io.github.gamg33.livingworld.core.LivingWorldConfig;
 import io.github.gamg33.livingworld.core.diagnostics.DiagnosticsCommand;
+import io.github.gamg33.livingworld.siege.server.SiegeService;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -23,6 +24,7 @@ public final class LivingWorld {
     public LivingWorld(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.SERVER, LivingWorldConfig.SPEC);
         NeoForge.EVENT_BUS.addListener(LivingWorld::onRegisterCommands);
+        SiegeService.register();
         LOGGER.info("[{}] constructed", MOD_ID);
     }
 

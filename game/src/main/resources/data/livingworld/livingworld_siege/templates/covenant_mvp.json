@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "_comment": "MVP covenant siege: three waves, about 12-20 minutes including the 2 min preparation and 90 s intermissions.",
+  "id": "covenant_mvp",
+  "core_hp": 500,
+  "waves": [
+    {
+      "id": "vanguard",
+      "budget_bonus": 0,
+      "timeout_ticks": 4800,
+      "pool": [
+        { "enemy": "raider_scout", "weight": 3 },
+        { "enemy": "raider_infantry", "weight": 2 }
+      ]
+    },
+    {
+      "id": "shieldwall",
+      "budget_bonus": 0,
+      "timeout_ticks": 6000,
+      "pool": [
+        { "enemy": "raider_infantry", "weight": 2 },
+        { "enemy": "raider_shieldbearer", "weight": 2 },
+        { "enemy": "raider_archer", "weight": 2 },
+        { "enemy": "siege_breacher", "weight": 1 }
+      ]
+    },
+    {
+      "id": "ember_host",
+      "budget_bonus": 0,
+      "timeout_ticks": 7200,
+      "required": [
+        { "enemy": "ember_warlord", "count": 1 }
+      ],
+      "pool": [
+        { "enemy": "raider_infantry", "weight": 2 },
+        { "enemy": "siege_breacher", "weight": 2 },
+        { "enemy": "hex_disruptor", "weight": 1 },
+        { "enemy": "ash_wing", "weight": 1 }
+      ]
+    }
+  ],
+  "rewards": {
+    "wave_clear": "livingworld:siege/wave_clear",
+    "victory": "livingworld:siege/victory",
+    "defeat": "livingworld:siege/defeat_supplies",
+    "town_victory": "livingworld:siege/town_repair_cache"
+  }
+}
