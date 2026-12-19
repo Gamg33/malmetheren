@@ -1,0 +1,1 @@
+$summon minecraft:skeleton $(x) -60 $(z) {Tags:["lwd.siege"],PersistenceRequired:1b,ArmorDropChances:[0f,0f,0f,0f],HandDropChances:[0f,0f],ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:dyed_color":{rgb:6045741}}}],HandItems:[{id:"minecraft:bow",count:1},{}]}

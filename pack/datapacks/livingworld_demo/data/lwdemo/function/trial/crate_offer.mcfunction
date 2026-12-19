@@ -1,0 +1,4 @@
+tellraw @s ["",{"text":"\nChoose one reward crate (once): ","color":"gold","bold":true}]
+tellraw @s ["",{"text":"[Ore Crate] ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwd.crate set 1"},"hoverEvent":{"action":"show_text","contents":"16 coal, 8 iron, 4 gold, 2 diamonds"}},{"text":"16 coal, 8 iron, 4 gold, 2 diamonds","color":"gray"}]
+tellraw @s ["",{"text":"[Builder Crate] ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwd.crate set 2"},"hoverEvent":{"action":"show_text","contents":"64 stone bricks, 64 oak planks, 32 glass, 16 lanterns"}},{"text":"64 stone bricks, 64 oak planks, 32 glass, 16 lanterns","color":"gray"}]
+tellraw @s ["",{"text":"[Quartermaster Crate] ","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwd.crate set 3"},"hoverEvent":{"action":"show_text","contents":"60 Marks, 16 cooked beef, 4 golden apples"}},{"text":"60 Marks, 16 cooked beef, 4 golden apples","color":"gray"}]

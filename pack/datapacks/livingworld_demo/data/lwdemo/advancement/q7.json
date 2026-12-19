@@ -1,0 +1,18 @@
+{
+  "parent": "lwdemo:q6",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": "Hold the Line",
+    "description": "Win the Trial of the Banner at the Threshold.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

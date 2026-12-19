@@ -1,0 +1,26 @@
+execute if score @s lwd.buy matches 1 run function lwdemo:shop/item/1
+execute if score @s lwd.buy matches 2 run function lwdemo:shop/item/2
+execute if score @s lwd.buy matches 3 run function lwdemo:shop/item/3
+execute if score @s lwd.buy matches 4 run function lwdemo:shop/item/4
+execute if score @s lwd.buy matches 5 run function lwdemo:shop/item/5
+execute if score @s lwd.buy matches 6 run function lwdemo:shop/item/6
+execute if score @s lwd.buy matches 7 run function lwdemo:shop/item/7
+execute if score @s lwd.buy matches 8 run function lwdemo:shop/item/8
+execute if score @s lwd.buy matches 11 run function lwdemo:shop/item/11
+execute if score @s lwd.buy matches 12 run function lwdemo:shop/item/12
+execute if score @s lwd.buy matches 13 run function lwdemo:shop/item/13
+execute if score @s lwd.buy matches 14 run function lwdemo:shop/item/14
+execute if score @s lwd.buy matches 15 run function lwdemo:shop/item/15
+execute if score @s lwd.buy matches 16 run function lwdemo:shop/item/16
+execute if score @s lwd.buy matches 17 run function lwdemo:shop/item/17
+execute if score @s lwd.buy matches 18 run function lwdemo:shop/item/18
+execute if score @s lwd.buy matches 21 run function lwdemo:shop/item/21
+execute if score @s lwd.buy matches 22 run function lwdemo:shop/item/22
+execute if score @s lwd.buy matches 23 run function lwdemo:shop/item/23
+execute if score @s lwd.buy matches 24 run function lwdemo:shop/item/24
+execute if score @s lwd.buy matches 25 run function lwdemo:shop/item/25
+execute if score @s lwd.buy matches 26 run function lwdemo:shop/item/26
+execute if score @s lwd.buy matches 27 run function lwdemo:shop/item/27
+execute if score @s lwd.buy matches 28 run function lwdemo:shop/item/28
+execute if score @s lwd.buy matches 29 run function lwdemo:shop/item/29
+scoreboard players set @s lwd.buy 0

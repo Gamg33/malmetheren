@@ -1,0 +1,18 @@
+{
+  "parent": "lwdemo:q3",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": "Fair Trade",
+    "description": "Buy a resource at the Exchange instead of mining it.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
