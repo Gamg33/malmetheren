@@ -14,6 +14,9 @@ set_env() {  # set_env KEY VALUE  (writes KEY='VALUE' into .env)
 case "$1" in
   on)
     [ -f "datapacks/$ZIP" ] || { echo "Put $ZIP in ~/minecraft-server/datapacks/ first."; exit 1; }
+    python3 -c "import re,sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); n=set(z.namelist()); r=set(re.findall(r'function lwdemo:([\w/]+)', z.read('data/lwdemo/function/setup_2.mcfunction').decode())); m=[x for x in r if 'data/lwdemo/function/'+x+'.mcfunction' not in n]; print('missing: '+', '.join(m) if m else 'ok: setup functions present'); sys.exit(1 if m else 0)" "datapacks/$ZIP" || {
+      echo "datapacks/$ZIP is incomplete, so the hall would not be built."
+      echo "Use the zip from the project files, or regenerate it with tools/demo/build_demo_pack.py."; exit 1; }
     FIRST=0; [ -d data/hall_demo ] || FIRST=1
     set_env LEVEL hall_demo
     set_env LEVEL_TYPE minecraft:flat
