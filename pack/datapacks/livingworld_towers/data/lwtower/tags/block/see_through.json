@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:air",
+    "minecraft:cave_air",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:light",
+    "#minecraft:flowers",
+    "#minecraft:impermeable",
+    "minecraft:glass_pane",
+    "#minecraft:fences",
+    "#minecraft:walls",
+    "minecraft:iron_bars",
+    "minecraft:chain",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:cobweb"
+  ]
+}
