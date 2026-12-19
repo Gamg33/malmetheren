@@ -1,0 +1,2 @@
+version:3955
+resourcePacks:["vanilla","mod_resources","file/Excalibur_V26.3_01.zip"]

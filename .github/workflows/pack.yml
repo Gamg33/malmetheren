@@ -114,8 +114,10 @@ jobs:
         run: |
           cp "$RUNNER_TEMP/boot.json" pack/manifest/boot-results.json 2>/dev/null || true
           [ -f "$RUNNER_TEMP/boot-packwiz.json" ] && cp "$RUNNER_TEMP/boot-packwiz.json" pack/manifest/boot-packwiz.json
-          git add pack/mods pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
+          git add pack/mods pack/resourcepacks pack/options.txt pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          # every file the index names must be in the commit, or players' installs break
+          python3 ops/pack/check_index_files.py pack --git
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
           for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase origin "${GITHUB_REF_NAME}"; done
