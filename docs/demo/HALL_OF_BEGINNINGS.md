@@ -17,6 +17,10 @@ It exists to feel-test the loop **today**. The canonical systems live in the `li
 (Actions tab, or the PR's checks), unzip into `.minecraft/saves/`, open **Living World Demo** with a
 **vanilla 1.21.1** profile. Turn cheats on via *Open to LAN* if you want the admin functions.
 
+**Make the world yourself (no download from Actions):** Create New World, cheats on, World Type *Superflat*,
+*Customize* > *Presets*, paste `minecraft:bedrock,124*minecraft:stone,3*minecraft:dirt,minecraft:grass_block;minecraft:plains`,
+add the datapack under *Data Packs*, create, then run `/function lwdemo:setup` and `/kill @s` (or rejoin) to land in the hall.
+
 **Any existing 1.21.1 world / server:** copy `pack/datapacks/livingworld_demo` into `<world>/datapacks/`,
 `/reload`, then as an op run `/function lwdemo:setup` in a flat world (it builds around x=0, z=0..-130 at y=64
 and overwrites what is there; use a throwaway world). The pack is pure vanilla, so it also loads in the NeoForge pack.
