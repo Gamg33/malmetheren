@@ -776,7 +776,8 @@ def gen_range():
        "scoreboard players add #rwave lwt.data 1",
        *[f"summon minecraft:zombie {rx + dx} {Y} {sz + dz} {{{common},ArmorItems:[{{}},{{}},{{}},{helmet}]}}"
          for dx, dz in [(-1, 0), (1, 0), (0, 1), (-1, 2), (1, 2), (0, 3)]],
-       *[f"summon minecraft:pillager {rx + dx} {Y} {sz + dz} {{{common},HandItems:[{{id:\"minecraft:crossbow\",count:1}},{{}}]}}"
+       "# zombie villagers instead of skeletons/pillagers: those ignore the Keeper and would idle at the spawn",
+       *[f"summon minecraft:zombie_villager {rx + dx} {Y} {sz + dz} {{{common},ArmorItems:[{{}},{{}},{{}},{helmet}]}}"
          for dx, dz in [(-1, 4), (1, 4), (0, 5)]],
        f"summon minecraft:husk {rx} {Y} {sz + 6} {{{common},HandItems:[{{}},{{id:\"minecraft:shield\",count:1}}]}}",
        f"summon minecraft:vindicator {rx} {Y} {sz + 7} {{Tags:[\"lwt.foe\"],PersistenceRequired:1b,HandDropChances:[0f,0f],"
