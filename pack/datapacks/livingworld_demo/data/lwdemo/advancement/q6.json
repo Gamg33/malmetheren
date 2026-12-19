@@ -1,0 +1,18 @@
+{
+  "parent": "lwdemo:q5",
+  "display": {
+    "icon": {
+      "id": "minecraft:white_banner"
+    },
+    "title": "The Banner Bearer",
+    "description": "Carry the Banner of Beginnings to the Threshold altar, north up the road.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

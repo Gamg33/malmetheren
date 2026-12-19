@@ -1,0 +1,18 @@
+{
+  "parent": "lwdemo:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:carrot_on_a_stick"
+    },
+    "title": "A Calling",
+    "description": "Choose your class at one of the twelve shrines.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

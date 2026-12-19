@@ -1,0 +1,10 @@
+{
+  "name": "livingworld-demo-bot-test",
+  "private": true,
+  "description": "Two-client gameplay test for the Hall of Beginnings demo datapack",
+  "type": "module",
+  "dependencies": {
+    "mineflayer": "4.39.1",
+    "vec3": "0.1.10"
+  }
+}

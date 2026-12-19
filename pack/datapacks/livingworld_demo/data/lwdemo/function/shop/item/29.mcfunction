@@ -1,0 +1,10 @@
+# 16 Oak Logs - 6 Marks at the Exchange. Server validates position and balance.
+execute unless entity @s[x=4,y=61,z=-29,dx=12,dy=20,dz=13] run tellraw @s ["",{"text":"[Hall] ","color":"gold"},{"text":"Stand at the Exchange counter to buy that.","color":"red"}]
+execute unless entity @s[x=4,y=61,z=-29,dx=12,dy=20,dz=13] run return 0
+execute unless score @s lwd.marks matches 6.. run tellraw @s ["",{"text":"[Hall] ","color":"gold"},{"text":"16 Oak Logs costs 6 Marks; you have ","color":"red"},{"score":{"name":"@s","objective":"lwd.marks"},"color":"red"},{"text":".","color":"red"}]
+execute unless score @s lwd.marks matches 6.. run return 0
+scoreboard players remove @s lwd.marks 6
+give @s minecraft:oak_log 16
+playsound minecraft:entity.villager.yes player @s ~ ~ ~ 1 1
+tellraw @s ["",{"text":"[Hall] ","color":"gold"},"Bought 16 Oak Logs for 6 Marks. Balance: ",{"score":{"name":"@s","objective":"lwd.marks"},"color":"gold"}]
+execute unless score @s lwd.q4 matches 1 run function lwdemo:quest/complete/4
