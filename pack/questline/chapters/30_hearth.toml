@@ -1,0 +1,212 @@
+[chapter]
+id = "hearth"
+title = "Hearth and Harvest"
+icon = "farmersdelight:cooking_pot"
+order = 30
+kind = "guild"
+summary = """
+Farming, husbandry, fishing and cooking on Farmer's Delight, through the seasons of Serene Seasons, up to Create
+farms and feasts. A full road through the game: farmers feed expeditions, stock sieges and earn coin through the
+Standing Contracts.
+"""
+
+[[q]]
+id = "seeds"
+title = "Turn the Soil"
+icon = "minecraft:wooden_hoe"
+deps = ["prologue.meal"]
+text = """
+Plant something. Wheat, carrots, potatoes, beetroot: all of it sells and all of it cooks.
+"""
+tasks = ["advancement minecraft:husbandry/plant_seed :: Plant a seed"]
+rewards = ["coins 16", "item minecraft:bone_meal 16"]
+
+[[q]]
+id = "knife"
+title = "A Cook's Knife"
+icon = "farmersdelight:flint_knife"
+deps = ["seeds"]
+text = """
+A knife and a cutting board turn ingredients into cuts, slices and straw. Every kitchen starts here.
+"""
+tasks = ["any: item farmersdelight:flint_knife | item farmersdelight:iron_knife | item farmersdelight:copper_knife :: Hold a knife", "item farmersdelight:cutting_board"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "pot"
+title = "The Cooking Pot"
+icon = "farmersdelight:cooking_pot"
+deps = ["knife"]
+text = """
+Set a cooking pot over a heat source (a campfire, a stove or a blaze burner) and cook real meals: stews, soups,
+pasta. Meals feed more and give buffs.
+"""
+tasks = ["item farmersdelight:cooking_pot", "item farmersdelight:stove"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "crops"
+title = "New Crops"
+icon = "farmersdelight:tomato"
+deps = ["seeds"]
+text = """
+Wild crops grow across the land: tomatoes, cabbages, onions, rice by the water. Find them, plant them, never run out.
+"""
+tasks = ["item farmersdelight:tomato 4", "item farmersdelight:cabbage 4", "item farmersdelight:onion 4", "item farmersdelight:rice 4"]
+rewards = ["coins 64", "xp 100"]
+
+[[q]]
+id = "soil"
+title = "Rich Soil"
+icon = "farmersdelight:rich_soil"
+deps = ["crops"]
+text = """
+Organic compost matures into rich soil that grows crops faster and lets mushrooms colonise.
+"""
+tasks = ["item farmersdelight:organic_compost 4", "item farmersdelight:rich_soil 8"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "stew"
+title = "A Proper Meal"
+icon = "farmersdelight:beef_stew"
+deps = ["pot", "crops"]
+text = """
+Cook three different meals in the pot. Comfort and Nourishment effects outlast plain food by a mile.
+"""
+tasks = ["any: item farmersdelight:beef_stew 2 | item farmersdelight:vegetable_soup 2 | item farmersdelight:chicken_soup 2 | item farmersdelight:fish_stew 2 :: Two bowls of a stew or soup", "any: item farmersdelight:fried_rice 2 | item farmersdelight:pasta_with_meatballs 2 | item farmersdelight:mushroom_rice 2 | item farmersdelight:baked_cod_stew 2 :: Two plates of a hearty dish"]
+rewards = ["coins 128", "crate larder"]
+
+[[q]]
+id = "breed"
+title = "Husbandry"
+icon = "minecraft:wheat"
+deps = ["seeds"]
+text = """
+Breed a pair of animals. Pens of cows, sheep and chickens are the backbone of a self-sufficient town.
+"""
+tasks = ["advancement minecraft:husbandry/breed_an_animal :: Breed two animals"]
+rewards = ["coins 32", "item minecraft:lead 2"]
+
+[[q]]
+id = "tame"
+title = "A Loyal Friend"
+icon = "minecraft:bone"
+deps = ["breed"]
+text = """
+Tame an animal: a wolf for the road, a cat for the granary, a horse for the long trip to the Ironspine.
+"""
+tasks = ["advancement minecraft:husbandry/tame_an_animal :: Tame an animal"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "honey"
+title = "Sweet and Safe"
+icon = "minecraft:honey_bottle"
+deps = ["breed"]
+text = """
+Harvest honey with a campfire underneath, so the bees stay calm.
+"""
+tasks = ["advancement minecraft:husbandry/safely_harvest_honey :: Harvest honey safely"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "fishing"
+title = "Gone Fishing"
+icon = "minecraft:fishing_rod"
+deps = ["seeds"]
+text = """
+A quiet road to food and the odd treasure. Catch twenty fish.
+"""
+tasks = ["stat minecraft:fish_caught 20 :: Catch 20 fish"]
+rewards = ["coins 64", "item minecraft:cod 8"]
+
+[[q]]
+id = "seasons"
+title = "The Turning Year"
+icon = "minecraft:clock"
+deps = ["crops"]
+text = """
+Seasons turn here. Some crops love summer, some tolerate autumn, few grow in winter outside a greenhouse. A calendar
+tells you where you are in the year.
+"""
+tasks = ["item sereneseasons:calendar :: Craft a calendar"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "greenhouse"
+title = "Greenhouse"
+icon = "minecraft:glass"
+deps = ["seasons"]
+text = """
+Crops under a glass roof keep growing out of season. Build one; your winter self will thank you.
+"""
+tasks = ["item minecraft:glass 64", "check :: I built a greenhouse"]
+rewards = ["coins 128", "crate builder"]
+
+[[q]]
+id = "mech_farm"
+title = "Mechanical Harvest"
+icon = "create:mechanical_harvester"
+deps = ["soil", "kinetics.farm"]
+text = """
+Harvesters on a moving contraption and a belt to the granary: a farm that needs you only to plan it.
+"""
+tasks = ["check :: I built an automatic Create farm"]
+rewards = ["coins 256", "crate engineer"]
+
+[[q]]
+id = "feast"
+title = "A Feast for the Party"
+icon = "farmersdelight:roast_chicken_block"
+deps = ["stew"]
+text = """
+Feasts are placed on a table and served by the slice to the whole party. Cook one before an expedition.
+"""
+tasks = ["any: item farmersdelight:roast_chicken_block | item farmersdelight:stuffed_pumpkin_block | item farmersdelight:honey_glazed_ham_block | item farmersdelight:shepherds_pie_block :: Cook a feast"]
+rewards = ["coins 256", "xp 200"]
+
+[[q]]
+id = "provisions"
+title = "Expedition Provisions"
+icon = "minecraft:bundle"
+deps = ["stew"]
+text = """
+Pack food for a party of four before a big trip. Deliver a stack of meals to your town's expedition stores.
+"""
+tasks = ["submit farmersdelight:beef_stew 8 :: Deliver 8 beef stews"]
+rewards = ["coins 256", "crate supply_t2"]
+
+[[q]]
+id = "balanced"
+title = "A Balanced Diet"
+icon = "minecraft:golden_carrot"
+deps = ["feast", "fishing", "honey"]
+text = """
+Eat everything that can be eaten (vanilla foods). A long, gentle goal for the dedicated cook.
+"""
+tasks = ["advancement minecraft:husbandry/balanced_diet :: Eat every vanilla food"]
+rewards = ["coins 1024", "announce has eaten everything. Everything."]
+
+[[q]]
+id = "siege_larder"
+title = "The Siege Larder"
+icon = "minecraft:barrel"
+deps = ["provisions", "settlement.tier2"]
+text = """
+A town under siege eats. Stock the town larder before the warning bell; farmers win sieges too.
+"""
+tasks = ["submit minecraft:bread 64 :: Deliver 64 bread", "submit minecraft:cooked_beef 32 :: Deliver 32 steaks"]
+rewards = ["coins 512", "crate munitions"]
+
+[[q]]
+id = "master"
+title = "Master of the Hearth"
+icon = "farmersdelight:cooking_pot"
+deps = ["mech_farm", "feast", "greenhouse", "siege_larder", "tame"]
+notify = true
+text = """
+Fields, pens, kitchens and stores: your town never goes hungry, and your expeditions eat like nobles.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "announce is a Master of the Hearth."]

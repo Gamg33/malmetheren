@@ -1,0 +1,144 @@
+[chapter]
+id = "act5"
+title = "Act V: The Sovereign Ember"
+icon = "minecraft:blaze_powder"
+order = 5
+kind = "campaign"
+reveal = "unlocked"
+summary = """
+Claim the Ember. Cross the Ashen Reach, master the fire of the Nether, storm the Sovereign Vault and defeat the
+Ember Warden. Then decide, freely, whether to bind your town to the siege covenant. Needs Acts II, III and IV.
+"""
+
+[[q]]
+id = "ashen"
+title = "The Ashen Reach"
+icon = "minecraft:red_sand"
+deps = ["act2.act_end", "act3.act_end", "act4.act_end"]
+notify = true
+text = """
+Badlands and volcanic ruin, red stone and old smoke. Nothing grows well here except danger.
+"""
+tasks = ["biome #minecraft:is_badlands :: Enter the badlands"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "nether"
+title = "Through the Fire"
+icon = "minecraft:obsidian"
+deps = ["ashen"]
+text = """
+The Ember was lit with fire from below. To understand it, go there: build a portal and step through.
+"""
+tasks = ["dimension minecraft:the_nether :: Enter the Nether"]
+rewards = ["coins 128", "item minecraft:fire_charge 4"]
+
+[[q]]
+id = "fortress"
+title = "The Fortress Below"
+icon = "minecraft:nether_bricks"
+deps = ["nether"]
+text = """
+Black brick bridges over lava seas. Find a fortress.
+"""
+tasks = ["structure minecraft:fortress :: Find a Nether fortress"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "ember_kin"
+title = "Ember-Kin"
+icon = "minecraft:blaze_rod"
+deps = ["fortress"]
+text = """
+Blazes carry a spark of the same fire. Their rods will be needed to face the Warden.
+"""
+tasks = ["kill minecraft:blaze 6 :: Defeat 6 blazes", "item minecraft:blaze_rod 6 :: Carry 6 blaze rods"]
+rewards = ["coins 256", "item minecraft:magma_cream 4"]
+
+[[q]]
+id = "vault"
+title = "The Sovereign Vault"
+icon = "minecraft:polished_blackstone_bricks"
+deps = ["ashen"]
+text = """
+A broken road, encounter ruins, an outer gate and a guard court, then a grand stair to a glowing sealed door.
+Whoever built this wanted the Ember kept in, or everyone else kept out.
+"""
+tasks = ["discover sovereign_vault"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "court"
+title = "The Guard Court"
+icon = "minecraft:iron_bars"
+deps = ["vault"]
+text = """
+The court is held by the vault's last garrison. Break through to the stair.
+"""
+tasks = ["event expedition.vault_court :: Clear the guard court"]
+rewards = ["coins 512", "crate supply_t3"]
+
+[[q]]
+id = "chamber"
+title = "Chamber of the Ember"
+icon = "minecraft:magma_block"
+deps = ["court"]
+text = """
+A circular vault of radial lanes, braziers and a pillar ring around a single pedestal, lit from above. The Ember
+rests there. So does its warden.
+"""
+tasks = ["discover chamber_of_the_ember"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "ember_warden"
+title = "The Ember Warden"
+icon = "minecraft:blaze_powder"
+deps = ["chamber", "ember_kin"]
+notify = true
+text = """
+It heats with every blow it lands and bursts when it overheats. Bait the burst, dodge into the recovery alcoves,
+punish the cooldown. Every member of the party in the arena earns the victory.
+"""
+tasks = ["event boss.ember_warden :: Defeat the Ember Warden"]
+rewards = ["item @ember_shard", "coins 1024", "crate supply_t4", "xp 800", "announce took the Sovereign Ember from its warden."]
+
+[[q]]
+id = "choice"
+title = "The Weight of the Ember"
+icon = "minecraft:lodestone"
+deps = ["ember_warden"]
+text = """
+The Ember is power, and power draws attention. Placed in your town's ward pedestal, it binds your settlement to a
+covenant: periodic sieges, announced well in advance and fought only when your people agree they are ready,
+in return for pact boons, recipes and a siege reward track.
+You do not have to. Keep adventuring and the Ember stays a trophy. This is your town's choice, never the game's.
+"""
+tasks = ["check :: I understand the covenant"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "covenant"
+title = "Seal the Covenant"
+icon = "minecraft:respawn_anchor"
+deps = ["choice", "settlement.tier3"]
+text = """
+Optional. Your mayor places the Ember and confirms the covenant on the pedestal screen, which shows the difficulty
+and the first preparation window (two real days at least). Nothing attacks while nobody is online.
+The War Council chapter covers towers, waves and victory.
+"""
+tasks = ["event covenant.sealed :: Seal the siege covenant"]
+rewards = ["coins 1024", "crate munitions", "announce sealed the siege covenant. Their town will be tested."]
+
+[[q]]
+id = "act_end"
+title = "Keeper of the Ember"
+icon = "minecraft:beacon"
+deps = ["choice"]
+notify = true
+text = """
+Whatever you chose, the Ember is yours. And in its light the Veil Wardens see what they feared: the Wound of Night
+is widening.
+"""
+tasks = ["check :: Answer the Wardens"]
+rewards = ["coins 1024", "xp 600", "announce keeps the Sovereign Ember (Act V complete)."]

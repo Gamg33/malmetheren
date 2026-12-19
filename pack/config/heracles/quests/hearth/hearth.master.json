@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:cooking_pot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Master of the Hearth\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Fields, pens, kitchens and stores: your town never goes hungry, and your expeditions eat like nobles."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.feast",
+    "hearth.greenhouse",
+    "hearth.mech_farm",
+    "hearth.siege_larder",
+    "hearth.tame"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim the title"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Master of the Hearth.\", \"color\": \"gold\"}]"
+    }
+  }
+}

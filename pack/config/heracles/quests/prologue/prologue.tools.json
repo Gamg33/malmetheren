@@ -1,0 +1,83 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Tools of the Trade\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wood, then stone. Any one of these will do for now. If you would rather not punch trees, the Exchange sells logs and tools for coin."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.welcome"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "minecraft:stone_pickaxe",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "minecraft:stone_axe",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "minecraft:stone_shovel",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "minecraft:iron_pickaxe",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold a stone tool or better"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 16
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

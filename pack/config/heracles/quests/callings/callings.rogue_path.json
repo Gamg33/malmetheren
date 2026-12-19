@@ -1,0 +1,81 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Rogue: The Path Divides\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Where you strike matters more than how hard. The Rogue is scouting and burst, fuelled by stamina and combo.",
+      "At level 3, choose your path: Shadow or Saboteur. Carry two ender pearls for a quick exit to show you mean it."
+    ],
+    "groups": {
+      "The Twelve Callings": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "callings.shrines"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Reach Rogue level 3 and choose a path",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.class.rogue.path",
+          "title": "Class milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:nether_star",
+              "count": 1
+            }
+          },
+          "description": "Tracked by the class system: choosing a calling, path and levels."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:ender_pearl",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 150
+    }
+  }
+}

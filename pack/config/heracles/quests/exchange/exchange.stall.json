@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:vendor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Open a Stall\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A vendor sells your goods while you are away, at your price. Set one up at your settlement or the Stonebridge market: bread, ore, ship parts, spell scrolls, whatever you make best."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.sell"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "numismatics:vendor",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "My vendor is stocked and priced"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

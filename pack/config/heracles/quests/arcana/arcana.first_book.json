@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:copper_spell_book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Spellbook of Your Own\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A spellbook holds the spells you have inscribed; carry it in your spellbook slot and cast from the spell wheel.",
+      "Mana regenerates; cheap spells are for often, strong ones are for when it counts."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.essence"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:copper_spell_book",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:iron_spell_book",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:gold_spell_book",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold a spellbook"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

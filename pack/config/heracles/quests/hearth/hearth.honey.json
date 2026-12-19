@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:honey_bottle",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Sweet and Safe\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Harvest honey with a campfire underneath, so the bees stay calm."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          72,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.breed"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:husbandry/safely_harvest_honey"
+      ],
+      "title": "Harvest honey safely"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

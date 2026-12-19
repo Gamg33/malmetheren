@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cannon_builder",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Cannon Builder\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The cannon builder pushes the pieces together and welds them into one gun."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.barrel",
+    "artillery.mount"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cannon_builder",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:creeper_head",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Silent Ones\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Creepers make no noise until the hiss. Counter: awareness, a shield, a bow."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.hunter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:creeper"
+      },
+      "amount": 10
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:tnt",
+        "count": 2
+      }
+    }
+  }
+}

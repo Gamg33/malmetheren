@@ -1,0 +1,94 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:arcane_essence",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Essence of the Arcane\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Arcane essence is the raw stuff of spellcraft. It drops from magical foes, comes out of disenchanting at the cauldron, and the Lantern Archive trades it."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.calling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:arcane_essence",
+      "amount": 4,
+      "collection": "AUTOMATIC",
+      "title": "Gather 4 arcane essence"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Arcane satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:amethyst_shard",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 8
+          }
+        }
+      }
+    }
+  }
+}

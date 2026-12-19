@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond_chestplate",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cover Me in Diamonds\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Diamond armour. The miners will tell you to dig; the merchants will sell it to you; the dungeons hand it out to the lucky. Wear a piece."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arms.iron_set"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/shiny_gear"
+      ],
+      "title": "Wear a piece of diamond armour"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

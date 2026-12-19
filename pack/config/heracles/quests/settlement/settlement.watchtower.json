@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Watchtower\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A tall tower with a view of the approaches: in a siege it gives early warning and scouting information."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          144,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.tier2",
+    "settlement.walls"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Our watchtower is marked"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

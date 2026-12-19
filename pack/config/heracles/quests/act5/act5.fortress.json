@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Fortress Below\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Black brick bridges over lava seas. Find a fortress."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:fortress",
+      "title": "Find a Nether fortress"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

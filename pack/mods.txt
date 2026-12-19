@@ -26,3 +26,7 @@
 # Layer 4: food and farming
 4  farmers-delight              latest
 4  serene-seasons               latest
+
+# Layer 5: quest book and economy (questline source: pack/questline/, generated to pack/config/heracles/)
+5  odyssey-quests               latest
+5  numismatics                  latest

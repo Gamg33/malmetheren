@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:end_stone_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Skybreak Monastery\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Islands of rock and ruin hang in the sky east of everything. Rope bridges, a landing deck and the monastery where the monks once watched over the routes. Only a ship can take you there."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          144,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.chart"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.skybreak_monastery",
+      "title": "Discover The Skybreak Monastery",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 300
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:oak_stairs",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Crew Stations\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Seats for a crew: a pilot, a lookout, a gunner later. Fly with a friend aboard."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          144,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.first_flight"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I flew with a passenger aboard"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cake",
+        "count": 1
+      }
+    }
+  }
+}

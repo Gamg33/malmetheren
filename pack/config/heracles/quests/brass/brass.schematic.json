@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:schematicannon",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Blueprints\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Save a build as a schematic and print it with the schematicannon. Share ship hulls, tower designs and farm modules between players."
+    ],
+    "groups": {
+      "Workshop II: Brass and Precision": {
+        "position": [
+          180,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.precision"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:schematic_table",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:schematicannon",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t3": {
+      "type": "heracles:item",
+      "item": "create:empty_schematic",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

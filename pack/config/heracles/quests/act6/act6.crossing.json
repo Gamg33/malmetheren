@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chain",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Lanternless Crossing\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A broken causeway over a void, where the lanterns went out long ago. Cross it, light what you can, and come back."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          180,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.cross_veil"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.lanternless_crossing",
+      "title": "Discover The Lanternless Crossing",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

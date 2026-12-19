@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bell",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Village Drill\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Before your own town faces a siege, defend someone else's. Win a village raid."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.outpost"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/hero_of_the_village"
+      ],
+      "title": "Defend a village from a raid"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Quartermaster's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:arrow",
+            "count": 64
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gunpowder",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:tnt",
+            "count": 4
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:shield",
+            "count": 1
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_apple",
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

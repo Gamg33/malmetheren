@@ -1,0 +1,78 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Guild's Offer\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Free Town Guild will charter any party that can hold land: a Town Hall, a claim, a stockpile and beds.",
+      "You can raise your hall at Emberwatch or on any unclaimed, approved land. Towns are cooperative; nobody can attack yours while you are away."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.emberwatch",
+    "act1.iron"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Accept the Guild's charter"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Town Charter",
+            "italic": false,
+            "color": "gold"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Grants the right to raise a Town Hall",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "on unclaimed, approved land.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

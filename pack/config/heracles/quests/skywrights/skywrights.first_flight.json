@@ -1,0 +1,81 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:feather",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"First Flight\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Take off, climb above the trees, fly a loop and come back down. Everyone remembers their first.",
+      "Server note: flying aboard ships is allowed (allow-flight is on), so nobody gets kicked mid-air."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.assemble"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I flew my own ship"
+    },
+    "t2": {
+      "type": "heracles:location",
+      "title": "Reach Y 120",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:feather",
+          "count": 1
+        }
+      },
+      "description": {
+        "text": "Be at Y 120 or higher."
+      },
+      "predicate": {
+        "position": {
+          "y": {
+            "min": 120.0
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 300
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" took to the sky for the first time.\", \"color\": \"gold\"}]"
+    }
+  }
+}

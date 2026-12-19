@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:andesite_depositor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Pay to Pass\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A depositor emits redstone when paid. Toll gates, paid doors, a coin-operated train station."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.stall"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "numismatics:andesite_depositor",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "numismatics:brass_depositor",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold a depositor"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

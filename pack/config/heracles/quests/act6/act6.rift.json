@@ -1,0 +1,128 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_breath",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Rift Unmade\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Face what waits in the cathedral and close the rift. Phases change as the wards fall; counter windows follow every pattern. Scaled to your party, from two players to a full company."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          288,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.cathedral"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Defeat the power in the Cathedral of the Rift",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.boss.rift_sovereign",
+          "title": "Defeat a named foe",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:wither_skeleton_skull",
+              "count": 1
+            }
+          },
+          "description": "Every party member within the arena gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sun",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Champion's cache (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 6
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 8
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:netherite_scrap",
+            "count": 1
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:enchanted_golden_apple",
+            "count": 1
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 2000
+    },
+    "r4": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" closed the Rift. The Veil holds!\", \"color\": \"gold\"}]"
+    }
+  }
+}

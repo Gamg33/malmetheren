@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gold_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Gold-Hungry\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Piglins trade if you wear gold and attack if you do not; brutes never trade. Counter: gold armour, or a party."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          0,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:piglin_brute"
+      },
+      "amount": 2
+    },
+    "t2": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:nether/distract_piglin"
+      ],
+      "title": "Distract a piglin with gold"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

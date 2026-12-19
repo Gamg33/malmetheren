@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:crying_obsidian",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Wound of Night\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "At the edge of corrupted wilderness: an expedition lodge, a brass ward engine, a supply cache and a ring of soul lanterns around a bluff. On the bluff, a spired gate onto somewhere else."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.act_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.wound_of_night",
+      "title": "Discover The Wound of Night",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

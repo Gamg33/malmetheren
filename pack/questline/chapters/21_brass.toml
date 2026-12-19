@@ -1,0 +1,184 @@
+[chapter]
+id = "brass"
+title = "Workshop II: Brass and Precision"
+icon = "create:brass_ingot"
+order = 21
+kind = "guild"
+summary = """
+Zinc, heated mixing, brass, rose quartz and electron tubes, sequenced assembly of precision mechanisms, deployers,
+mechanical arms and crafters, steam power, schematics and displays. Precision parts feed airships, cannons and the
+endgame ward engine.
+"""
+
+[[q]]
+id = "zinc"
+title = "A Grey Metal"
+icon = "create:raw_zinc"
+deps = ["kinetics.licence"]
+notify = true
+text = """
+Zinc ore lives in the mid-depths. Mine it, drill a zinc vein, or buy ingots at the Exchange.
+"""
+tasks = ["any: item create:raw_zinc 8 | item create:zinc_ingot 8 :: Gather 8 raw zinc or zinc ingots"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "burner"
+title = "Feed the Flame"
+icon = "create:blaze_burner"
+deps = ["zinc"]
+text = """
+Brass needs heat. Catch a blaze in an empty blaze burner (or buy one from a brave merchant) and put it under your
+basin.
+"""
+tasks = ["item create:blaze_burner"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "brass"
+title = "Brass"
+icon = "create:brass_ingot"
+deps = ["burner"]
+text = """
+Copper and zinc in a heated basin under a mixer. Brass is the metal of precision.
+"""
+tasks = ["item create:brass_ingot 16"]
+rewards = ["coins 128", "xp 150"]
+
+[[q]]
+id = "casing"
+title = "Brass Casing"
+icon = "create:brass_casing"
+deps = ["brass"]
+text = """
+Brass casing houses the smart machines.
+"""
+tasks = ["item create:brass_casing 8"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "quartz"
+title = "Rose Quartz"
+icon = "create:polished_rose_quartz"
+deps = ["brass"]
+text = """
+Quartz soaked in redstone, then polished on sandpaper: polished rose quartz makes electron tubes, the brains of
+brass machines.
+"""
+tasks = ["item create:polished_rose_quartz 4", "item create:electron_tube 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "precision"
+title = "Precision Mechanism"
+icon = "create:precision_mechanism"
+deps = ["quartz", "casing"]
+notify = true
+text = """
+Sequenced assembly: a golden sheet passed through deployers and presses in order until it becomes a precision
+mechanism. Fiddly once, automatic forever.
+"""
+tasks = ["item create:precision_mechanism 2"]
+rewards = ["coins 256", "crate engineer_t2"]
+
+[[q]]
+id = "deployer"
+title = "A Helping Hand"
+icon = "create:deployer"
+deps = ["casing"]
+text = """
+A deployer uses items like a player: places, clicks, applies. The heart of sequenced assembly.
+"""
+tasks = ["item create:deployer 2"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "arm"
+title = "Mechanical Arm"
+icon = "create:mechanical_arm"
+deps = ["precision"]
+text = """
+The arm picks up from one place and puts down in another, across a whole workshop.
+"""
+tasks = ["item create:mechanical_arm"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "crafters"
+title = "Mechanical Crafters"
+icon = "create:mechanical_crafter"
+deps = ["quartz"]
+text = """
+A grid of mechanical crafters builds large recipes, including some only they can make.
+"""
+tasks = ["item create:mechanical_crafter 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "speed"
+title = "Speed Control"
+icon = "create:rotation_speed_controller"
+deps = ["precision"]
+text = """
+A rotation speed controller sets an exact RPM. Fans, drills and propellers all care.
+"""
+tasks = ["item create:rotation_speed_controller"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "steam"
+title = "Full Steam"
+icon = "create:steam_engine"
+deps = ["burner", "kinetics.licence"]
+text = """
+A fluid tank over blaze burners, a steam engine on its side: real power for real factories and shipyards.
+"""
+tasks = ["item create:steam_engine", "item create:fluid_tank 4"]
+rewards = ["coins 256", "xp 200"]
+
+[[q]]
+id = "schematic"
+title = "Blueprints"
+icon = "create:schematicannon"
+deps = ["precision"]
+text = """
+Save a build as a schematic and print it with the schematicannon. Share ship hulls, tower designs and farm modules
+between players.
+"""
+tasks = ["item create:schematic_table", "item create:schematicannon", "item create:empty_schematic 2"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "display"
+title = "Information Age"
+icon = "create:display_board"
+deps = ["quartz"]
+text = """
+Display links read machines and write to display boards: stock counts, train times, siege forecasts on your town
+wall.
+"""
+tasks = ["item create:display_link", "item create:display_board 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "smart"
+title = "Smart Logistics"
+icon = "create:brass_funnel"
+deps = ["casing"]
+text = """
+Brass funnels and tunnels filter and split. Sort a whole mine's output without a single hopper.
+"""
+tasks = ["item create:brass_funnel 4", "item create:brass_tunnel 2"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "master"
+title = "Master of Brass"
+icon = "create:brass_block"
+deps = ["arm", "crafters", "speed", "steam", "schematic", "display", "smart", "deployer"]
+notify = true
+text = """
+You build machines that build machines. The trains and package networks of the third workshop are next.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "crate engineer_t2", "announce is a Master of Brass."]

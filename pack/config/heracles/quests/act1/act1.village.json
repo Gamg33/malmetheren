@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Neighbours\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Villages still dot the frontier, stubborn and self-reliant. Find one. Their trades are a fair road to gear and enchanted books for anyone who would rather barter than dig."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.outset"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "#minecraft:village",
+      "title": "Find a village"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

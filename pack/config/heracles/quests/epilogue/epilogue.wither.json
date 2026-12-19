@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wither_skeleton_skull",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Withered King\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Three skulls and soul sand call a storm of a creature. Summon it somewhere you do not mind losing, and destroy it."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.dawn"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:wither"
+      },
+      "amount": 1,
+      "title": "Defeat the Wither"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" destroyed the Withered King.\", \"color\": \"gold\"}]"
+    }
+  }
+}

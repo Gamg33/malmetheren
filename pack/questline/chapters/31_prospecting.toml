@@ -1,0 +1,168 @@
+[chapter]
+id = "prospecting"
+title = "The Prospector's Path"
+icon = "minecraft:iron_pickaxe"
+order = 31
+kind = "guild"
+summary = """
+Mining as a profession, never a chore: ores by hand, Create's ore doubling, and Create Ore Excavation's vein finders
+and drilling machines for regenerating deposits that never strip the permanent world. Miners sell to everyone else.
+"""
+
+[[q]]
+id = "pick"
+title = "A Good Pick"
+icon = "minecraft:iron_pickaxe"
+deps = ["prologue.tools"]
+text = """
+An iron pickaxe opens most ores. If you like the quiet of the deep, this is your road.
+"""
+tasks = ["advancement minecraft:story/iron_tools :: Make an iron pickaxe"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "coal_copper"
+title = "Coal and Copper"
+icon = "minecraft:raw_copper"
+deps = ["pick"]
+text = """
+The shallow ores. Coal for fuel, copper for Create, lightning rods and sheets.
+"""
+tasks = ["item minecraft:coal 32", "item minecraft:raw_copper 24"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "iron_gold"
+title = "Iron and Gold"
+icon = "minecraft:raw_gold"
+deps = ["coal_copper"]
+text = """
+Deeper: iron for everything, gold for precision and trade.
+"""
+tasks = ["item minecraft:raw_iron 24", "item minecraft:raw_gold 8"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "zinc"
+title = "Zinc Seams"
+icon = "create:raw_zinc"
+deps = ["coal_copper"]
+text = """
+Create's zinc ore sits in the middle depths; you need it for brass.
+"""
+tasks = ["item create:raw_zinc 16"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "doubling"
+title = "More From Less"
+icon = "create:crushed_raw_iron"
+deps = ["iron_gold", "kinetics.crushing"]
+text = """
+Crush raw ore before smelting and wash the crushed ore with a fan: more ingots and useful byproducts from every ore
+you dig.
+"""
+tasks = ["item create:crushed_raw_iron 16", "item create:crushed_raw_gold 8"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "redstone_lapis"
+title = "Red and Blue"
+icon = "minecraft:redstone"
+deps = ["iron_gold"]
+text = """
+Redstone for machines and quartz, lapis for enchanting and inks.
+"""
+tasks = ["item minecraft:redstone 32", "item minecraft:lapis_lazuli 16"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "deep"
+title = "Into the Deepslate"
+icon = "minecraft:deepslate"
+deps = ["iron_gold"]
+text = """
+Below Y 0 the stone turns dark and the diamonds start. Mine one.
+"""
+tasks = ["advancement minecraft:story/mine_diamond :: Mine a diamond"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "geode"
+title = "Geode"
+icon = "minecraft:amethyst_cluster"
+deps = ["pick"]
+text = """
+Amethyst geodes glitter in the stone. Shards feed spyglasses, the Rootwoven sockets and the ward engine.
+"""
+tasks = ["item minecraft:amethyst_shard 16"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "vein_finder"
+title = "Read the Rock"
+icon = "createoreexcavation:vein_finder"
+deps = ["iron_gold", "kinetics.power"]
+text = """
+A vein finder reveals the large ore veins under a chunk. Veins regenerate and can be drilled forever by a machine,
+without carving up the world.
+"""
+tasks = ["item createoreexcavation:vein_finder"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "drilling"
+title = "The Drilling Machine"
+icon = "createoreexcavation:drilling_machine"
+deps = ["vein_finder", "brass.brass"]
+text = """
+Set a drilling machine over a vein, fit a drill head, feed it rotation and water, and ore flows. Output and speed
+are tuned for this server; maintenance matters.
+"""
+tasks = ["item createoreexcavation:drilling_machine", "any: item createoreexcavation:drill | item createoreexcavation:diamond_drill | item createoreexcavation:netherite_drill :: Hold a drill head"]
+rewards = ["coins 512", "crate engineer_t2"]
+
+[[q]]
+id = "extractor"
+title = "Deep Fluids"
+icon = "createoreexcavation:extractor"
+deps = ["drilling"]
+text = """
+Some veins hold fluids rather than ore. The extractor pumps them up.
+"""
+tasks = ["item createoreexcavation:extractor"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "debris"
+title = "Ancient Debris"
+icon = "minecraft:ancient_debris"
+deps = ["deep", "act5.nether"]
+text = """
+The rarest ore of all, deep in the Nether, and blast-proof.
+"""
+tasks = ["advancement minecraft:nether/obtain_ancient_debris :: Obtain ancient debris"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "supplier"
+title = "The Town's Supplier"
+icon = "minecraft:chest"
+deps = ["drilling", "doubling"]
+text = """
+Sell a regular supply to your town or the Exchange through the Standing Contracts. Miners keep everyone building.
+"""
+tasks = ["submit minecraft:iron_ingot 64 :: Deliver 64 iron ingots to the town stores"]
+rewards = ["coins 384", "crate supply_t3"]
+
+[[q]]
+id = "master"
+title = "Master Prospector"
+icon = "minecraft:diamond_pickaxe"
+deps = ["supplier", "extractor", "geode", "redstone_lapis", "zinc"]
+notify = true
+text = """
+You know where everything is, how deep, and how to get it out without wrecking the world.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "announce is a Master Prospector."]

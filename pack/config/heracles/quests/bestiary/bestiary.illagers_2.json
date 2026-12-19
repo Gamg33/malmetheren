@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:totem_of_undying",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Illagers: The Conjurers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Evokers summon fangs and vexes and carry totems; ravagers break shields and lines.",
+      "Counter: rush the caster, split around the beast."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          72,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.illagers_1"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:evoker"
+      },
+      "amount": 2
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:ravager"
+      },
+      "amount": 1
+    },
+    "t3": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:vex"
+      },
+      "amount": 6
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

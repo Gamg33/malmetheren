@@ -1,0 +1,72 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:red_bed",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Roof and a Bed\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A bed sets where you wake after a bad night. Sleep in one, or simply carry one.",
+      "Tip: the hall is always safe if you are caught out at dusk."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.tools"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "#minecraft:beds",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:advancement",
+          "advancements": [
+            "minecraft:adventure/sleep_in_bed"
+          ]
+        }
+      },
+      "title": "Own a bed or sleep in one"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 2
+      }
+    }
+  }
+}

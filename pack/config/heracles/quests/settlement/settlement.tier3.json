@@ -1,0 +1,125 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lectern",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Town\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Tier 3: an air dock, a forge, a watchtower and a boss mark from a chapter dungeon. Unlocks crew-supported defences, upgrade research and the siege invitation."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.air_dock",
+    "settlement.forge",
+    "settlement.watchtower"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Upgrade to Town",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.town.tier.3",
+          "title": "Settlement milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Tracked by your Town Hall charter."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Veteran supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gold_ingot",
+            "count": 16
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 16
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 2
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 24
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" raised their settlement to a Town.\", \"color\": \"gold\"}]"
+    }
+  }
+}

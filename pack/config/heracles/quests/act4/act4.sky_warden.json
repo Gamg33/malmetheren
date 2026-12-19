@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:trident",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Sky Warden\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The monastery's guardian never stopped guarding. It strikes from the air and dives at docked ships. Fight it on the deck, keep your ship clear, and watch for the lightning tell."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          180,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.skybreak"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Defeat the Sky Warden",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.boss.sky_warden",
+          "title": "Defeat a named foe",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:wither_skeleton_skull",
+              "count": 1
+            }
+          },
+          "description": "Every party member within the arena gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Champion's cache (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 6
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 8
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:netherite_scrap",
+            "count": 1
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:enchanted_golden_apple",
+            "count": 1
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" defeated the Sky Warden of Skybreak.\", \"color\": \"gold\"}]"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Stronghold\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Tier 4: a completed covenant siege, a reinforced core and full supply readiness. Unlocks artillery emplacements, coordinated waves and advanced rituals."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.tier3",
+    "siege.victory"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Upgrade to Stronghold",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.town.tier.4",
+          "title": "Settlement milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Tracked by your Town Hall charter."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Champion's cache (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 6
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 8
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:netherite_scrap",
+            "count": 1
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:enchanted_golden_apple",
+            "count": 1
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" raised their settlement to a Stronghold.\", \"color\": \"gold\"}]"
+    }
+  }
+}

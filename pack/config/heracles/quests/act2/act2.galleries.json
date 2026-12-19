@@ -1,0 +1,115 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cobweb",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Clear the Lower Galleries\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Spiders have nested in the lower galleries and the dead walk the old shafts. Clear enough of them that the miners can go back to work."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.mine_gate"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:cave_spider"
+      },
+      "amount": 6,
+      "title": "Defeat 6 cave spiders"
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:skeleton"
+      },
+      "amount": 10,
+      "title": "Defeat 10 skeletons"
+    },
+    "t3": {
+      "type": "heracles:structure",
+      "structures": "#minecraft:mineshaft",
+      "title": "Find an old mineshaft"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Frontier supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cobblestone",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:oak_log",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:bread",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:torch",
+            "count": 32
+          }
+        }
+      }
+    }
+  }
+}

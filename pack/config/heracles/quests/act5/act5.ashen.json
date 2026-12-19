@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:red_sand",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Ashen Reach\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Badlands and volcanic ruin, red stone and old smoke. Nothing grows well here except danger."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.act_end",
+    "act3.act_end",
+    "act4.act_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "#minecraft:is_badlands",
+      "title": "Enter the badlands"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

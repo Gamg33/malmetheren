@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:cooking_pot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Cooking Pot\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Set a cooking pot over a heat source (a campfire, a stove or a blaze burner) and cook real meals: stews, soups, pasta. Meals feed more and give buffs."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.knife"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "farmersdelight:cooking_pot",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "farmersdelight:stove",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

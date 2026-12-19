@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:magma_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Chamber of the Ember\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A circular vault of radial lanes, braziers and a pillar ring around a single pedestal, lit from above. The Ember rests there. So does its warden."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.court"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.chamber_of_the_ember",
+      "title": "Discover Chamber of the Ember",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

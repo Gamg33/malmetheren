@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bell",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Five Kinds of Village\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Plains, desert, savanna, snowy and taiga villages each build differently. Visit all five."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cold",
+    "atlas.dry"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:village_plains"
+    },
+    "t2": {
+      "type": "heracles:structure",
+      "structures": "minecraft:village_desert"
+    },
+    "t3": {
+      "type": "heracles:structure",
+      "structures": "minecraft:village_savanna"
+    },
+    "t4": {
+      "type": "heracles:structure",
+      "structures": "minecraft:village_snowy"
+    },
+    "t5": {
+      "type": "heracles:structure",
+      "structures": "minecraft:village_taiga"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald",
+        "count": 8
+      }
+    }
+  }
+}

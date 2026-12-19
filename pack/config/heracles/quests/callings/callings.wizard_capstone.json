@@ -1,0 +1,123 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:enchanted_book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wizard: Capstone\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Level 10, for now the highest: the Wizard capstone, built around counter ward. A defining moment; the server will hear of it."
+    ],
+    "groups": {
+      "The Twelve Callings": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "callings.wizard_signature"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Reach Wizard level 10",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.class.wizard.10",
+          "title": "Class milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:nether_star",
+              "count": 1
+            }
+          },
+          "description": "Tracked by the class system: choosing a calling, path and levels."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Veteran supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gold_ingot",
+            "count": 16
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 16
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 2
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 24
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" mastered the Wizard Calling.\", \"color\": \"gold\"}]"
+    }
+  }
+}

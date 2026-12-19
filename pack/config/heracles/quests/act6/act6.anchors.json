@@ -1,0 +1,116 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lodestone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Three Ward Anchors\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Set three ward anchors around the bell and hold them while the Wardens ring it down. Then extract with the luminous relics before the mire takes them back."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.bell"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Ring down the bell and extract",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.expedition.bell_beneath_the_mire",
+          "title": "Clear an expedition",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:iron_door",
+              "count": 1
+            }
+          },
+          "description": "Finish the expedition with your party; every member present gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Archivist's satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 8
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:blaze_rod",
+            "count": 8
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" rang down the Bell Beneath the Mire.\", \"color\": \"gold\"}]"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_wool",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Lift\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Something has to hold the ship up: a balloon envelope or lifting surfaces. Build your first source of lift and see how much weight it carries."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.guild"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I have built a source of lift"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

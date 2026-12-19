@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:oak_sign",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Standing Board\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "These contracts never close. Bring goods, press Submit, claim the coin, and the contract resets."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.no_mining"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Show me the contracts"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

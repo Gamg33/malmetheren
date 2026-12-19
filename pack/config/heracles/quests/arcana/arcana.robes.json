@@ -1,0 +1,88 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:wandering_magician_helmet",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Robes of the School\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Casters' armour trades protection for mana and spell power. Wear a piece of any school's set."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.anvil"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:wandering_magician_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:pyromancer_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:electromancer_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:cryomancer_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt5": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:archevoker_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt6": {
+          "type": "heracles:item",
+          "item": "irons_spellbooks:priest_helmet",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold a caster's helmet"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

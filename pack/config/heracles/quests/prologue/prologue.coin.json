@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Weight of Coin\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Realms trade in Guild coin. From small to large:",
+      "spur (1), bevel (8), sprocket (16), cog (64), crown (512), sun (4096).",
+      "Quests pay in coin. Coin buys ore, tools and food at the Exchange and at any player's vendor, and can sit safely in a bank account."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.hall"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I know my coins"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

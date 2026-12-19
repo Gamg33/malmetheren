@@ -1,0 +1,118 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chest_minecart",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Caravan Guard\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wagons leave Stonebridge loaded and do not always arrive. When a caravan event appears on the road near you, see it through."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.stonebridge"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Guard a caravan to its destination",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.event.caravan",
+          "title": "World event",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:bell",
+              "count": 1
+            }
+          },
+          "description": "Help resolve a public event near you."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Expedition supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_alloy",
+            "count": 32
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cooked_beef",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 16
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:heart_of_the_sea",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wrecks and Ruins\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A shipwreck, an ocean ruin and some buried treasure."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          210
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.sailor"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "#minecraft:shipwreck"
+    },
+    "t2": {
+      "type": "heracles:structure",
+      "structures": "#minecraft:ocean_ruin"
+    },
+    "t3": {
+      "type": "heracles:structure",
+      "structures": "minecraft:buried_treasure"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

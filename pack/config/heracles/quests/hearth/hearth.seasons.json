@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:clock",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Turning Year\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Seasons turn here. Some crops love summer, some tolerate autumn, few grow in winter outside a greenhouse. A calendar tells you where you are in the year."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          72,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.crops"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "sereneseasons:calendar",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft a calendar"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

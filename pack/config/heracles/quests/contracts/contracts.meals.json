@@ -1,0 +1,77 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:beef_stew",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Hot Meals\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Eight cooked meals from the pot, any of these."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board",
+    "hearth.pot"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "farmersdelight:beef_stew",
+          "amount": 8,
+          "collection": "MANUAL"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "farmersdelight:vegetable_soup",
+          "amount": 8,
+          "collection": "MANUAL"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "farmersdelight:fried_rice",
+          "amount": 8,
+          "collection": "MANUAL"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "farmersdelight:pasta_with_meatballs",
+          "amount": 8,
+          "collection": "MANUAL"
+        }
+      },
+      "title": "Deliver 8 meals"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

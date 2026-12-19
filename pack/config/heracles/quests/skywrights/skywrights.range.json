@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:compass",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Long Haul\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Fly from the Wayfarer Hall to Saltwind Skyport, or any two points at least a kilometre apart, without touching the ground."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.cargo",
+    "skywrights.landing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I flew a kilometre in one go"
+    },
+    "t2": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.saltwind_skyport",
+      "title": "Discover Saltwind Skyport",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

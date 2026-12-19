@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:crying_obsidian",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Broken Portals\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Someone tried to leave before you. Find a ruined portal."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          240
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "#minecraft:ruined_portal"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

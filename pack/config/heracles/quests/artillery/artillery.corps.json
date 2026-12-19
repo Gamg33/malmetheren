@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cannon_mount",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Artillery Corps\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Cannons are built, not crafted: cast or bored barrel sections assembled on a mount. Heavy, loud and the answer to armoured siege breakers."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.brass"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Enlist"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chiseled_stone_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Monument\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Build something for no reason except pride: a statue, a bell tower, a garden. Towns are for living in."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          216,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.tier3"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "We built a monument"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Builder's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:stone_bricks",
+            "count": 128
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:spruce_planks",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 64
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lantern",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:terracotta",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

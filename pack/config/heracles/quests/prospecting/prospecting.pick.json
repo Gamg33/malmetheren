@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Good Pick\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "An iron pickaxe opens most ores. If you like the quiet of the deep, this is your road."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.tools"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/iron_tools"
+      ],
+      "title": "Make an iron pickaxe"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:respawn_anchor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Seal the Covenant\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Optional. Your mayor places the Ember and confirms the covenant on the pedestal screen, which shows the difficulty and the first preparation window (two real days at least). Nothing attacks while nobody is online.",
+      "The War Council chapter covers towers, waves and victory."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.choice",
+    "settlement.tier3"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Seal the siege covenant",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.covenant.sealed",
+          "title": "Seal the covenant",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:blaze_powder",
+              "count": 1
+            }
+          },
+          "description": "Your mayor places the Sovereign Ember and confirms the covenant. Never automatic."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Quartermaster's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:arrow",
+            "count": 64
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gunpowder",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:tnt",
+            "count": 4
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:shield",
+            "count": 1
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_apple",
+            "count": 2
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" sealed the siege covenant. Their town will be tested.\", \"color\": \"gold\"}]"
+    }
+  }
+}

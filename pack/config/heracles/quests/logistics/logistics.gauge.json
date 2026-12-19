@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:factory_gauge",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Factory Gauges\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Factory gauges keep a stock level topped up by requesting ingredients and crafting on demand. Point one at your siege arrows."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          108,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.stock"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:factory_gauge",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

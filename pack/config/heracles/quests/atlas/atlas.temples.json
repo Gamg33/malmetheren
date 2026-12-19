@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chiseled_sandstone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Temples\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A desert pyramid and a jungle temple, both trapped."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          150
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.dry",
+    "atlas.wet"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:desert_pyramid"
+    },
+    "t2": {
+      "type": "heracles:structure",
+      "structures": "minecraft:jungle_pyramid"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

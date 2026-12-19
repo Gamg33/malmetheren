@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:redstone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Red and Blue\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Redstone for machines and quartz, lapis for enchanting and inks."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prospecting.iron_gold"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:redstone",
+      "amount": 32,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:lapis_lazuli",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

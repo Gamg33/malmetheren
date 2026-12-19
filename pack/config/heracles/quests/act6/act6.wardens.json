@@ -1,0 +1,96 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:soul_torch",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Veil Wardens\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Wardens have held the Wound for a generation with too few hands. Earn their trust with a few of their contracts and they will give you a lantern that pushes back dread."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.wound"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Reach friendly standing with the Veil Wardens",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.faction.veil_wardens.1",
+          "title": "Faction standing",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:emerald",
+              "count": 1
+            }
+          },
+          "description": "Earned by contracts and deeds for that faction."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:soul_lantern",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Warden's Veil Lantern",
+            "italic": false,
+            "color": "light_purple"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Its light keeps dread at bay",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "in the Hollow. Mostly.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

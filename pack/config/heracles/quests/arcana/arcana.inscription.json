@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:inscription_table",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Inscription Table\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "At the inscription table you write scrolls into a spellbook's slots. Build one for your workshop."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.essence"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:inscription_table",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft an inscription table"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

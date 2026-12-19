@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cast_iron_cannon_barrel",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Barrel and Chamber\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Barrels and chambers make up the cannon's length. Longer guns, more charges, more range."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.cast_iron"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cast_iron_cannon_barrel",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cast_iron_cannon_chamber",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

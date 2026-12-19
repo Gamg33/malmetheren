@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:sunflower",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"After the Rift\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Realms are quieter. Your town has grown, your ships fly the routes and the board still has work. A few old terrors remain, and one last thing to build."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.act_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Begin the epilogue"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

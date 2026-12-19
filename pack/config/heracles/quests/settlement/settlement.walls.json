@@ -1,0 +1,104 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone_brick_wall",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Walls\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A wall with gates. In a siege, gates are the marked objectives breachers go for, so make them strong and covered."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.workshop"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:stone_brick_wall",
+      "amount": 64,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "Our walls and gates are built"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Builder's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:stone_bricks",
+            "count": 128
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:spruce_planks",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 64
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lantern",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:terracotta",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

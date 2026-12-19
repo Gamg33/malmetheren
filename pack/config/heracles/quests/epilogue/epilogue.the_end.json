@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:end_stone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"World's End\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Light the portal and cross."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.stronghold_eye"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:changed_dimension",
+      "to": "minecraft:the_end",
+      "title": "Enter the End"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

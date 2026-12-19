@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:railway_casing",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Iron Roads\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Rails and packages, schedules and stock. Your settlement runs itself while you go adventuring."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.freight",
+    "logistics.gauge",
+    "logistics.observer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim the title"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" built the Iron Roads.\", \"color\": \"gold\"}]"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+[chapter]
+id = "epilogue"
+title = "Epilogue: The Citadel of Dawn"
+icon = "minecraft:beacon"
+order = 7
+kind = "campaign"
+reveal = "unlocked"
+summary = """
+Change the fate of the Realms. Raise your town to a citadel, defeat the ancient terrors of this world, and become a
+legend. The postgame: everything here is optional prestige.
+"""
+
+[[q]]
+id = "dawn"
+title = "After the Rift"
+icon = "minecraft:sunflower"
+deps = ["act6.act_end"]
+notify = true
+text = """
+The Realms are quieter. Your town has grown, your ships fly the routes and the board still has work. A few old
+terrors remain, and one last thing to build.
+"""
+tasks = ["check :: Begin the epilogue"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "stronghold_eye"
+title = "The Eye of the Old World"
+icon = "minecraft:ender_eye"
+deps = ["dawn"]
+text = """
+Older than the Realms, a stronghold sleeps under the overworld. Follow the eyes.
+"""
+tasks = ["structure minecraft:stronghold :: Find a stronghold"]
+rewards = ["coins 256", "item minecraft:ender_pearl 4"]
+
+[[q]]
+id = "the_end"
+title = "World's End"
+icon = "minecraft:end_stone"
+deps = ["stronghold_eye"]
+text = """
+Light the portal and cross.
+"""
+tasks = ["dimension minecraft:the_end :: Enter the End"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "dragon"
+title = "The Old Wyrm"
+icon = "minecraft:dragon_head"
+deps = ["the_end"]
+text = """
+The dragon has circled that island since before anyone wrote anything down. End it.
+"""
+tasks = ["kill minecraft:ender_dragon :: Defeat the Ender Dragon"]
+rewards = ["coins 2048", "announce slew the Old Wyrm."]
+
+[[q]]
+id = "end_city"
+title = "Cities in the Void"
+icon = "minecraft:purpur_block"
+deps = ["dragon"]
+text = """
+Beyond the gateways stand empty cities and a ship with wings in its hold. Wings are a trophy here: route contracts
+still want a real ship.
+"""
+tasks = ["structure minecraft:end_city :: Find an End city"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "wither"
+title = "The Withered King"
+icon = "minecraft:wither_skeleton_skull"
+deps = ["dawn"]
+text = """
+Three skulls and soul sand call a storm of a creature. Summon it somewhere you do not mind losing, and destroy it.
+"""
+tasks = ["kill minecraft:wither :: Defeat the Wither"]
+rewards = ["coins 2048", "announce destroyed the Withered King."]
+
+[[q]]
+id = "warden"
+title = "Silence Broken"
+icon = "minecraft:sculk_shrieker"
+deps = ["dawn"]
+text = """
+The thing that hunts the deep dark can be killed. It is rarely wise. Do it anyway.
+"""
+tasks = ["kill minecraft:warden :: Defeat a Warden"]
+rewards = ["coins 1024"]
+
+[[q]]
+id = "citadel"
+title = "The Citadel of Dawn"
+icon = "minecraft:gold_block"
+deps = ["dawn", "settlement.tier4"]
+text = """
+Walls with bastions, a terraced ward, a keep, a sky pier. Grow your town to a Citadel: regional bosses, several siege
+victories and real investment. The atlas holds one example; build your own.
+"""
+tasks = ["event town.tier.5 :: Raise your settlement to Citadel"]
+rewards = ["coins 2048", "announce raised a Citadel."]
+
+[[q]]
+id = "legend"
+title = "Legend of the Realms"
+icon = "minecraft:totem_of_undying"
+deps = ["dragon", "wither", "citadel"]
+notify = true
+text = """
+Few will ever finish this book. You did. The Guild has a banner made for people like you.
+"""
+tasks = ["check :: Claim your legend"]
+rewards = ["item @legend_banner", "coins 4096", "xp 3000", "announce is a Legend of the Realms!"]

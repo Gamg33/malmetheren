@@ -1,0 +1,99 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chest_minecart",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Freight Barge\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A big, slow ship for bulk cargo: ore from the Ironspine, grain from Greenwheel. Steam power helps."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          216,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.precision",
+    "skywrights.range"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I built a ship that carries at least 8 chests of cargo"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Precision engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 4
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:electron_tube",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

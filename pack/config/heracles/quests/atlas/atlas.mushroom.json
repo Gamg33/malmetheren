@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:red_mushroom_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Mushroom Isle\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Somewhere at sea there are islands of giant mushrooms and gentle cows. Find one."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.sailor"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:mushroom_fields"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

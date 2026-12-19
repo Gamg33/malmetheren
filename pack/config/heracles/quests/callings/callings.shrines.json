@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_star",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Shrines\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Every Calling has a row in this chapter. Level up by discovering places, finishing contracts, clearing encounters, defeating bosses and mastering a profession, never by farming the same easy mob.",
+      "Level 1 gives your identity and passive, level 3 your path, level 5 your signature ability, level 10 your capstone."
+    ],
+    "groups": {
+      "The Twelve Callings": {
+        "position": [
+          0,
+          180
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.calling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Show me my path"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

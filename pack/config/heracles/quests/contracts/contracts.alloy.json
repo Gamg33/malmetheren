@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:andesite_alloy",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Alloy by the Crate\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "64 andesite alloy for Guild repair crews."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          330
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board",
+    "kinetics.alloy"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:andesite_alloy",
+      "amount": 64,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r1b": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

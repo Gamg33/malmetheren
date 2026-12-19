@@ -1,0 +1,116 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:precision_mechanism",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wake the Ward Engine\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The brass ward engine stabilises the gate. It needs precision parts, crystal and soul light, which is where engineers, miners and alchemists earn their place in the endgame."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.wound",
+    "brass.precision"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:precision_mechanism",
+      "amount": 4,
+      "collection": "MANUAL",
+      "title": "Deliver 4 precision mechanisms"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:amethyst_shard",
+      "amount": 16,
+      "collection": "MANUAL",
+      "title": "Deliver 16 amethyst shards"
+    },
+    "t3": {
+      "type": "heracles:item",
+      "item": "minecraft:soul_lantern",
+      "amount": 4,
+      "collection": "MANUAL",
+      "title": "Deliver 4 soul lanterns"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Precision engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 4
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:electron_tube",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

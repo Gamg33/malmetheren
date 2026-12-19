@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cannon_mount",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Master Gunner\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Your guns are built, fed and placed. The War Council will want you on the wall."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          252,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.autoload",
+    "artillery.emplacement",
+    "artillery.explosive"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim the title"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Master Gunner.\", \"color\": \"gold\"}]"
+    }
+  }
+}

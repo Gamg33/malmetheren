@@ -1,0 +1,116 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:skeleton_skull",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Undead: The Bowmen\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Skeletons kite and shoot; strays slow you with frost arrows; bogged poison from the swamps.",
+      "Counter: shields, cover, closing the distance."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.hunter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:skeleton"
+      },
+      "amount": 20
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:stray"
+      },
+      "amount": 6
+    },
+    "t3": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:bogged"
+      },
+      "amount": 4
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Quartermaster's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:arrow",
+            "count": 64
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gunpowder",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:tnt",
+            "count": 4
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:shield",
+            "count": 1
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_apple",
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

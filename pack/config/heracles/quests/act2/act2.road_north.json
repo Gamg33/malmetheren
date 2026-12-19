@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Road North\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Ironspine rises north of Hearthvale: passes, ore veins and the black mouths of old mines. Climb into the mountains."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.act_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "#minecraft:is_mountain",
+      "title": "Enter a mountain biome"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:torch",
+        "count": 32
+      }
+    }
+  }
+}

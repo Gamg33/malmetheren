@@ -1,0 +1,69 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:player_head",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Citizens\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Add companions to the charter with roles: mayor, officer, builder, quartermaster, member. Permissions are explicit."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.founded"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Have three members in your settlement",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.town.members.3",
+          "title": "Settlement milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Tracked by your Town Hall charter."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

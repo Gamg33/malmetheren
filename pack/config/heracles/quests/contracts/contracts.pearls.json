@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Pearls of the Void\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "8 ender pearls."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          270
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:ender_pearl",
+      "amount": 8,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 3
+      }
+    }
+  }
+}

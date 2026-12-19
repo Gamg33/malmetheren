@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:experience_bottle",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Change of Heart\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Picked the wrong Calling? Your first change at the shrines is free. Later changes cost coin, never your progress in the campaign or your gear."
+    ],
+    "groups": {
+      "The Twelve Callings": {
+        "position": [
+          36,
+          390
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "callings.shrines"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I know how to change Calling"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

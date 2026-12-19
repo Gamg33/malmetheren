@@ -1,0 +1,32 @@
+name: Questline
+
+# Fast checks for the quest book: generator unit tests, generated files in sync with pack/questline/, graph and
+# vanilla id validation. Mod item ids are checked against the real jars in the "Server pack" workflow.
+on:
+  push:
+    paths:
+      - 'pack/questline/**'
+      - 'pack/config/heracles/**'
+      - 'pack/datapacks/livingworld_quests/**'
+      - 'tools/quests/**'
+      - 'tests/quests/**'
+      - 'docs/design/QUESTLINE_INDEX.md'
+      - '.github/workflows/quests.yml'
+  workflow_dispatch:
+
+jobs:
+  questline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests/quests -v
+      - name: Generated files are up to date and every id is valid (vanilla + last registry dump)
+        run: python3 tools/quests/build_quests.py --check
+      - name: Summary
+        if: always()
+        run: sed -n 1,40p docs/design/QUESTLINE_INDEX.md >> "$GITHUB_STEP_SUMMARY"

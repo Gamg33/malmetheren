@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:arrow",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Siege Arrows\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "64 arrows for town armouries everywhere."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          420
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:arrow",
+      "amount": 64,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

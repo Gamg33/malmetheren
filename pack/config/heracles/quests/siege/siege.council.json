@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:filled_map",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The War Council\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Your town is bound to the covenant. Gather in the War Room or your own hall. The pedestal shows the forecast: when the next siege may come, its difficulty and the preparation window. A siege launches only when enough members are online and a ready vote passes."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          0,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.covenant"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "The council has met"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

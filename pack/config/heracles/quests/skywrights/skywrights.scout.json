@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:feather",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Scout Craft\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A small, fast ship for one or two: cartographers' favourite for reaching remote landmarks."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          216,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.range"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I built a light, fast scout ship"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

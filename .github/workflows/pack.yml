@@ -9,6 +9,7 @@ on:
       - 'pack/**'
       - 'ops/pack/**'
       - 'game/**'
+      - 'tools/quests/**'
       - '.github/workflows/pack.yml'
   workflow_dispatch:
     inputs:
@@ -54,6 +55,13 @@ jobs:
 
       - name: Download jars, verify sha512, read jar metadata
         run: python3 ops/pack/inspect_jars.py --cache "$RUNNER_TEMP/jars" --neoforge "$NEOFORGE_VERSION"
+
+      - name: Questline ids against the real jars (registry dump)
+        id: questids
+        continue-on-error: true
+        run: |
+          python3 tools/quests/build_quests.py --dump-registry "$RUNNER_TEMP/jars" pack/manifest/item-registry.json
+          python3 tools/quests/build_quests.py --check --strict --quiet
 
       - name: Install NeoForge server
         run: |
@@ -107,6 +115,12 @@ jobs:
           diff <(echo "$expected") <(echo "$got") && echo "packwiz installed exactly the expected server jars"
           cp "$RUNNER_TEMP"/lw/*.jar "$srv/mods/"
           ops/pack/boot_test.sh "$srv" /nonexistent "$RUNNER_TEMP/boot-packwiz.json" "packwiz install"
+          echo "::group::Quest book load check"
+          ls "$srv/config/heracles/quests" | head; echo "quest files installed: $(find "$srv/config/heracles/quests" -name '*.json' | wc -l)"
+          grep -h -i -E 'heracles|Loading quests|Failed to load quest' "$srv"/latest-*.log | head -40 || true
+          if grep -q -E 'Failed to load quest' "$srv"/latest-*.log; then echo "::error::Heracles failed to load some quests"; exit 1; fi
+          grep -q 'Loading quests' "$srv"/latest-first.log || echo "::warning::no 'Loading quests' line in the server log"
+          echo "::endgroup::"
           mkdir -p "$RUNNER_TEMP/logs/packwiz"; cp "$srv"/latest-*.log "$RUNNER_TEMP/logs/packwiz/" || true
 
       - name: Commit pins and reports back to the branch
@@ -157,6 +171,7 @@ jobs:
           [ "${{ steps.resolve.outcome }}" = success ] || { echo "resolver reported problems"; exit 1; }
           [ "${{ steps.layers.outputs.result }}" = pass ] || { echo "a layer failed to boot"; exit 1; }
           [ "${{ steps.packwiz.outcome }}" = success ] || { echo "packwiz install test failed"; exit 1; }
+          [ "${{ steps.questids.outcome }}" = success ] || { echo "questline references ids that are not in the pack's jars"; exit 1; }
 
   # Launches a real NeoForge 1.21.1 CLIENT with every player-side mod under Xvfb (HeadlessMC), creates a
   # singleplayer world and quits. Catches client-only crashes the server boot cannot see. HeadlessMC picks the

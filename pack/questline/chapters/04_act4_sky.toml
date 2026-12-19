@@ -1,0 +1,156 @@
+[chapter]
+id = "act4"
+title = "Act IV: Sky Routes"
+icon = "minecraft:phantom_membrane"
+order = 4
+kind = "campaign"
+summary = """
+Awaken the sky routes. Earn a Skywright's Charter at Saltwind, salvage the wreck of the Starling, fly the first
+route contract, chart the high winds from Frostwatch and land on the floating Skybreak Monastery to face its warden.
+"""
+
+[[q]]
+id = "saltwind"
+title = "Saltwind Skyport"
+icon = "minecraft:scaffolding"
+deps = ["act1.act_end"]
+notify = true
+text = """
+On the cliffs of the Saltwind Coast: three raised berths, a quay, a warehouse and a repair cradle. The Skywrights'
+Guild runs the port and every licensed route in the Realms.
+"""
+tasks = ["discover saltwind_skyport"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "charter"
+title = "Charter of the Skies"
+icon = "minecraft:paper"
+deps = ["saltwind", "skywrights.first_flight"]
+notify = true
+text = """
+The harbourmaster will charter any captain who flies in under their own power and berths without scraping the
+paint. Bring a ship you built to a Saltwind berth.
+"""
+tasks = ["event route.dock_saltwind :: Berth your own ship at Saltwind"]
+rewards = ["item @skywright_charter", "coins 256", "xp 200"]
+
+[[q]]
+id = "starling"
+title = "The Wreck of the Starling"
+icon = "minecraft:white_wool"
+deps = ["saltwind"]
+text = """
+A great airship lies broken against the cliffs, its envelope torn, its cargo strewn down the rocks. A recovery camp
+is set up below. They need hands, and someone who can climb.
+"""
+tasks = ["discover wreck_of_starling"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "salvage"
+title = "Salvage the Starling"
+icon = "minecraft:barrel"
+deps = ["starling"]
+text = """
+Recover the Starling's sealed cargo and its flight log. The camp pays in parts: whatever you recover, part of it
+is yours.
+"""
+tasks = ["event expedition.starling_salvage :: Recover the Starling's cargo"]
+rewards = ["coins 256", "crate engineer_t2"]
+
+[[q]]
+id = "first_route"
+title = "The First Route"
+icon = "minecraft:compass"
+deps = ["charter"]
+text = """
+Take a route contract at Saltwind: sealed cargo from one dock to another. Fly it, deliver it, claim it once.
+Flying is faster than walking, but a full hold, the weather and the cliffs are your problem now.
+"""
+tasks = ["event route.delivered :: Deliver a route contract by air"]
+rewards = ["coins 512", "xp 300"]
+
+[[q]]
+id = "night_fliers"
+title = "Night Fliers"
+icon = "minecraft:phantom_membrane"
+deps = ["charter"]
+text = """
+Phantoms harry crews who stay awake too long. Clear the sky.
+"""
+tasks = ["kill minecraft:phantom 8 :: Defeat 8 phantoms"]
+rewards = ["coins 128", "item minecraft:phantom_membrane 4"]
+
+[[q]]
+id = "frostwatch"
+title = "Frostwatch Observatory"
+icon = "minecraft:spyglass"
+deps = ["charter"]
+text = """
+Far to the north, on a frozen summit, the observatory's dome still turns. Its astronomers chart the winds that
+lead to the floating isles. Fly there; the walk is cruel.
+"""
+tasks = ["discover frostwatch_observatory"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "cold"
+title = "Dressed for the Heights"
+icon = "minecraft:leather_boots"
+deps = ["frostwatch"]
+text = """
+Powder snow swallows the unprepared. Learn to walk on it.
+"""
+tasks = ["advancement minecraft:adventure/walk_on_powder_snow_with_leather_boots :: Walk on powder snow in leather boots"]
+rewards = ["coins 64", "item minecraft:leather_chestplate"]
+
+[[q]]
+id = "chart"
+title = "Chart the High Winds"
+icon = "minecraft:map"
+deps = ["frostwatch"]
+text = """
+The astronomers need eyes above the clouds. Take a spyglass up past the ceiling of the world's weather and help
+them finish the high-altitude chart.
+"""
+tasks = ["item minecraft:spyglass :: Carry a spyglass", "height 220 :: Climb to Y 220 or higher"]
+rewards = ["item @route_chart", "coins 512"]
+
+[[q]]
+id = "skybreak"
+title = "The Skybreak Monastery"
+icon = "minecraft:end_stone_bricks"
+deps = ["chart"]
+notify = true
+text = """
+Islands of rock and ruin hang in the sky east of everything. Rope bridges, a landing deck and the monastery
+where the monks once watched over the routes. Only a ship can take you there.
+"""
+tasks = ["discover skybreak_monastery"]
+rewards = ["coins 512", "xp 300"]
+
+[[q]]
+id = "sky_warden"
+title = "The Sky Warden"
+icon = "minecraft:trident"
+deps = ["skybreak"]
+text = """
+The monastery's guardian never stopped guarding. It strikes from the air and dives at docked ships. Fight it on the
+deck, keep your ship clear, and watch for the lightning tell.
+"""
+tasks = ["event boss.sky_warden :: Defeat the Sky Warden"]
+rewards = ["coins 1024", "crate supply_t4", "announce defeated the Sky Warden of Skybreak."]
+
+[[q]]
+id = "act_end"
+title = "Masters of the Sky Roads"
+icon = "minecraft:elytra"
+deps = ["sky_warden", "first_route", "salvage"]
+notify = true
+text = """
+The routes are open and your name is in the Skywrights' register. From Skybreak, the monks' last record points
+south-east, to a fortress in the Ashen Reach and the Ember it was built to hold.
+"""
+tasks = ["check :: Turn the bow toward the Ashen Reach"]
+rewards = ["coins 1024", "crate supply_t3", "xp 600", "announce opened the sky routes (Act IV complete)."]

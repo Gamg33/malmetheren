@@ -1,0 +1,146 @@
+{
+  "Prologue: The Hall of Beginnings": {
+    "icon": "minecraft:white_banner",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act I: The Hearthvale Frontier": {
+    "icon": "minecraft:oak_sapling",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act II: The Ironspine": {
+    "icon": "minecraft:iron_pickaxe",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act III: The Verdant March": {
+    "icon": "minecraft:moss_block",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act IV: Sky Routes": {
+    "icon": "minecraft:phantom_membrane",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act V: The Sovereign Ember": {
+    "icon": "minecraft:blaze_powder",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Act VI: Into the Hollow": {
+    "icon": "minecraft:soul_lantern",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Epilogue: The Citadel of Dawn": {
+    "icon": "minecraft:beacon",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The Twelve Callings": {
+    "icon": "minecraft:nether_star",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Arcane Studies": {
+    "icon": "irons_spellbooks:arcane_essence",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Arms and Armour": {
+    "icon": "minecraft:iron_chestplate",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Workshop I: Kinetics": {
+    "icon": "create:cogwheel",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Workshop II: Brass and Precision": {
+    "icon": "create:brass_ingot",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Workshop III: Trains and Packages": {
+    "icon": "create:track",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The Skywrights' Guild": {
+    "icon": "minecraft:phantom_membrane",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Artillery Corps": {
+    "icon": "createbigcannons:cannon_mount",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Hearth and Harvest": {
+    "icon": "farmersdelight:cooking_pot",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The Prospector's Path": {
+    "icon": "minecraft:iron_pickaxe",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The Exchange": {
+    "icon": "numismatics:crown",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Town and Banner": {
+    "icon": "minecraft:white_banner",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "The War Council": {
+    "icon": "minecraft:crossbow",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Atlas of the Realms": {
+    "icon": "minecraft:filled_map",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Bestiary and Bounties": {
+    "icon": "minecraft:zombie_head",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  },
+  "Standing Contracts": {
+    "icon": "minecraft:writable_book",
+    "iconEnabled": true,
+    "background": "",
+    "backgroundOpacity": 100
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:elytra",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Masters of the Sky Roads\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The routes are open and your name is in the Skywrights' register. From Skybreak, the monks' last record points south-east, to a fortress in the Ashen Reach and the Ember it was built to hold."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.first_route",
+    "act4.salvage",
+    "act4.sky_warden"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Turn the bow toward the Ashen Reach"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Veteran supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gold_ingot",
+            "count": 16
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 16
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 2
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 24
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 600
+    },
+    "r4": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" opened the sky routes (Act IV complete).\", \"color\": \"gold\"}]"
+    }
+  }
+}

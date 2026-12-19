@@ -1,0 +1,157 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:beef_stew",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Proper Meal\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Cook three different meals in the pot. Comfort and Nourishment effects outlast plain food by a mile."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.crops",
+    "hearth.pot"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "farmersdelight:beef_stew",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "farmersdelight:vegetable_soup",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "farmersdelight:chicken_soup",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "farmersdelight:fish_stew",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Two bowls of a stew or soup"
+    },
+    "t2": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "farmersdelight:fried_rice",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "farmersdelight:pasta_with_meatballs",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "farmersdelight:mushroom_rice",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "farmersdelight:baked_cod_stew",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Two plates of a hearty dish"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Larder crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cooked_beef",
+            "count": 32
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:baked_potato",
+            "count": 48
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "farmersdelight:rice",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:honey_bottle",
+            "count": 8
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:pumpkin_pie",
+            "count": 16
+          }
+        }
+      }
+    }
+  }
+}

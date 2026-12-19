@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_rod",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Ember Rods\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "8 blaze rods for brewers and burners."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          300
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether",
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:blaze_rod",
+      "amount": 8,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

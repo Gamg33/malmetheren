@@ -1,0 +1,119 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chest_minecart",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Freight by Rail\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Deliver a full load by train from one settlement or site to another. The contract board pays well for regular freight."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.schedule",
+    "logistics.stock"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Complete a rail freight contract",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.contract.freight_rail",
+          "title": "Complete a contract",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:writable_book",
+              "count": 1
+            }
+          },
+          "description": "Take a contract from the board in the Wayfarer Hall and turn it in."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Veteran supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gold_ingot",
+            "count": 16
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 16
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 2
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 24
+          }
+        }
+      }
+    }
+  }
+}

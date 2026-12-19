@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cobblestone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Quarry Stone\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "256 cobblestone for roads and walls. A drill on a cobble generator does this in its sleep."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          150
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:cobblestone",
+      "amount": 256,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

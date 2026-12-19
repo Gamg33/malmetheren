@@ -1,0 +1,134 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Licensed Engineer\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "You understand rotation, stress, processing and motion. The Guild stamps your licence (or a second copy, if the Buried Foundry got there first). The brass workshop and the Skywrights' Guild are open to you."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          252,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.casing",
+    "kinetics.contraption",
+    "kinetics.crushing",
+    "kinetics.fans",
+    "kinetics.stress"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Stamp my licence"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Engineer's Licence",
+            "italic": false,
+            "color": "aqua"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Issued by the Free Town Guild.",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "Bearer may build and run kinetic machines.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r3": {
+      "type": "heracles:selectable",
+      "title": "Engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_alloy",
+            "count": 48
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:cogwheel",
+            "count": 32
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:shaft",
+            "count": 64
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 24
+          }
+        }
+      }
+    },
+    "r4": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Licensed Engineer.\", \"color\": \"gold\"}]"
+    }
+  }
+}

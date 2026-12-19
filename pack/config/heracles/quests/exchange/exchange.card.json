@@ -1,0 +1,88 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:white_card",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Card Carrying\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A bank card pays from your account at vendors and depositors without carrying a sack of spurs."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.bank"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "numismatics:white_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "numismatics:black_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "numismatics:blue_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "numismatics:red_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt5": {
+          "type": "heracles:item",
+          "item": "numismatics:green_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt6": {
+          "type": "heracles:item",
+          "item": "numismatics:yellow_card",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold a bank card"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,507 @@
+[chapter]
+id = "callings"
+title = "The Twelve Callings"
+icon = "minecraft:nether_star"
+order = 10
+kind = "guild"
+summary = """
+Class mastery. One row per Calling, each with the class milestones of the class system (level 3 path choice, level 5
+signature ability, level 10 capstone) plus a small practical task. Do your own Calling's row; the others are there
+if you change your mind.
+"""
+
+[[q]]
+id = "shrines"
+title = "The Shrines"
+icon = "minecraft:nether_star"
+deps = ["prologue.calling"]
+row = 6
+text = """
+Every Calling has a row in this chapter. Level up by discovering places, finishing contracts, clearing encounters,
+defeating bosses and mastering a profession, never by farming the same easy mob.
+Level 1 gives your identity and passive, level 3 your path, level 5 your signature ability, level 10 your capstone.
+"""
+tasks = ["check :: Show me my path"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "respec"
+title = "A Change of Heart"
+icon = "minecraft:experience_bottle"
+deps = ["shrines"]
+row = 13
+col = 1
+text = """
+Picked the wrong Calling? Your first change at the shrines is free. Later changes cost coin, never your progress in
+the campaign or your gear.
+"""
+tasks = ["check :: I know how to change Calling"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "fighter_path"
+title = "Fighter: The Path Divides"
+icon = "minecraft:iron_sword"
+deps = ["shrines"]
+row = 0
+text = """
+Steel, footwork and the nerve to stand in front. The Fighter is frontline, fuelled by stamina and resolve.
+At level 3, choose your path: Guardian or Duelist. Carry a shield on your arm to show you mean it.
+"""
+tasks = ["event class.fighter.path :: Reach Fighter level 3 and choose a path", "item minecraft:shield"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "fighter_signature"
+title = "Fighter: Signature"
+icon = "minecraft:iron_sword"
+deps = ["fighter_path"]
+row = 0
+text = """
+Level 5 brings the Fighter's signature: shield interception. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.fighter.5 :: Reach Fighter level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "fighter_capstone"
+title = "Fighter: Capstone"
+icon = "minecraft:iron_sword"
+deps = ["fighter_signature"]
+row = 0
+text = """
+Level 10, for now the highest: the Fighter capstone, built around sweeping strike. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.fighter.10 :: Reach Fighter level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Fighter Calling."]
+
+[[q]]
+id = "wizard_path"
+title = "Wizard: The Path Divides"
+icon = "minecraft:enchanted_book"
+deps = ["shrines"]
+row = 1
+text = """
+Study turns the world's rules into tools. The Wizard is ranged damage and control, fuelled by mana and concentration.
+At level 3, choose your path: Evoker or Controller. Carry 16 lapis for your inks to show you mean it.
+"""
+tasks = ["event class.wizard.path :: Reach Wizard level 3 and choose a path", "item minecraft:lapis_lazuli 16"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "wizard_signature"
+title = "Wizard: Signature"
+icon = "minecraft:enchanted_book"
+deps = ["wizard_path"]
+row = 1
+text = """
+Level 5 brings the Wizard's signature: frost lattice. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.wizard.5 :: Reach Wizard level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "wizard_capstone"
+title = "Wizard: Capstone"
+icon = "minecraft:enchanted_book"
+deps = ["wizard_signature"]
+row = 1
+text = """
+Level 10, for now the highest: the Wizard capstone, built around counter ward. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.wizard.10 :: Reach Wizard level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Wizard Calling."]
+
+[[q]]
+id = "cleric_path"
+title = "Cleric: The Path Divides"
+icon = "minecraft:golden_apple"
+deps = ["shrines"]
+row = 2
+text = """
+Light kept for others. The Cleric is support, fuelled by mana and devotion.
+At level 3, choose your path: Dawn or Sanctuary. Carry a golden apple to share to show you mean it.
+"""
+tasks = ["event class.cleric.path :: Reach Cleric level 3 and choose a path", "item minecraft:golden_apple"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "cleric_signature"
+title = "Cleric: Signature"
+icon = "minecraft:golden_apple"
+deps = ["cleric_path"]
+row = 2
+text = """
+Level 5 brings the Cleric's signature: ward circle. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.cleric.5 :: Reach Cleric level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "cleric_capstone"
+title = "Cleric: Capstone"
+icon = "minecraft:golden_apple"
+deps = ["cleric_signature"]
+row = 2
+text = """
+Level 10, for now the highest: the Cleric capstone, built around radiant pulse. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.cleric.10 :: Reach Cleric level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Cleric Calling."]
+
+[[q]]
+id = "rogue_path"
+title = "Rogue: The Path Divides"
+icon = "minecraft:ender_pearl"
+deps = ["shrines"]
+row = 3
+text = """
+Where you strike matters more than how hard. The Rogue is scouting and burst, fuelled by stamina and combo.
+At level 3, choose your path: Shadow or Saboteur. Carry two ender pearls for a quick exit to show you mean it.
+"""
+tasks = ["event class.rogue.path :: Reach Rogue level 3 and choose a path", "item minecraft:ender_pearl 2"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "rogue_signature"
+title = "Rogue: Signature"
+icon = "minecraft:ender_pearl"
+deps = ["rogue_path"]
+row = 3
+text = """
+Level 5 brings the Rogue's signature: smoke step. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.rogue.5 :: Reach Rogue level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "rogue_capstone"
+title = "Rogue: Capstone"
+icon = "minecraft:ender_pearl"
+deps = ["rogue_signature"]
+row = 3
+text = """
+Level 10, for now the highest: the Rogue capstone, built around flank strike. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.rogue.10 :: Reach Rogue level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Rogue Calling."]
+
+[[q]]
+id = "barbarian_path"
+title = "Barbarian: The Path Divides"
+icon = "minecraft:iron_axe"
+deps = ["shrines"]
+row = 4
+text = """
+Fury, carefully aimed. The Barbarian is bruiser, fuelled by rage.
+At level 3, choose your path: Berserker or Totem. Carry an axe with some weight to it to show you mean it.
+"""
+tasks = ["event class.barbarian.path :: Reach Barbarian level 3 and choose a path", "item minecraft:iron_axe"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "barbarian_signature"
+title = "Barbarian: Signature"
+icon = "minecraft:iron_axe"
+deps = ["barbarian_path"]
+row = 4
+text = """
+Level 5 brings the Barbarian's signature: rage surge. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.barbarian.5 :: Reach Barbarian level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "barbarian_capstone"
+title = "Barbarian: Capstone"
+icon = "minecraft:iron_axe"
+deps = ["barbarian_signature"]
+row = 4
+text = """
+Level 10, for now the highest: the Barbarian capstone, built around challenge. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.barbarian.10 :: Reach Barbarian level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Barbarian Calling."]
+
+[[q]]
+id = "bard_path"
+title = "Bard: The Path Divides"
+icon = "minecraft:note_block"
+deps = ["shrines"]
+row = 5
+text = """
+A song can turn a fight. The Bard is buffs and control, fuelled by mana and rhythm.
+At level 3, choose your path: Vanguard or Lore. Carry a note block for practice to show you mean it.
+"""
+tasks = ["event class.bard.path :: Reach Bard level 3 and choose a path", "item minecraft:note_block"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "bard_signature"
+title = "Bard: Signature"
+icon = "minecraft:note_block"
+deps = ["bard_path"]
+row = 5
+text = """
+Level 5 brings the Bard's signature: rally song. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.bard.5 :: Reach Bard level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "bard_capstone"
+title = "Bard: Capstone"
+icon = "minecraft:note_block"
+deps = ["bard_signature"]
+row = 5
+text = """
+Level 10, for now the highest: the Bard capstone, built around dissonance. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.bard.10 :: Reach Bard level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Bard Calling."]
+
+[[q]]
+id = "druid_path"
+title = "Druid: The Path Divides"
+icon = "minecraft:oak_sapling"
+deps = ["shrines"]
+row = 6
+text = """
+The wild answers those who tend it. The Druid is terrain and healing, fuelled by mana and nature's charge.
+At level 3, choose your path: Grove or Wild. Carry bone meal for the grove to show you mean it.
+"""
+tasks = ["event class.druid.path :: Reach Druid level 3 and choose a path", "item minecraft:bone_meal 32"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "druid_signature"
+title = "Druid: Signature"
+icon = "minecraft:oak_sapling"
+deps = ["druid_path"]
+row = 6
+text = """
+Level 5 brings the Druid's signature: entangle. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.druid.5 :: Reach Druid level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "druid_capstone"
+title = "Druid: Capstone"
+icon = "minecraft:oak_sapling"
+deps = ["druid_signature"]
+row = 6
+text = """
+Level 10, for now the highest: the Druid capstone, built around regeneration. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.druid.10 :: Reach Druid level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Druid Calling."]
+
+[[q]]
+id = "monk_path"
+title = "Monk: The Path Divides"
+icon = "minecraft:bamboo"
+deps = ["shrines"]
+row = 7
+text = """
+Stillness, then motion. The Monk is mobility, fuelled by ki.
+At level 3, choose your path: Wind or Iron. Carry deflect an arrow with a shield (a first lesson in deflection) to show you mean it.
+"""
+tasks = ["event class.monk.path :: Reach Monk level 3 and choose a path", "advancement minecraft:story/deflect_arrow"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "monk_signature"
+title = "Monk: Signature"
+icon = "minecraft:bamboo"
+deps = ["monk_path"]
+row = 7
+text = """
+Level 5 brings the Monk's signature: dash strike. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.monk.5 :: Reach Monk level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "monk_capstone"
+title = "Monk: Capstone"
+icon = "minecraft:bamboo"
+deps = ["monk_signature"]
+row = 7
+text = """
+Level 10, for now the highest: the Monk capstone, built around deflect. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.monk.10 :: Reach Monk level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Monk Calling."]
+
+[[q]]
+id = "paladin_path"
+title = "Paladin: The Path Divides"
+icon = "minecraft:golden_sword"
+deps = ["shrines"]
+row = 8
+text = """
+An oath is armour you cannot take off. The Paladin is tank and support, fuelled by mana and oath.
+At level 3, choose your path: Sentinel or Radiant. Carry an iron chestplate to show you mean it.
+"""
+tasks = ["event class.paladin.path :: Reach Paladin level 3 and choose a path", "item minecraft:iron_chestplate"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "paladin_signature"
+title = "Paladin: Signature"
+icon = "minecraft:golden_sword"
+deps = ["paladin_path"]
+row = 8
+text = """
+Level 5 brings the Paladin's signature: smite. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.paladin.5 :: Reach Paladin level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "paladin_capstone"
+title = "Paladin: Capstone"
+icon = "minecraft:golden_sword"
+deps = ["paladin_signature"]
+row = 8
+text = """
+Level 10, for now the highest: the Paladin capstone, built around protective aura. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.paladin.10 :: Reach Paladin level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Paladin Calling."]
+
+[[q]]
+id = "ranger_path"
+title = "Ranger: The Path Divides"
+icon = "minecraft:bow"
+deps = ["shrines"]
+row = 9
+text = """
+Patience, distance, a clean shot. The Ranger is ranged and scouting, fuelled by stamina and focus.
+At level 3, choose your path: Beast or Warden. Carry a full quiver of arrows to show you mean it.
+"""
+tasks = ["event class.ranger.path :: Reach Ranger level 3 and choose a path", "item minecraft:arrow 64"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "ranger_signature"
+title = "Ranger: Signature"
+icon = "minecraft:bow"
+deps = ["ranger_path"]
+row = 9
+text = """
+Level 5 brings the Ranger's signature: mark quarry. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.ranger.5 :: Reach Ranger level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "ranger_capstone"
+title = "Ranger: Capstone"
+icon = "minecraft:bow"
+deps = ["ranger_signature"]
+row = 9
+text = """
+Level 10, for now the highest: the Ranger capstone, built around volley. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.ranger.10 :: Reach Ranger level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Ranger Calling."]
+
+[[q]]
+id = "sorcerer_path"
+title = "Sorcerer: The Path Divides"
+icon = "minecraft:blaze_powder"
+deps = ["shrines"]
+row = 10
+text = """
+Power in the blood, barely held. The Sorcerer is burst magic, fuelled by mana and surge.
+At level 3, choose your path: Storm or Flame. Carry four blaze powder, for flavour to show you mean it.
+"""
+tasks = ["event class.sorcerer.path :: Reach Sorcerer level 3 and choose a path", "item minecraft:blaze_powder 4"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "sorcerer_signature"
+title = "Sorcerer: Signature"
+icon = "minecraft:blaze_powder"
+deps = ["sorcerer_path"]
+row = 10
+text = """
+Level 5 brings the Sorcerer's signature: elemental shaping. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.sorcerer.5 :: Reach Sorcerer level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "sorcerer_capstone"
+title = "Sorcerer: Capstone"
+icon = "minecraft:blaze_powder"
+deps = ["sorcerer_signature"]
+row = 10
+text = """
+Level 10, for now the highest: the Sorcerer capstone, built around overcast. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.sorcerer.10 :: Reach Sorcerer level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Sorcerer Calling."]
+
+[[q]]
+id = "warlock_path"
+title = "Warlock: The Path Divides"
+icon = "minecraft:ender_eye"
+deps = ["shrines"]
+row = 11
+text = """
+A bargain, kept to the letter. The Warlock is sustained magic, fuelled by mana and pact.
+At level 3, choose your path: Abyss or Astral. Carry an eye of ender, the start of every pact to show you mean it.
+"""
+tasks = ["event class.warlock.path :: Reach Warlock level 3 and choose a path", "item minecraft:ender_eye"]
+rewards = ["coins 64", "xp 150"]
+
+[[q]]
+id = "warlock_signature"
+title = "Warlock: Signature"
+icon = "minecraft:ender_eye"
+deps = ["warlock_path"]
+row = 11
+text = """
+Level 5 brings the Warlock's signature: eldritch bolt. Learn its rhythm in a real fight; cooldowns and telegraphs matter more
+than numbers.
+"""
+tasks = ["event class.warlock.5 :: Reach Warlock level 5"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "warlock_capstone"
+title = "Warlock: Capstone"
+icon = "minecraft:ender_eye"
+deps = ["warlock_signature"]
+row = 11
+text = """
+Level 10, for now the highest: the Warlock capstone, built around tether. A defining moment; the server will hear
+of it.
+"""
+tasks = ["event class.warlock.10 :: Reach Warlock level 10"]
+rewards = ["coins 512", "crate supply_t3", "announce mastered the Warlock Calling."]

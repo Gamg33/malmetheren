@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:deepslate",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Into the Deepslate\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Below Y 0 the stone turns dark and the diamonds start. Mine one."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          108,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prospecting.iron_gold"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/mine_diamond"
+      ],
+      "title": "Mine a diamond"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

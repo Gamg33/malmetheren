@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:amethyst_cluster",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Geode\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Amethyst geodes glitter in the stone. Shards feed spyglasses, the Rootwoven sockets and the ward engine."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prospecting.pick"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:amethyst_shard",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

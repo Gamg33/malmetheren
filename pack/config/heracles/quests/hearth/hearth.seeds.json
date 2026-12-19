@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wooden_hoe",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Turn the Soil\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Plant something. Wheat, carrots, potatoes, beetroot: all of it sells and all of it cooks."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.meal"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:husbandry/plant_seed"
+      ],
+      "title": "Plant a seed"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bone_meal",
+        "count": 16
+      }
+    }
+  }
+}

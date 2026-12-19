@@ -1,0 +1,69 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:smooth_stone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Build Pads\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Towers stand on marked build pads covering the approach lanes. Place pads where enemies must pass: chokepoints, gates, bridges."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "siege.council"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Mark four tower build pads",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.siege.pads.4",
+          "title": "Siege milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:crossbow",
+              "count": 1
+            }
+          },
+          "description": "Credited to every defender present when the wave or siege resolves."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

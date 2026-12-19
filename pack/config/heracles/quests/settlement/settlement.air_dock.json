@@ -1,0 +1,70 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:scaffolding",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Air Dock\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A registered air dock at your town. Route contracts can start and end here."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          144,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.tier2",
+    "skywrights.dock"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Register an air dock",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.town.dock",
+          "title": "Settlement milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Tracked by your Town Hall charter."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

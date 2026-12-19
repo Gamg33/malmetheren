@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blast_furnace",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cinderforge Hall\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A ledge workshop of copper roofs and three chimneys, the smiths' hall of the Ironspine. Its forges are cold for want of fuel and iron."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.mine_gate"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.cinderforge_hall",
+      "title": "Discover Cinderforge Hall",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

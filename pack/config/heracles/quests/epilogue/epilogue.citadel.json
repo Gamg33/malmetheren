@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gold_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Citadel of Dawn\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Walls with bastions, a terraced ward, a keep, a sky pier. Grow your town to a Citadel: regional bosses, several siege victories and real investment. The atlas holds one example; build your own."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.dawn",
+    "settlement.tier4"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Raise your settlement to Citadel",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.town.tier.5",
+          "title": "Settlement milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Tracked by your Town Hall charter."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" raised a Citadel.\", \"color\": \"gold\"}]"
+    }
+  }
+}

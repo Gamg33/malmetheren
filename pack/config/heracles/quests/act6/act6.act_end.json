@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_star",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Veil Holds\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Wound of Night is scarring over. The Wardens will watch it still, but the worst is done. What remains is to build something worthy of the peace you bought."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          324,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.rift"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Go home"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 800
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" has seen the Hollow and returned (Act VI complete).\", \"color\": \"gold\"}]"
+    }
+  }
+}

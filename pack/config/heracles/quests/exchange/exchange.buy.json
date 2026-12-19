@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Buy, Don't Dig\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Exchange vendors in the Wayfarer Hall sell stone, logs, coal, iron, copper, zinc, gold, redstone, lapis and diamonds at Guild prices. Buy something you would otherwise have mined, and spend the time doing what you enjoy."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.purse"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I bought materials at a vendor"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

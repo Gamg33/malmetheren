@@ -1,0 +1,95 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:rare_ink",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Rare Ink\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Rare ink makes rare scrolls. Brew it from lesser inks and a pinch of something precious."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.cauldron",
+    "arcana.scroll_forge"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:rare_ink",
+      "amount": 2,
+      "collection": "AUTOMATIC",
+      "title": "Hold 2 rare ink"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Archivist's satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 8
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:blaze_rod",
+            "count": 8
+          }
+        }
+      }
+    }
+  }
+}

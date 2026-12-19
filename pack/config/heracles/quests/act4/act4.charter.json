@@ -1,0 +1,102 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Charter of the Skies\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The harbourmaster will charter any captain who flies in under their own power and berths without scraping the paint. Bring a ship you built to a Saltwind berth."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.saltwind",
+    "skywrights.first_flight"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Berth your own ship at Saltwind",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.route.dock_saltwind",
+          "title": "Fly a route contract",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:compass",
+              "count": 1
+            }
+          },
+          "description": "Deliver sealed cargo between docks by air."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:paper",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Skywright's Charter",
+            "italic": false,
+            "color": "aqua"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Licensed to command a vessel",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "on the sky routes of the Realms.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 200
+    }
+  }
+}

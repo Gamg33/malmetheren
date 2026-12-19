@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cannon_mount",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cannon Mount\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The mount holds and aims the cannon. Power it with rotation to traverse and elevate."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.cast_iron"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cannon_mount",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

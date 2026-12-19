@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:saddle",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Saddle Up\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Ride a horse 2 km."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:stat",
+      "stat": "minecraft:horse_one_cm",
+      "target": 200000,
+      "title": "Ride 2 km on horseback"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_carrot",
+        "count": 8
+      }
+    }
+  }
+}

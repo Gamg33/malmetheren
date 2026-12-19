@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:phantom_membrane",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Night Fliers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Phantoms harry crews who stay awake too long. Clear the sky."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.charter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:phantom"
+      },
+      "amount": 8,
+      "title": "Defeat 8 phantoms"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:phantom_membrane",
+        "count": 4
+      }
+    }
+  }
+}

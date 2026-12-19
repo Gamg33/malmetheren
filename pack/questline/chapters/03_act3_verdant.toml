@@ -1,0 +1,153 @@
+[chapter]
+id = "act3"
+title = "Act III: The Verdant March"
+icon = "minecraft:moss_block"
+order = 3
+kind = "campaign"
+summary = """
+Remember the old ways. Restore the Rootwoven Shrine, guard the Stonebridge caravans, open the sealed stacks of the
+Lantern Archive and stand the trials of the Barrow of Oaths. Magic and trade, side by side with Act II.
+"""
+
+[[q]]
+id = "march"
+title = "Under the Green"
+icon = "minecraft:oak_leaves"
+deps = ["act1.act_end"]
+notify = true
+text = """
+West of Hearthvale the forest closes in: rivers, ruins and old roots. Step under the canopy.
+"""
+tasks = ["biome #minecraft:is_forest :: Enter a forest biome"]
+rewards = ["coins 64", "item minecraft:glow_berries 8"]
+
+[[q]]
+id = "rootwoven"
+title = "The Rootwoven Shrine"
+icon = "minecraft:mossy_cobblestone"
+deps = ["march"]
+text = """
+A terraced ruin around a stone circle and a spring, two giant trees holding up what is left of the walls. Four
+runestone sockets in the circle stand empty.
+"""
+tasks = ["discover rootwoven_shrine"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "sockets"
+title = "Four Empty Sockets"
+icon = "minecraft:amethyst_shard"
+deps = ["rootwoven"]
+text = """
+The keepers' notes name four offerings, one for each socket: crystal from the deep, comb from the hive, light
+from the caves, and living stone.
+"""
+tasks = ["submit minecraft:amethyst_shard 8 :: Crystal: 8 amethyst shards", "submit minecraft:honeycomb 4 :: Comb: 4 honeycomb", "submit minecraft:glow_berries 8 :: Light: 8 glow berries", "submit minecraft:moss_block 8 :: Living stone: 8 moss blocks"]
+rewards = ["crate arcane_t1", "coins 256", "xp 200"]
+
+[[q]]
+id = "stonebridge"
+title = "Stonebridge Exchange"
+icon = "minecraft:stone_brick_stairs"
+deps = ["march"]
+text = """
+A market town on an arched bridge over the river: an inn, stalls, a freight depot. Merchants from all over the
+Realms meet here, and everything has a price.
+"""
+tasks = ["discover stonebridge_exchange"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "caravan"
+title = "Caravan Guard"
+icon = "minecraft:chest_minecart"
+deps = ["stonebridge"]
+text = """
+Wagons leave Stonebridge loaded and do not always arrive. When a caravan event appears on the road near you,
+see it through.
+"""
+tasks = ["event event.caravan :: Guard a caravan to its destination"]
+rewards = ["coins 256", "crate supply_t2"]
+
+[[q]]
+id = "archive"
+title = "The Lantern Archive"
+icon = "minecraft:lantern"
+deps = ["rootwoven"]
+text = """
+Carved into the hillside under a ruined tower: a vaulted reading hall, a casting circle and a sealed corridor of
+stacks. The lanterns still burn; nobody knows who tends them.
+"""
+tasks = ["discover lantern_archive"]
+rewards = ["coins 128", "item minecraft:book 6"]
+
+[[q]]
+id = "first_book"
+title = "A Book That Answers"
+icon = "minecraft:enchanted_book"
+deps = ["archive"]
+text = """
+The archivists keep spellbooks for those with the gift, and teach anyone to make one. Hold a spellbook of any
+kind. Arcane Studies goes deeper.
+"""
+tasks = ["any: item irons_spellbooks:copper_spell_book | item irons_spellbooks:iron_spell_book | item irons_spellbooks:gold_spell_book | item irons_spellbooks:diamond_spell_book :: Hold a spellbook"]
+rewards = ["coins 64", "crate arcane_t1"]
+
+[[q]]
+id = "stacks"
+title = "The Sealed Stacks"
+icon = "minecraft:chiseled_bookshelf"
+deps = ["archive"]
+text = """
+Something lives in the sealed corridor and it does not like readers. Clear the stacks and bring back what the
+archivists ask for. Casters shine here, but a steady blade works too.
+"""
+tasks = ["event expedition.lantern_archive :: Clear the Sealed Stacks"]
+rewards = ["coins 512", "crate arcane_t2", "announce cleared the Sealed Stacks of the Lantern Archive."]
+
+[[q]]
+id = "barrow"
+title = "The Barrow of Oaths"
+icon = "minecraft:mossy_stone_bricks"
+deps = ["march"]
+text = """
+A burial mound with broken arches and two stone knights at the door. Below, a crypt of challenge alcoves and a
+sword altar. The oaths sworn here still hold.
+"""
+tasks = ["discover barrow_of_oaths"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "oath_trials"
+title = "The Oath Trials"
+icon = "minecraft:golden_sword"
+deps = ["barrow"]
+text = """
+Each alcove holds a trial: courage, patience, mercy. The knights wake for those who complete all three.
+"""
+tasks = ["event boss.barrow_knights :: Stand the trials and best the barrow knights"]
+rewards = ["item @oath_token", "coins 512", "xp 300"]
+
+[[q]]
+id = "witch"
+title = "The Swamp Witch"
+icon = "minecraft:cauldron"
+deps = ["march"]
+text = """
+Herbalists say a witch in the swamp hut poisons the river. Find her hut and end her brewing.
+"""
+tasks = ["structure minecraft:swamp_hut :: Find a swamp hut", "kill minecraft:witch :: Defeat a witch"]
+rewards = ["coins 128", "item minecraft:glass_bottle 8"]
+
+[[q]]
+id = "act_end"
+title = "The March Remembers"
+icon = "minecraft:flowering_azalea"
+deps = ["stacks", "oath_trials", "sockets", "caravan"]
+notify = true
+text = """
+The shrine sings again, the archive is open to readers and the barrow knights sleep easy. In the stacks you found a
+chart of the old sky routes, and a name: Saltwind.
+"""
+tasks = ["check :: Follow the chart to the coast"]
+rewards = ["coins 1024", "crate supply_t3", "xp 500", "announce restored the Verdant March (Act III complete)."]

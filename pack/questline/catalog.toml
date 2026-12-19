@@ -1,0 +1,320 @@
+# Living World questline catalog: shared definitions used by every chapter file.
+# Generator: tools/quests/build_quests.py   Guide: pack/questline/README.md   Design: docs/design/QUESTLINE.md
+schema = 1
+
+# ------------------------------------------------------------------------------------------------ currency
+# Rewards use Create: Numismatics coins (real items, tradeable, work in player-run vendors and the bank).
+# Values in spurs: spur 1, bevel 8, sprocket 16, cog 64, crown 512, sun 4096. `coins <n>` in a chapter file is
+# split into the fewest coins. Reward bands (hypotheses until play tests, see docs/design/QUESTLINE.md):
+[coin_band]
+tutorial  = 16     # a sprocket: reading, first steps
+early     = 32
+standard  = 64     # a cog
+solid     = 128
+major     = 256
+milestone = 512    # a crown: chapter capstones, landmark dungeons
+act       = 1024   # end of an act
+legend    = 4096   # a sun: once in a campaign
+
+# ------------------------------------------------------------------------------------------------ landmarks
+# The 24 atlas landmarks (docs/world/LANDMARK_REGISTER.md). `discover <id>` tasks complete when a player walks
+# into `radius` blocks of the marker an op placed with /function lwq:site/<id>/arm (pack/datapacks/livingworld_quests).
+[landmark.wayfarer_hall]
+name = "Wayfarer Hall"
+region = "Hearthvale"
+radius = 40
+[landmark.war_room]
+name = "The War Room"
+region = "Hearthvale"
+radius = 16
+[landmark.greenwheel_farmstead]
+name = "Greenwheel Farmstead"
+region = "Hearthvale"
+radius = 44
+[landmark.emberwatch_outpost]
+name = "Emberwatch Outpost"
+region = "Hearthvale"
+radius = 56
+[landmark.ironspine_mine_gate]
+name = "Ironspine Mine Gate"
+region = "Ironspine"
+radius = 56
+[landmark.buried_foundry]
+name = "The Buried Foundry"
+region = "Ironspine"
+radius = 32
+[landmark.deepwheel_excavator]
+name = "Deepwheel Excavator"
+region = "Ironspine"
+radius = 32
+[landmark.cinderforge_hall]
+name = "Cinderforge Hall"
+region = "Ironspine"
+radius = 36
+[landmark.rootwoven_shrine]
+name = "The Rootwoven Shrine"
+region = "Verdant March"
+radius = 40
+[landmark.lantern_archive]
+name = "The Lantern Archive"
+region = "Verdant March"
+radius = 32
+[landmark.stonebridge_exchange]
+name = "Stonebridge Exchange"
+region = "Verdant March"
+radius = 44
+[landmark.barrow_of_oaths]
+name = "The Barrow of Oaths"
+region = "Verdant March"
+radius = 28
+[landmark.saltwind_skyport]
+name = "Saltwind Skyport"
+region = "Saltwind Coast"
+radius = 72
+[landmark.skybreak_monastery]
+name = "The Skybreak Monastery"
+region = "Skybreak Isles"
+radius = 64
+[landmark.frostwatch_observatory]
+name = "Frostwatch Observatory"
+region = "Frostwatch"
+radius = 36
+[landmark.wreck_of_starling]
+name = "The Wreck of Starling"
+region = "Saltwind Coast"
+radius = 40
+[landmark.sovereign_vault]
+name = "The Sovereign Vault"
+region = "Ashen Reach"
+radius = 64
+[landmark.chamber_of_the_ember]
+name = "Chamber of the Ember"
+region = "Ashen Reach"
+radius = 28
+[landmark.emberwatch_siege]
+name = "Emberwatch Under Siege"
+region = "Player settlement"
+radius = 64
+[landmark.citadel_of_dawn]
+name = "The Citadel of Dawn"
+region = "Player settlement"
+radius = 96
+[landmark.wound_of_night]
+name = "The Wound of Night"
+region = "Wound of Night"
+radius = 40
+[landmark.bell_beneath_the_mire]
+name = "The Bell Beneath the Mire"
+region = "The Hollow"
+radius = 40
+[landmark.lanternless_crossing]
+name = "The Lanternless Crossing"
+region = "The Hollow"
+radius = 52
+[landmark.cathedral_of_the_rift]
+name = "Cathedral of the Rift"
+region = "The Hollow"
+radius = 56
+
+# ------------------------------------------------------------------------------------------------ event bridges
+# `event <name>` tasks wait for `/execute as <player> run heracles dummy lw.<name>`.
+# status "live": something fires it today. status "pending": nothing fires it yet, so the task also accepts an
+# honour-system tick box. Flip a bridge to "live" once its emitter ships; the generator then drops the tick box.
+# A bridge applies to every event that starts with its name: [bridge.boss] covers event boss.forge_golem.
+[bridge.discover]
+status = "live"
+title = "Discover a landmark"
+icon = "minecraft:filled_map"
+emitter = "pack/datapacks/livingworld_quests (lwq:site/<id>/arm markers)"
+desc = "Walk into the landmark. If you visited before this quest opened, simply go back."
+
+[bridge.class]
+status = "pending"
+title = "Class milestone"
+icon = "minecraft:nether_star"
+emitter = "livingworld mod: character/ class system (P1-02, adapter P0-03)"
+desc = "Tracked by the class system: choosing a calling, path and levels."
+
+[bridge.contract]
+status = "pending"
+title = "Complete a contract"
+icon = "minecraft:writable_book"
+emitter = "livingworld mod: contract board (P3-04)"
+desc = "Take a contract from the board in the Wayfarer Hall and turn it in."
+
+[bridge.expedition]
+status = "pending"
+title = "Clear an expedition"
+icon = "minecraft:iron_door"
+emitter = "livingworld mod: expedition/ run controller (P1-05)"
+desc = "Finish the expedition with your party; every member present gets credit."
+
+[bridge.boss]
+status = "pending"
+title = "Defeat a named foe"
+icon = "minecraft:wither_skeleton_skull"
+emitter = "livingworld mod: expedition/ encounter actors (P1-05, P3-02, P4-02)"
+desc = "Every party member within the arena gets credit."
+
+[bridge.town]
+status = "pending"
+title = "Settlement milestone"
+icon = "minecraft:white_banner"
+emitter = "livingworld mod: settlement/ charter and tiers (P2-01)"
+desc = "Tracked by your Town Hall charter."
+
+[bridge.covenant]
+status = "pending"
+title = "Seal the covenant"
+icon = "minecraft:blaze_powder"
+emitter = "livingworld mod: siege/ covenant trigger (P2-02)"
+desc = "Your mayor places the Sovereign Ember and confirms the covenant. Never automatic."
+
+[bridge.siege]
+status = "pending"
+title = "Siege milestone"
+icon = "minecraft:crossbow"
+emitter = "livingworld mod: siege/ state machine and reward ledger (P2-02, P2-04)"
+desc = "Credited to every defender present when the wave or siege resolves."
+
+[bridge.route]
+status = "pending"
+title = "Fly a route contract"
+icon = "minecraft:compass"
+emitter = "livingworld mod: logistics/ AirshipService route contracts (P1-06)"
+desc = "Deliver sealed cargo between docks by air."
+
+[bridge.hollow]
+status = "pending"
+title = "Hollow expedition"
+icon = "minecraft:soul_lantern"
+emitter = "livingworld mod: hollow/ dread and extraction (P3-01)"
+desc = "Enter, survive and extract from the Hollow."
+
+[bridge.faction]
+status = "pending"
+title = "Faction standing"
+icon = "minecraft:emerald"
+emitter = "livingworld mod: world/ faction reputation (P3-04)"
+desc = "Earned by contracts and deeds for that faction."
+
+[bridge.event]
+status = "pending"
+title = "World event"
+icon = "minecraft:bell"
+emitter = "livingworld mod: world/ event director (P1-07)"
+desc = "Help resolve a public event near you."
+
+# ------------------------------------------------------------------------------------------------ named items
+# Keys, licences and charters: ordinary items with a name and lore. The mod can later check them by name or
+# replace them with real items; quests only hand them out.
+[item.guide]
+id = "minecraft:written_book"
+name = "Wayfarer's Primer"
+lore = ["Read me at the start of your journey.", "Your quest book holds the rest."]
+[item.engineer_licence]
+id = "minecraft:paper"
+name = "Engineer's Licence"
+lore = ["Issued by the Free Town Guild.", "Bearer may build and run kinetic machines."]
+color = "aqua"
+glint = true
+[item.skywright_charter]
+id = "minecraft:paper"
+name = "Skywright's Charter"
+lore = ["Licensed to command a vessel", "on the sky routes of the Realms."]
+color = "aqua"
+glint = true
+[item.route_chart]
+id = "minecraft:map"
+name = "High-Altitude Route Chart"
+lore = ["Frostwatch survey. Marks winds,", "safe ceilings and the Skybreak approach."]
+color = "aqua"
+[item.town_charter]
+id = "minecraft:paper"
+name = "Town Charter"
+lore = ["Grants the right to raise a Town Hall", "on unclaimed, approved land."]
+color = "gold"
+glint = true
+[item.foundry_key]
+id = "minecraft:tripwire_hook"
+name = "Foundry Gate Key"
+lore = ["Cut from a forge golem's core.", "Opens the supply vault of the Buried Foundry."]
+color = "gold"
+[item.oath_token]
+id = "minecraft:gold_nugget"
+name = "Oath Token"
+lore = ["Proof that you stood the trials", "of the Barrow of Oaths."]
+color = "yellow"
+glint = true
+[item.ember_shard]
+id = "minecraft:blaze_powder"
+name = "Shard of the Sovereign Ember"
+lore = ["Warm to the touch. Hums when", "you face the Ashen Reach."]
+color = "red"
+glint = true
+[item.veil_lantern]
+id = "minecraft:soul_lantern"
+name = "Warden's Veil Lantern"
+lore = ["Its light keeps dread at bay", "in the Hollow. Mostly."]
+color = "light_purple"
+glint = true
+[item.legend_banner]
+id = "minecraft:white_banner"
+name = "Banner of the Dawn"
+lore = ["Carried by those who closed the Rift", "and held their home through the siege."]
+color = "gold"
+glint = true
+rarity = "epic"
+# ------------------------------------------------------------------------------------------------ choice crates
+# `crate <id>` gives the player a pick of one entry. Keep each pick roughly equal in coin value.
+[crate.supply_t1]
+title = "Frontier supply crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["minecraft:iron_ingot 8", "minecraft:cobblestone 128", "minecraft:oak_log 32", "minecraft:bread 16", "minecraft:torch 32"]
+[crate.supply_t2]
+title = "Expedition supply crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["minecraft:iron_ingot 24", "create:andesite_alloy 32", "minecraft:copper_ingot 32", "minecraft:cooked_beef 24", "minecraft:lapis_lazuli 16"]
+[crate.supply_t3]
+title = "Veteran supply crate (pick one)"
+icon = "minecraft:chest"
+pick = ["minecraft:gold_ingot 16", "create:brass_ingot 16", "minecraft:diamond 2", "minecraft:redstone 64", "minecraft:golden_carrot 24"]
+[crate.supply_t4]
+title = "Champion's cache (pick one)"
+icon = "minecraft:ender_chest"
+pick = ["minecraft:diamond 6", "create:precision_mechanism 8", "minecraft:netherite_scrap 1", "minecraft:emerald 24", "minecraft:enchanted_golden_apple 1"]
+[crate.arcane_t1]
+title = "Arcane satchel (pick one)"
+icon = "minecraft:bundle"
+pick = ["irons_spellbooks:arcane_essence 8", "minecraft:lapis_lazuli 24", "minecraft:amethyst_shard 16", "minecraft:experience_bottle 8"]
+[crate.arcane_t2]
+title = "Archivist's satchel (pick one)"
+icon = "minecraft:bundle"
+pick = ["irons_spellbooks:arcane_essence 24", "minecraft:experience_bottle 24", "minecraft:ender_pearl 8", "minecraft:blaze_rod 8"]
+[crate.larder]
+title = "Larder crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["minecraft:cooked_beef 32", "minecraft:baked_potato 48", "farmersdelight:rice 32", "minecraft:honey_bottle 8", "minecraft:pumpkin_pie 16"]
+[crate.builder]
+title = "Builder's crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["minecraft:stone_bricks 128", "minecraft:spruce_planks 128", "minecraft:glass 64", "minecraft:lantern 16", "minecraft:terracotta 64"]
+[crate.engineer]
+title = "Engineer's crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["create:andesite_alloy 48", "create:cogwheel 32", "create:shaft 64", "create:andesite_casing 24", "minecraft:iron_ingot 24"]
+[crate.engineer_t2]
+title = "Precision engineer's crate (pick one)"
+icon = "minecraft:chest"
+pick = ["create:brass_ingot 24", "create:precision_mechanism 4", "create:electron_tube 16", "create:brass_casing 24", "minecraft:redstone 64"]
+[crate.munitions]
+title = "Quartermaster's crate (pick one)"
+icon = "minecraft:barrel"
+pick = ["minecraft:arrow 64", "minecraft:gunpowder 24", "minecraft:tnt 4", "minecraft:shield 1", "minecraft:golden_apple 2"]
+
+[bridge.campaign]
+status = "pending"
+title = "Raise the Banner of Beginnings"
+icon = "minecraft:white_banner"
+emitter = "Hall of Beginnings banner ritual (prototype: lwdemo datapack, PR #4; mod port with P1-03)"
+desc = "Carry the banner from the hall to the Threshold with your party."

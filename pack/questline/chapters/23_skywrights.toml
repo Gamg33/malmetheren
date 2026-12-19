@@ -1,0 +1,199 @@
+[chapter]
+id = "skywrights"
+title = "The Skywrights' Guild"
+icon = "minecraft:phantom_membrane"
+order = 23
+kind = "guild"
+summary = """
+Airships on Create Aeronautics and Sable physics: lift, thrust, assembly, first flight, landing, cargo, crew, range
+and altitude, then freight barges and repair. Goal from the master plan: a first airship within two to four
+enjoyable hours of play. Feeds Act IV.
+"""
+# Aeronautics items are checked with honour boxes until the CI registry dump confirms their ids
+# (pack/manifest/item-registry.json); then swap `check` tasks for `item aeronautics:...` tasks.
+
+[[q]]
+id = "guild"
+title = "The Skywrights' Guild"
+icon = "minecraft:phantom_membrane"
+deps = ["kinetics.contraption"]
+notify = true
+text = """
+The Skywrights fly the routes between the Realms' far corners. They accept anyone who can make a contraption move.
+Flight here is real physics: weight, lift, thrust and balance. Your first ship will be small, ugly and wonderful.
+"""
+tasks = ["check :: Join the Skywrights"]
+rewards = ["coins 64", "crate engineer"]
+
+[[q]]
+id = "lift"
+title = "Lift"
+icon = "minecraft:white_wool"
+deps = ["guild"]
+text = """
+Something has to hold the ship up: a balloon envelope or lifting surfaces. Build your first source of lift and see
+how much weight it carries.
+"""
+tasks = ["check :: I have built a source of lift"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "thrust"
+title = "Thrust"
+icon = "create:propeller"
+deps = ["guild"]
+text = """
+Propellers on powered bearings push you along. More RPM, more thrust, more stress on your engine.
+"""
+tasks = ["item create:propeller 2", "check :: I have a powered propeller"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "assemble"
+title = "Assembly"
+icon = "create:super_glue"
+deps = ["lift", "thrust"]
+text = """
+Glue hull, lift and engine into one structure and assemble it into a physics vehicle. Keep it balanced: a heavy
+side will roll.
+"""
+tasks = ["check :: I have assembled a vehicle"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "first_flight"
+title = "First Flight"
+icon = "minecraft:feather"
+deps = ["assemble"]
+notify = true
+text = """
+Take off, climb above the trees, fly a loop and come back down. Everyone remembers their first.
+Server note: flying aboard ships is allowed (allow-flight is on), so nobody gets kicked mid-air.
+"""
+tasks = ["check :: I flew my own ship", "height 120 :: Reach Y 120"]
+rewards = ["coins 256", "xp 300", "announce took to the sky for the first time."]
+
+[[q]]
+id = "landing"
+title = "Soft Landing"
+icon = "minecraft:hay_block"
+deps = ["first_flight"]
+text = """
+Any landing you walk away from counts; a landing where the ship flies again counts double. Land without breaking
+anything.
+"""
+tasks = ["check :: I landed in one piece"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "cargo"
+title = "Cargo Hold"
+icon = "minecraft:barrel"
+deps = ["first_flight"]
+text = """
+A ship that carries nothing is a toy. Fit a hold: chests or barrels glued into the hull, reachable in flight.
+"""
+tasks = ["item minecraft:barrel 4", "check :: My ship has a cargo hold"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "crew"
+title = "Crew Stations"
+icon = "minecraft:oak_stairs"
+deps = ["first_flight"]
+text = """
+Seats for a crew: a pilot, a lookout, a gunner later. Fly with a friend aboard.
+"""
+tasks = ["check :: I flew with a passenger aboard"]
+rewards = ["coins 128", "item minecraft:cake"]
+
+[[q]]
+id = "range"
+title = "Long Haul"
+icon = "minecraft:compass"
+deps = ["cargo", "landing"]
+text = """
+Fly from the Wayfarer Hall to Saltwind Skyport, or any two points at least a kilometre apart, without touching the
+ground.
+"""
+tasks = ["check :: I flew a kilometre in one go", "discover saltwind_skyport"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "ceiling"
+title = "High Ceiling"
+icon = "minecraft:spyglass"
+deps = ["range"]
+text = """
+Thin air, strong winds, a long way down. Take your ship above Y 200.
+"""
+tasks = ["height 200 :: Reach Y 200"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "dock"
+title = "Docking"
+icon = "minecraft:scaffolding"
+deps = ["landing"]
+text = """
+Build a dock at your settlement: a flat berth, a ramp or lift, mooring posts. Ships parked at a dock stay safe
+between sessions.
+"""
+tasks = ["check :: My settlement has a dock"]
+rewards = ["coins 128", "crate builder"]
+
+[[q]]
+id = "repair"
+title = "Field Repairs"
+icon = "create:wrench"
+deps = ["landing"]
+text = """
+Ships take damage: collisions, storms, sky raiders. Carry spare parts and a wrench, and patch a hull in the air.
+"""
+tasks = ["check :: I repaired my ship away from home"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "barge"
+title = "Freight Barge"
+icon = "minecraft:chest_minecart"
+deps = ["range", "brass.precision"]
+text = """
+A big, slow ship for bulk cargo: ore from the Ironspine, grain from Greenwheel. Steam power helps.
+"""
+tasks = ["check :: I built a ship that carries at least 8 chests of cargo"]
+rewards = ["coins 512", "crate engineer_t2"]
+
+[[q]]
+id = "scout"
+title = "Scout Craft"
+icon = "minecraft:feather"
+deps = ["range"]
+text = """
+A small, fast ship for one or two: cartographers' favourite for reaching remote landmarks.
+"""
+tasks = ["check :: I built a light, fast scout ship"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "routes"
+title = "Route Contracts"
+icon = "minecraft:writable_book"
+deps = ["barge", "act4.charter"]
+text = """
+Licensed captains fly sealed cargo between docks for the Guild. Deliver three.
+"""
+tasks = ["event route.delivered.3 :: Deliver three route contracts"]
+rewards = ["coins 1024", "crate supply_t3"]
+
+[[q]]
+id = "master"
+title = "Master Skywright"
+icon = "minecraft:elytra"
+deps = ["routes", "ceiling", "scout", "repair", "dock", "crew"]
+notify = true
+text = """
+Scout, barge, dock and route: you are what the Guild means by Skywright.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "announce is a Master Skywright."]

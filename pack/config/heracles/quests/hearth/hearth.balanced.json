@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_carrot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Balanced Diet\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Eat everything that can be eaten (vanilla foods). A long, gentle goal for the dedicated cook."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.feast",
+    "hearth.fishing",
+    "hearth.honey"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:husbandry/balanced_diet"
+      ],
+      "title": "Eat every vanilla food"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" has eaten everything. Everything.\", \"color\": \"gold\"}]"
+    }
+  }
+}

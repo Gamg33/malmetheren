@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_arm",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Automatic Loading\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Belts, arms and deployers can load a cannon between shots. A gun crew of machines."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          216,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.first_shot",
+    "brass.arm"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "My cannon is loaded by machines"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

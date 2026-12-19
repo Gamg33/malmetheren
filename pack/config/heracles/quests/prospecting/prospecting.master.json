@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond_pickaxe",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Master Prospector\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "You know where everything is, how deep, and how to get it out without wrecking the world."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prospecting.extractor",
+    "prospecting.geode",
+    "prospecting.redstone_lapis",
+    "prospecting.supplier",
+    "prospecting.zinc"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim the title"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Master Prospector.\", \"color\": \"gold\"}]"
+    }
+  }
+}

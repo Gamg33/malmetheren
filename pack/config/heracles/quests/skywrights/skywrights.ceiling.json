@@ -1,0 +1,66 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:spyglass",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"High Ceiling\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Thin air, strong winds, a long way down. Take your ship above Y 200."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.range"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:location",
+      "title": "Reach Y 200",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:feather",
+          "count": 1
+        }
+      },
+      "description": {
+        "text": "Be at Y 200 or higher."
+      },
+      "predicate": {
+        "position": {
+          "y": {
+            "min": 200.0
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

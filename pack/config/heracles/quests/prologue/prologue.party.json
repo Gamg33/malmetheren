@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cake",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Gather Your Party\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Most of the Realms can be walked alone, but bosses, sieges and long flights are better with friends.",
+      "Talk to the other wayfarers in the hall. A Fighter and a Cleric, a Ranger and an engineer: roles help, none is mandatory, and every quest can be finished solo or in a pair."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.calling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I have found company (or chosen to walk alone)"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cake",
+        "count": 1
+      }
+    }
+  }
+}

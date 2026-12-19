@@ -1,0 +1,176 @@
+[chapter]
+id = "siege"
+title = "The War Council"
+icon = "minecraft:crossbow"
+order = 41
+kind = "guild"
+summary = """
+Sieges and defence, the signature endgame: build pads and towers, supply depots, golems and guns, then hold waves of
+scouts, shielded squads, breachers, disruptors and a commander. Only for towns that sealed the covenant, only when
+members agree they are ready, never offline. Defeat costs time and repairs, never your town.
+"""
+
+[[q]]
+id = "drill"
+title = "The Village Drill"
+icon = "minecraft:bell"
+deps = ["act1.outpost"]
+text = """
+Before your own town faces a siege, defend someone else's. Win a village raid.
+"""
+tasks = ["advancement minecraft:adventure/hero_of_the_village :: Defend a village from a raid"]
+rewards = ["coins 256", "crate munitions"]
+
+[[q]]
+id = "council"
+title = "The War Council"
+icon = "minecraft:filled_map"
+deps = ["act5.covenant"]
+notify = true
+text = """
+Your town is bound to the covenant. Gather in the War Room or your own hall. The pedestal shows the forecast: when
+the next siege may come, its difficulty and the preparation window. A siege launches only when enough members are
+online and a ready vote passes.
+"""
+tasks = ["check :: The council has met"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "example"
+title = "Emberwatch Under Siege"
+icon = "minecraft:stone_brick_wall"
+deps = ["council"]
+text = """
+The Guild keeps a model of a defended town: curtain walls, a gatehouse, tower sites, three attack lanes and a ward
+core. Walk it and copy what you like.
+"""
+tasks = ["discover emberwatch_siege"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "pads"
+title = "Build Pads"
+icon = "minecraft:smooth_stone"
+deps = ["council"]
+text = """
+Towers stand on marked build pads covering the approach lanes. Place pads where enemies must pass: chokepoints,
+gates, bridges.
+"""
+tasks = ["event siege.pads.4 :: Mark four tower build pads"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "first_tower"
+title = "First Tower"
+icon = "minecraft:dispenser"
+deps = ["pads"]
+text = """
+Build your first defensive tower on a pad: ballista, repeater, arcane, cannon or ward pylon. Each has a job; none
+does everything.
+"""
+tasks = ["event siege.tower_built :: Build a tower on a pad"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "depot"
+title = "Supply Depot"
+icon = "minecraft:barrel"
+deps = ["first_tower"]
+text = """
+Towers draw ammunition from a linked depot. Stock it before the warning bell.
+"""
+tasks = ["submit minecraft:arrow 128 :: Deliver 128 arrows", "submit minecraft:gunpowder 32 :: Deliver 32 gunpowder"]
+rewards = ["coins 256", "crate munitions"]
+
+[[q]]
+id = "golem"
+title = "Iron Guard"
+icon = "minecraft:carved_pumpkin"
+deps = ["council"]
+text = """
+Iron golems patrol and fight for you. Build one inside the walls.
+"""
+tasks = ["advancement minecraft:adventure/summon_iron_golem :: Build an iron golem"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "guns"
+title = "Guns on the Wall"
+icon = "createbigcannons:cannon_mount"
+deps = ["first_tower", "artillery.emplacement"]
+text = """
+Crewed artillery breaks the breachers that ignore arrows. Man the emplacement during a wave.
+"""
+tasks = ["check :: Our gun emplacement covers an approach lane"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "first_wave"
+title = "Hold the First Wave"
+icon = "minecraft:iron_sword"
+deps = ["depot"]
+text = """
+Wave one: scouts and infantry. Stay near the ward core, use your towers, and watch the HUD for enemy count and core
+health.
+"""
+tasks = ["event siege.wave_won :: Win a siege wave"]
+rewards = ["coins 256", "xp 300"]
+
+[[q]]
+id = "victory"
+title = "The Siege Is Broken"
+icon = "minecraft:shield"
+deps = ["first_wave"]
+notify = true
+text = """
+Survive every wave and defeat the commander. Medals for the defenders, town credits, rare blueprints and repair
+materials, claimed once per siege per player.
+"""
+tasks = ["event siege.won :: Win a siege"]
+rewards = ["coins 1024", "crate supply_t4", "announce held their town against a siege!"]
+
+[[q]]
+id = "repair"
+title = "Rebuild the Ward"
+icon = "minecraft:anvil"
+deps = ["first_wave"]
+text = """
+If a siege is lost, the ward goes down for a while and the town needs repairs. Nothing is wiped. Finish a repair
+project (or, if you have never lost, help another town with theirs).
+"""
+tasks = ["event siege.ward_repaired :: Complete a ward repair project"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "commander"
+title = "The Warband Commander"
+icon = "minecraft:wither_skeleton_skull"
+deps = ["victory"]
+text = """
+The commander leads the final wave of later sieges: shielded, flanked and loud. Bring it down personally.
+"""
+tasks = ["event boss.siege_commander :: Defeat a siege commander"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "aerial"
+title = "Sky Raiders"
+icon = "minecraft:phantom_membrane"
+deps = ["victory", "skywrights.ceiling"]
+text = """
+Later sieges bring aerial threats that go for marked towers and wards. Anti-air towers and your own ships answer
+them.
+"""
+tasks = ["event siege.aerial_repelled :: Repel an aerial assault"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "veteran"
+title = "Veteran Defenders"
+icon = "minecraft:diamond_sword"
+deps = ["victory", "commander"]
+text = """
+Win five sieges. The covenant grows harder each time, and its rewards richer.
+"""
+tasks = ["event siege.won.5 :: Win five sieges"]
+rewards = ["coins 2048", "announce are veteran siege defenders."]

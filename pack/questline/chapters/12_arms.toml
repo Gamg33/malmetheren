@@ -1,0 +1,144 @@
+[chapter]
+id = "arms"
+title = "Arms and Armour"
+icon = "minecraft:iron_chestplate"
+order = 12
+kind = "guild"
+summary = """
+Gear for any Calling, from iron to netherite: shields, crossbows, enchanting, the anvil and grindstone, smithing
+templates and trims. Better Combat makes weapon choice matter, so the chapter nudges you to try a few.
+"""
+
+[[q]]
+id = "kit"
+title = "Kitted Out"
+icon = "minecraft:iron_helmet"
+deps = ["prologue.arms"]
+text = """
+A full set of iron is the frontier standard. Wear a piece, then build up.
+"""
+tasks = ["advancement minecraft:story/obtain_armor :: Wear a piece of iron armour"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "iron_set"
+title = "Iron Clad"
+icon = "minecraft:iron_chestplate"
+deps = ["kit"]
+text = """
+Helmet, chestplate, leggings, boots. Buy them, smith them or win them.
+"""
+tasks = ["item minecraft:iron_helmet", "item minecraft:iron_chestplate", "item minecraft:iron_leggings", "item minecraft:iron_boots"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "shield"
+title = "Hold the Line"
+icon = "minecraft:shield"
+deps = ["kit"]
+text = """
+A shield blocks arrows, blasts and blades. Take a hit on it.
+"""
+tasks = ["advancement minecraft:story/deflect_arrow :: Block a projectile with a shield"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "weapons"
+title = "Pick Your Weapon"
+icon = "minecraft:iron_axe"
+deps = ["kit"]
+text = """
+With Better Combat every weapon swings differently: swords sweep, axes cleave, spears and tridents reach. Try a few
+and keep what fits your hands.
+"""
+tasks = ["item minecraft:iron_sword", "item minecraft:iron_axe", "any: item minecraft:trident | item minecraft:mace | item minecraft:crossbow :: Hold a trident, mace or crossbow"]
+rewards = ["coins 64", "item minecraft:iron_ingot 4"]
+
+[[q]]
+id = "ranged"
+title = "At a Distance"
+icon = "minecraft:crossbow"
+deps = ["kit"]
+text = """
+Land a bow shot on something far away.
+"""
+tasks = ["advancement minecraft:adventure/shoot_arrow :: Hit something with an arrow"]
+rewards = ["coins 32", "item minecraft:arrow 32"]
+
+[[q]]
+id = "enchanting"
+title = "Enchanter"
+icon = "minecraft:enchanting_table"
+deps = ["iron_set"]
+text = """
+Build an enchanting table and enchant something. Bookshelves around it strengthen the offers.
+"""
+tasks = ["advancement minecraft:story/enchant_item :: Enchant an item"]
+rewards = ["coins 64", "item minecraft:lapis_lazuli 16"]
+
+[[q]]
+id = "anvil"
+title = "Mend and Combine"
+icon = "minecraft:anvil"
+deps = ["enchanting"]
+text = """
+An anvil combines enchantments and repairs gear; a grindstone strips enchantments back into experience.
+"""
+tasks = ["item minecraft:anvil", "item minecraft:grindstone"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "diamond"
+title = "Cover Me in Diamonds"
+icon = "minecraft:diamond_chestplate"
+deps = ["iron_set"]
+text = """
+Diamond armour. The miners will tell you to dig; the merchants will sell it to you; the dungeons hand it out to the
+lucky. Wear a piece.
+"""
+tasks = ["advancement minecraft:story/shiny_gear :: Wear a piece of diamond armour"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "smithing"
+title = "Templates"
+icon = "minecraft:smithing_table"
+deps = ["diamond"]
+text = """
+Smithing templates come from ruins and bastions. Use one to trim armour your way.
+"""
+tasks = ["advancement minecraft:adventure/trim_with_any_armor_pattern :: Trim a piece of armour"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "netherite"
+title = "Netherite"
+icon = "minecraft:netherite_ingot"
+deps = ["smithing", "act5.nether"]
+text = """
+Ancient debris, gold, an upgrade template. The toughest gear in the world.
+"""
+tasks = ["item minecraft:netherite_ingot :: Hold a netherite ingot"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "netherite_set"
+title = "Cover Me in Debris"
+icon = "minecraft:netherite_chestplate"
+deps = ["netherite"]
+text = """
+A full set of netherite armour. A long road, and an optional one.
+"""
+tasks = ["advancement minecraft:nether/netherite_armor :: Wear a full set of netherite armour"]
+rewards = ["coins 1024", "announce is clad in netherite."]
+
+[[q]]
+id = "totem"
+title = "Cheat Death"
+icon = "minecraft:totem_of_undying"
+deps = ["diamond"]
+text = """
+Evokers carry totems that refuse death once. Use one.
+"""
+tasks = ["advancement minecraft:adventure/totem_of_undying :: Use a totem of undying"]
+rewards = ["coins 256"]

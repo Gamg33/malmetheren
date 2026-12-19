@@ -1,0 +1,109 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:barrel",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Siege Larder\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A town under siege eats. Stock the town larder before the warning bell; farmers win sieges too."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          180,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.provisions",
+    "settlement.tier2"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:bread",
+      "amount": 64,
+      "collection": "MANUAL",
+      "title": "Deliver 64 bread"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:cooked_beef",
+      "amount": 32,
+      "collection": "MANUAL",
+      "title": "Deliver 32 steaks"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Quartermaster's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:arrow",
+            "count": 64
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gunpowder",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:tnt",
+            "count": 4
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:shield",
+            "count": 1
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_apple",
+            "count": 2
+          }
+        }
+      }
+    }
+  }
+}

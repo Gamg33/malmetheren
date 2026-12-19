@@ -1,0 +1,156 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_powder",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Ember Warden\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "It heats with every blow it lands and bursts when it overheats. Bait the burst, dodge into the recovery alcoves, punish the cooldown. Every member of the party in the arena earns the victory."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          144,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.chamber",
+    "act5.ember_kin"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Defeat the Ember Warden",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.boss.ember_warden",
+          "title": "Defeat a named foe",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:wither_skeleton_skull",
+              "count": 1
+            }
+          },
+          "description": "Every party member within the arena gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_powder",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Shard of the Sovereign Ember",
+            "italic": false,
+            "color": "red"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Warm to the touch. Hums when",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "you face the Ashen Reach.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r3": {
+      "type": "heracles:selectable",
+      "title": "Champion's cache (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:ender_chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 6
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 8
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:netherite_scrap",
+            "count": 1
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:emerald",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:enchanted_golden_apple",
+            "count": 1
+          }
+        }
+      }
+    },
+    "r4": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 800
+    },
+    "r5": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" took the Sovereign Ember from its warden.\", \"color\": \"gold\"}]"
+    }
+  }
+}

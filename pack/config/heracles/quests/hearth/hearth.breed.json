@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wheat",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Husbandry\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Breed a pair of animals. Pens of cows, sheep and chickens are the backbone of a self-sufficient town."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.seeds"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:husbandry/breed_an_animal"
+      ],
+      "title": "Breed two animals"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lead",
+        "count": 2
+      }
+    }
+  }
+}

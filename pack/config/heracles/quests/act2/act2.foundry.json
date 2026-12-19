@@ -1,0 +1,66 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_door",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Buried Foundry\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Deep under the mountain lies the Buried Foundry: a shaft house, a puzzle gate of gears and levers, and a lava-ringed arena where the forge golem still hammers at nothing.",
+      "It is the first true expedition. Bring a party of up to four, food and a plan; no magic is required."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          72,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.mine_gate"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.buried_foundry",
+      "title": "Discover The Buried Foundry",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_carrot",
+        "count": 8
+      }
+    }
+  }
+}

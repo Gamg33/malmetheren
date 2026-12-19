@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:rotten_flesh",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Night Has Teeth\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "When the sun sets, the frontier wakes. Put down a handful of the things that crawl out of the dark.",
+      "Each kind counts on its own; pick whichever you meet."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          144,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.arms"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:zombie"
+          },
+          "amount": 5
+        },
+        "alt2": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:skeleton"
+          },
+          "amount": 5
+        },
+        "alt3": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:spider"
+          },
+          "amount": 5
+        },
+        "alt4": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:creeper"
+          },
+          "amount": 3
+        },
+        "alt5": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:husk"
+          },
+          "amount": 5
+        },
+        "alt6": {
+          "type": "heracles:kill_entity",
+          "entity": {
+            "type": "minecraft:drowned"
+          },
+          "amount": 5
+        }
+      },
+      "title": "Defeat five of one kind of night creature"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

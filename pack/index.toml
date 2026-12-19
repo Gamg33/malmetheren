@@ -1,6 +1,1494 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/heracles/group_settings.json"
+hash = "47644d77ba312da29b1f273763441216a9c710365a31433d2525780c4e29ec47"
+
+[[files]]
+file = "config/heracles/groups.txt"
+hash = "6778599fa9334ea87a69e06b64a2b93492bbd0088b66e0db198d4ac67a2af4e1"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.act_end.json"
+hash = "81816ce99dbd5df9eb094813b53f0d09bc741067c43797fdf75d39272cc55910"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.barter.json"
+hash = "10e4fcf69046d36d83057beac591c8997b7053ff34a856efebc025405082f5bf"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.emberwatch.json"
+hash = "52d1380f0d0db8a32519727fe77597c794dfa2a7a0468825f3cae30b4d00d9d6"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.first_contract.json"
+hash = "9cd2dac76552449b40deae9b5db459a59fd56a68064d6f1cb43ff8b5d858fa46"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.greenwheel.json"
+hash = "2705a319c681b26eaa9d1dccea53c8c4b1234ed25b25ab98cb9c21e3b04b3ebd"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.guild_offer.json"
+hash = "68cf2a8baf94adb25b980d4d7987566b6372b41992e55b0dc1466b0e7444875a"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.harvest_hands.json"
+hash = "dc6cd3bd72748e071d40439eb7ee1d3eb016cd1bb5c5c96203ad4ae3710513c0"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.iron.json"
+hash = "8fe2cf96baaabb7437686a076473a0fb55bc7cc59e232b53c0a6a5d848a01507"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.long_night.json"
+hash = "63959dba1fb19c388475026cfa88104eb6ec4817256a42f3271339d986d7c510"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.outpost.json"
+hash = "924395c300f254d63c5066d7a63bdc5fee7918ccd24a65914959b45489d12d0c"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.outset.json"
+hash = "5094199c2668950cd1827a84d8f86bde4679b4e7fc305a4e9da5a4bb5e57f875"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.road.json"
+hash = "4928db30f69647ac3f2e2447790d6489cece2dd399e313e9a9ebf1e03bab018e"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.scouts.json"
+hash = "29b870fee0290208209feb82e4a36d5e639008bed9db1b8495536cfb8e3b395b"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.town_raised.json"
+hash = "e70a1e7ec652a20590fa37ee03d9ba99d2e20291e6830dfef13f300cb626b420"
+
+[[files]]
+file = "config/heracles/quests/act1/act1.village.json"
+hash = "3694886bb7f14a78663a48467ba69e09e1846b120339c2e057c25b1545a45e10"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.act_end.json"
+hash = "f52a23b95b2f78a6e5c5fcaaf0b188c9731b551a0d9fd9c1ed86565d93eadd65"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.cinderforge.json"
+hash = "5fec5e233476747ecc9a6e653cfb0ddbdfd604c14632b7ca1c00d2c08c388fa2"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.commission.json"
+hash = "39b8e1b3dcc93abc9ed3c256ea46f897a763a26ed11632c88c78ae3866701f11"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.deep_fire.json"
+hash = "928fa906f201754ec5d7439442c3b2790016c064093c7e5bdaa9ccba9122aeaa"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.deepwheel.json"
+hash = "6c887f55a23abdc0b41f0e5f7f969c1b4bc59e2763702d65d8f9a80e6f0a8e0f"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.forge_golem.json"
+hash = "f5d3806ae5efc61ce4b31869ebdb85a39d2255d392c3eaa208e20f88d89d1006"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.foundry.json"
+hash = "68a5d3ffdadad602eea9281b00a7f52dc815474b85111d18e5d89983d3017209"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.foundry_clear.json"
+hash = "89be8d4c46aa4422ac262e667f4d53f9a3df480bf7a7ce9a6a4ea18f1b1d4306"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.galleries.json"
+hash = "f4c771a6bd34815395996fb4b22d5ab2d8dc55b6100b93f7d001aaa2c84843f4"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.gear_gate.json"
+hash = "68a6c0e5af8c87a2aea51b143732b213a728a9a802bd1174e1c65440b93d13c7"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.great_wheel.json"
+hash = "60e08fbedd59220c5fb31ff16bedc75df073bb86ba68a6b024d077f62d108d5f"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.mine_gate.json"
+hash = "2deba5b41b8462b3c31148c69f5e1d410c785746c2762bf1b4c2cdca8bad9702"
+
+[[files]]
+file = "config/heracles/quests/act2/act2.road_north.json"
+hash = "69324f49f027e523e598d3b62bc0d2eb44996eaecabb9146786f8086daf498ef"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.act_end.json"
+hash = "569fdf53cefc2cabe9865ad3d104ed8652958caec5bd9bd994503766b4d131f7"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.archive.json"
+hash = "3fb7534638967a85066fe0163509c1de4b84d6943b5b5de80b6d04b8e2dc9b82"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.barrow.json"
+hash = "8ddb98bdda75007b18e51d01a1af7da71faae6a7cfa6276d91cbd13136b1a067"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.caravan.json"
+hash = "628ac487349b452ffb359cff56ae093c6e838813d31f68228735b01525879973"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.first_book.json"
+hash = "3685d31779be371e96fc42c19cd2baee1de2e41bc6fd81f5a3a442f77b7ea477"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.march.json"
+hash = "3949e27ebee6925dde5bb49617d1d7f24e650cdd81a9fab29c478aada8cc5079"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.oath_trials.json"
+hash = "fece008ae93a842f7be0a01dc86cc9ec4b47f5a6e1898a9d6ccf940c3d9f0a19"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.rootwoven.json"
+hash = "d92c743a233a6ba6d51bbc068a80bfcd93db8ced3184b13570715f3cc4f229d1"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.sockets.json"
+hash = "241f4370fd984c9e9ec56a9ce19c170d83c22aa89fd2f4588dacefc8d75acd3a"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.stacks.json"
+hash = "5542f5127c7007f637ac6d6a832b5c6cfaf1b63dff93513a4597fdbc5e1f8fc3"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.stonebridge.json"
+hash = "97645684cbb9f4fd896f8114bc4da1ba942af6f5c44a4c0b528fdbebf9c798b5"
+
+[[files]]
+file = "config/heracles/quests/act3/act3.witch.json"
+hash = "8726a962c5f0e344b050f01f67846f5329abe0c7dbdc32f6d3d1fcfbc183cf80"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.act_end.json"
+hash = "bc4ffd420aa575cef4381b8dffb3e1c7a63ce130d786b4f5bc3f05f56cc71d62"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.chart.json"
+hash = "03807b4c02b2a72e8e7a9c50e4c72615cc1f041dc33060be44f17cb17541d57e"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.charter.json"
+hash = "61626b90b78999a1e7e9df668e1c50a64dcb10e8d4cf193154359a09a9e74979"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.cold.json"
+hash = "2b525158ee87b54617b70658985baf9b5a7d0761dc03285cf90cc9fa51fe921f"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.first_route.json"
+hash = "638a6cc4550df104fcf1495dffdd485d5516317c6140f5c4a19d329b7349b2e7"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.frostwatch.json"
+hash = "ec643d78d29997b9e79c41c052b3d1e9828356a4f48ec4014271834404df73f4"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.night_fliers.json"
+hash = "c252fed915cd09c62f29f2ba1e1bca48a3b5d03592dc3b9404e3232ee2e149d0"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.saltwind.json"
+hash = "6e2fbd21e0af616971737889aa47a6efcd1eb9e3bc4777753ae959cbe7a74457"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.salvage.json"
+hash = "5300d6653af16549526e85ba90a09464d5508ab57218e99a7ed0b036e96b41b9"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.sky_warden.json"
+hash = "030c42fbee5092d8a13ca2380f3b71b6970bf3ebe7d217b75c9870d96b3ae75a"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.skybreak.json"
+hash = "5e955b623086cad223c9bbd74ef7b3de9c96f310f00504a7a31549031712476d"
+
+[[files]]
+file = "config/heracles/quests/act4/act4.starling.json"
+hash = "8e47987c134558e84b5ff2486bdbfd839742d69a7858c0bccdb35efed478be44"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.act_end.json"
+hash = "b5a74a8a00eb824fe52fdba4865015c4d67eb2974bbafdd3f0251cad24bc1a87"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.ashen.json"
+hash = "d5c3d7d8beb74c280b8a68d4b89bf430fe7fb7749053473e81a0ac2e3cb27063"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.chamber.json"
+hash = "bed9bdbfc44f3ec916c15d16456d18c85338b2ca187ff45390ab9b38d8726ae0"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.choice.json"
+hash = "22984dde4ed8f45ce73cb4bd9ccd9f5a22fb258746ef1c44c11c6e5405aee702"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.court.json"
+hash = "78fcb644abc795a61d94e34331be56af98b6bac7c2652cbbc0b83173f64eb6d0"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.covenant.json"
+hash = "90f6b11e45ecc020740e1043000f7aa1e1b591f6b2368120511634edca9e2f11"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.ember_kin.json"
+hash = "7cd648430409813dfdae8757fbe04670b4eb4a931b7f516e7978cb2e393f02bc"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.ember_warden.json"
+hash = "6c33daf444e537eecacdd7382384d8bd9fffc053347fdde9cef7e5a4a4d0fddb"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.fortress.json"
+hash = "164a3acb386578f2d4cf1f5f18fe36ff43b7837ab7b18c289070bc1cd328bb39"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.nether.json"
+hash = "843c649527547d24efa927f61daee397a2e08dde83378fb3e47530795139d310"
+
+[[files]]
+file = "config/heracles/quests/act5/act5.vault.json"
+hash = "569bbc06aa317fca2b8e3eb2983db5052e7d1b22b731dd0c0558a8abace525a2"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.act_end.json"
+hash = "88fab57ca83017c0fc0ac0cd3f19fbedb0fa84681fb3261976eefab8eb920c04"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.anchors.json"
+hash = "e546e44708c96b8b88bc537c4cad038e0df8f68252264241f45ecb5476598c9b"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.bell.json"
+hash = "08ca0d0752e462204b3cd6b6b1e311ae3046aa769f63aeba3ab96be1d97658b7"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.cathedral.json"
+hash = "06391be207370a0e14ea724de64e967feef2539be4dae0bdb3958530fa27ee12"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.cross_veil.json"
+hash = "eeb0b211068c26f3d2629ad24abd184662d3e2c7a140a4d6f1db749d7813d551"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.crossing.json"
+hash = "38c236f82012ad065f77074fb6f8e81256cba561b363c7eb49eade67f46b7c5d"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.deep_dark.json"
+hash = "8249f63651aad5ea8f530e38d30e10b94696b7efeab98602f014e0ab127abb52"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.out_alive.json"
+hash = "d7ac711f176efeb8ffee95ca54925ae4ce33112bec16568f2a2ee0a02f55956f"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.rift.json"
+hash = "0e7e99a1a968878992073fc0107f4cc8e7a3f30aade359211b08363d241e6936"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.silence.json"
+hash = "f32f746c217da2c30a2d3a0a47808c09046604774dc2a2be5c4197d0d9c53ecd"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.ward_engine.json"
+hash = "712ce15de8af5f0ad9b62caf79f04c87da8f5054967b5f253de60b6f855f745f"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.wardens.json"
+hash = "97fd5da048facb56f8cb3e4beffa89dd0a878f30bcefe33fa5b4f03e1dedc7ba"
+
+[[files]]
+file = "config/heracles/quests/act6/act6.wound.json"
+hash = "41c6f1650e1dfb305af25e35b4f2c5a939ec8d1d8638d88cff13521e0953084d"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.anvil.json"
+hash = "25a2a435cfbd28f936382684f29ae5414be1de9692cd636437348aa127714c66"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.better_book.json"
+hash = "6d9d89bfcd6b3a3bb4fb91f3bc2bef6e4031ba8af44c39fc74cd9d2c4c76e8d0"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.cauldron.json"
+hash = "8a9ff9c715371d515e93afeee7f9505b40f22aacc0a104db651d09eb48a1d5ee"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.epic_ink.json"
+hash = "46a30f6704ba9bb19be7fd0086a7d34a40761cd30ddd92ed9fb9b96ad61b32a9"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.essence.json"
+hash = "44c7689304dc69fde61fd855bbba929b36a3e5cb7daa086ccb8aa818a2a18ad8"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.first_book.json"
+hash = "bc4bcc8e972c70d474b9cc0e91881d5ce790e0d71747a11cbf27d735ca8dc131"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.inks.json"
+hash = "9da78570aaeb832f925aa0e6ac132228254cde60d62f6bc57ccd8ed3a749afbc"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.inscription.json"
+hash = "1aa7bb63f1a4f77bc2a1e113c9f66abea33147a82c3287cba07713265d0a49b3"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.legendary_ink.json"
+hash = "5fc095870c36e239f4563d74d72240cfb6e407cee704eb1c6ad26c21227d1387"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.master.json"
+hash = "1a397748db6e601c2ca2ade21c51ddb19c5a6f88f111b85975d844c7754c5de1"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.rare_ink.json"
+hash = "865b0bf2951fda88148d66825aeb5c8a720389adc02f8c789a1fff5c75b10557"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.robes.json"
+hash = "216066c948ec41d26ad958eb516a4fb6dc8e4e8aa3084aed870a423aea560e01"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.scroll.json"
+hash = "a34463b4c5091fa6d784caa4f73fe8303e9a7f9e361269fae76b9f3f8f0e4053"
+
+[[files]]
+file = "config/heracles/quests/arcana/arcana.scroll_forge.json"
+hash = "acca0e31370a117d7611a668c3b22582666982e1ab2bfecc2e1257dc7f7456e5"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.anvil.json"
+hash = "d82040e1bceb12d6078d11d8d9909f2c4b4b0995bfa4ca5eb35ad2fa8a69b9de"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.diamond.json"
+hash = "435bd33f94d5f8f7129e6a3ec51b080880929d473245031e118e94d7c3f3f2f9"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.enchanting.json"
+hash = "2cce1b612e81d47494703ba2e0be3683238de58de795752d73a5f7631a66182a"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.iron_set.json"
+hash = "7effb04b58b431d89cd0938d59530449325941dd62028aa96b1801017d037f9d"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.kit.json"
+hash = "60c75745ddac87b08f58f7d27d1b54d343e9fcd63a1cfa71b7ff8e3ab59ba068"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.netherite.json"
+hash = "e3984c88b4dc5977d4ca334451e427d6ca048d61e56359681b61eeb093abd9bd"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.netherite_set.json"
+hash = "c1880ca29d4996288500c1c200940faedb59e6d5a9e688e5631146577192c1ca"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.ranged.json"
+hash = "48b0ec6ea3226d281b9ccaf6952082dc0eab0c6d2b22b8cf2693af628cb2fcc0"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.shield.json"
+hash = "86235d65d3d13d95fcd8353b8ad20507aa64c3e469ecfa0246800aed638fd09c"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.smithing.json"
+hash = "661e88d9275facf69078458ddf892cc2f67748d3814f0e50f15821b5008d58cc"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.totem.json"
+hash = "c086789b635c9a0f00e75811987c39d9ba68d68969a877cea84503c909fc40a2"
+
+[[files]]
+file = "config/heracles/quests/arms/arms.weapons.json"
+hash = "64e2056c3ee2dd5c47b9def2f9241340184ac97959bf20cd5383200cc49e0f67"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.autoload.json"
+hash = "4ac600ab254b4caa1d58e0ce45875a1bbfadf77c4d145d3b410ff300f342f0ee"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.barrel.json"
+hash = "84cd20b0c3c24f5bd5944717fdd0606c02e2b21e0eadee24b0d44523b6f34ab4"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.builder.json"
+hash = "ae35234969eea941f07de05eb99c04cc4307d60059779a86c9177af0a95a3177"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.cast_iron.json"
+hash = "62868c40889409a736980890232b86230281366f6f5325d050edfbcdde263bca"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.corps.json"
+hash = "de52af727e7a4562ae7c2582fb2c661a67bb0998b60912eb0f13bac602895b95"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.emplacement.json"
+hash = "8a150ead5fb0ae63d6b043431e00026f21eb984842510d61f11a28ed6a27cdd0"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.explosive.json"
+hash = "40997b6908c2b0e4ff4d4cc6444e970fc021105f1be76f6f243cf8e57efda53f"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.first_shot.json"
+hash = "32597d7dfe815d30aeb564b1c30c59663b396192a8d33d4db910de14d4f06f07"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.gunship.json"
+hash = "bbff5675824b366d79beb3598a4383c7394397ae5456c06256df45edfc17934c"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.master.json"
+hash = "e03e4018eee0119d2729535897c86a3ab103f477c09fb955c10e46374358e52d"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.mount.json"
+hash = "b101c328819e4d4cf3d62afa1ffc1c85ca4c84ad37021f916f24f8cb7e9fad37"
+
+[[files]]
+file = "config/heracles/quests/artillery/artillery.powder.json"
+hash = "feaa38ee2993fedf13ae105e105ee152fb65def51fa6752a5d01c26c711e352f"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.bastion.json"
+hash = "f875e59a71f285dba4f7af2bf585b98a204398eb29467cd293deb1616ba4f0b3"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.cartographer.json"
+hash = "7efd458460b5cc24726cfff1d0ab5423c18af054cb3302e09e5245fdb2c2002a"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.caves.json"
+hash = "cf4d519375d474e79733ba6e8e039cf2899e6497d9b07281cc3d79ed8cffd0a9"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.cold.json"
+hash = "17d64622472d527f874d2c27728e1cf703900785c9eed7c76a50c9492815433c"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.dry.json"
+hash = "f5afdc9b39d84953f792ad8a2628496cc348d79d9b78e74cfa5f578172942fec"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.explorer.json"
+hash = "886a621f22a8760d499b756dbfe3ff2dcd774cd1780b5ecc275a362ba0f51081"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.igloo.json"
+hash = "b165e208a96475a9e182d26d500468492fa1cd112bc168506ac3a6f70accc8bd"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.mansion.json"
+hash = "684d42a749347c520eed17f3d7de642ba128b0e992baed3ba6fe86e28ddb8ded"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.meadow.json"
+hash = "1f4d46fd49113f130290cedaf855b994bfa9f2c6b7e291eb1b33fd7812ff6f2c"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.monument.json"
+hash = "5aa1fa0654c679f57385d2714cef86673509a632a71414aea632cf46501b264e"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.mushroom.json"
+hash = "5a012d28dd2ed581d64ca207a63ede8a0458df463c2f3b612f92faa0d426f549"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.peaks.json"
+hash = "ff6d18f47744cf0a9d67cba7a76d69994a519c3de89f1a3f32212158fbaf1361"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.portals.json"
+hash = "331852be5df8ca807621bec16eb501f0be4026645fdc9b42f4be2fe620702ab3"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.rider.json"
+hash = "20f1876b34a955e16fafab7d0e680d5182c49b7e352fd400d0cd4dd1fa65db0a"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.sailor.json"
+hash = "edf3bfe844fccb01b2640d4d3de7ec0794859f0fa0167ecd89bcbaec7e43fc96"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.temples.json"
+hash = "6214d8a3973928f8888708403855cd35988caecfdaa376bb7bec77657ef20f0a"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.terralith_1.json"
+hash = "abe4cba60d7f0cd8d15345b1c12858458e3379b1b7ae8183b88bc5f5a9716f8f"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.terralith_2.json"
+hash = "59ec95b567533bdc4bc3c1191fd2636fcbe900adf8f663f7dd47868ba4220dd3"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.terralith_3.json"
+hash = "45d4e9157de4115a3ad690f20a9d202928fa301c5ac823ee7ba5ddedaf710586"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.trail.json"
+hash = "d3432dc69bc0668dec2182c8f7695118dcf823e71b36f36faf402b12c9895628"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.trials.json"
+hash = "76956176367e5e753139358bad8658f07b2e35eabd66716846ce8a4e0516dae5"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.village_types.json"
+hash = "9a24bbc891c9df66fef6d9e8c7d2c00b6f78ba2b110b2828b1602ab179f1c682"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.walker.json"
+hash = "9d90e14faf3872d519cff0531b9bc34791e5460d7387e903e78999c5731c7a53"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.wet.json"
+hash = "87e8add976ba3bc60206c732d33b994acca3ef1e220abcb3781379686009fbbd"
+
+[[files]]
+file = "config/heracles/quests/atlas/atlas.wrecks.json"
+hash = "8507d5e61ccacc43f376bcf744d35a97f21ac2eb77b44746c033ec894c08e78c"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.beasts.json"
+hash = "ef222ff373388d280fa66c9755efc64cf5ef9e33e47478237661bfb46c4e89f9"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.breeze.json"
+hash = "0aa43b961a45efe206ddfab50d2c1b00d26a3c7ba31adbfb7e4ad2261b063b00"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.corrupted.json"
+hash = "43e6fc53fdbada0de54f3ab8eced2edead28d14e6946f9243cc2c397f9d4aed0"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.creepers.json"
+hash = "439ec7fbe4f18779060e3b8727e3a841cc0932b76171176c284c1dbd4b05209b"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.deep_ocean.json"
+hash = "64e9ac56f520342e57e85d17c2bc947dcde7040d00440f2f4097fe648b7343d0"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.fire.json"
+hash = "0b229cb6b9b8fedb85d0140aeb58d76b045b5bcfa34f816afae60eae91e9168e"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.hunter.json"
+hash = "dbb31c8f218c166c61f86831b6f56b9124a3f78ececf532ce2edc6624ff02e7e"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.illagers_1.json"
+hash = "1b9688cea11aa026d2088f260a92dd12db32a1afbed10af6ca3f67ddc58d285b"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.illagers_2.json"
+hash = "88d8452f241ec87bcfbed2c4a46a437ab04dbedfc7b58d3300076e2c44657163"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.monster_hunter.json"
+hash = "cf3d80aed397813bc2a84e92eb00bce47c35e4f4af232f9b8df586597d675266"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.phantoms.json"
+hash = "680db7f32aae0d514da62772c3da2291a855f77d722e4b556f7e6f1535de5038"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.piglins.json"
+hash = "97ba0820ef6dfa6e5a129f9975ae9dd5431097e4d1e02c18ac4c595eb127d895"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.shulker.json"
+hash = "5f0f9c7319fbccfd843bca855d053ff2aba0fa4153534332ee11a192b1d4df48"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.undead_1.json"
+hash = "c41ea87b679d655a9870f17c6e98194ee3a45b10ff4837ed6d10c3f4c40f0342"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.undead_2.json"
+hash = "90a91b05ff52d479e7eca495afe4b151a237fa07b2e9523391848c186528e3c0"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.witches.json"
+hash = "228882629cb3287c32d73e92e29254a24b9a71cd9a541eb6cb0ff7edc34d1c14"
+
+[[files]]
+file = "config/heracles/quests/bestiary/bestiary.withered.json"
+hash = "85b310712eb76202bd8386b653eed04fba588a7587bbbd1adc31ffdd2b63ac3a"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.arm.json"
+hash = "077ee17511a817c9a7ace3cf2e4b98fb53a7e270fd180843f59a8a5e8ed226a6"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.brass.json"
+hash = "6e3279b74000632db7e0e6e60f3e30c609e5b82dab53b9bf7507a8fdb0521d93"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.burner.json"
+hash = "8785909c502a01b6468e9ee833f9aad5cfd884cd6f7d2c8af769c4098509a918"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.casing.json"
+hash = "f11cea4a52d7f681240997bc90e88a9a82f1965fd93bad1f3a6056a08e674821"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.crafters.json"
+hash = "361bafa55e64a1dfddca23d8ebe15110144a3a6c8cdf270b2304259cbe871c96"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.deployer.json"
+hash = "9e5e2de01fb95381c879327ba09ff59646d380e3703fe72104b2399c7852488b"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.display.json"
+hash = "0b6efd2ef73e07dc350422aba4648ee98af0248ed2a254de8a381142c5464249"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.master.json"
+hash = "8d7ce5230125180d4b0c14467c80d5ca48e0d372698b43037c899c287ad25748"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.precision.json"
+hash = "02eb195692c8f7759618ec6bf3dfee97624333805c008878ecbd9b49434172ba"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.quartz.json"
+hash = "f043f748ef2f6d6590e08b68ff5b2a241934cd9cafa54895506268ba158331dc"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.schematic.json"
+hash = "0e185e1543f6a8bd7d82805b53cb3e8ca30925eb1b1b7e49d7f11ead9e39a255"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.smart.json"
+hash = "366dfe74f412cede71464e4703a9036132c358ea2b9b12488ed8f98c807800cd"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.speed.json"
+hash = "3658169a97f5abe460f1f701ccd59042ddc67ff202cb740d5a6d64aff2dd6a2f"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.steam.json"
+hash = "e78f9776508113148a6f8ecedbf5d05a23e41366e96d4bd441d99c0565434897"
+
+[[files]]
+file = "config/heracles/quests/brass/brass.zinc.json"
+hash = "668c724a809240fe59195939970a52655107cdaf70890c0217cdda78af2b62c7"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.barbarian_capstone.json"
+hash = "20f29d2a49258d09cd3d4d3651e862bb5ad48a83b756afcc44c84e6937f31ccf"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.barbarian_path.json"
+hash = "5f580cff1ab408ae0af9bb19ca6b173a5ab513bdcb170f96b3c3279439ec6103"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.barbarian_signature.json"
+hash = "114155c61967c563449f4f0fb536a1463cdf868cfa2ed3c7be556b713c537e13"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.bard_capstone.json"
+hash = "9d5843e0824c758b00943c8e905e8917e4484a952e7901409c772a133a62594b"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.bard_path.json"
+hash = "043db001f0d76afce7a6ca77f2ce08081489dde2976334fe62d100fb36df14d2"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.bard_signature.json"
+hash = "8b6d4c6c8e4fbc03ba483e9d51560c288e30422f49733c32fe593016ca944cd6"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.cleric_capstone.json"
+hash = "39b346cd3ef902af0eeadd5dea4e1153d41895645ae3df4d12caf9ebae9d2e9f"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.cleric_path.json"
+hash = "da11258e87713f137a3cb10a1ee480a6be160e62e56880292320dda7c91c9d6c"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.cleric_signature.json"
+hash = "5c5a5e32f61b18cdf4c99d7a52dc3846edbac7f49c1d354147115f8399f21573"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.druid_capstone.json"
+hash = "5b2e7deae75a1537bfa5e8fbb9c32764910c7b091dabaeb7c81ef603bc5db343"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.druid_path.json"
+hash = "91bda1f1fa8c74a7f6fdb0880ae84a860d5b6bcf22ea487e0d4e62d2e2536bb7"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.druid_signature.json"
+hash = "eb350f5e703269b72ec7320c5ac38d98f0a567e9605c5b99d6cbd9223d842fa3"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.fighter_capstone.json"
+hash = "06e308dc3c2a46a371b551a3c3baf58c5af165737a14f8563250934aa2e034ed"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.fighter_path.json"
+hash = "18faeb893951ea599b7d1d267f52ba06fa54f5c72fe9bccdb0fff389a99df8fd"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.fighter_signature.json"
+hash = "722334dcfdef7496ac85fb849ad5bc0a71c6807fe35cbdf994dad5ba846db672"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.monk_capstone.json"
+hash = "601d12d78c8907c846d214a24cd6a7b280845695a47cf57f83cc979bfcf1e690"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.monk_path.json"
+hash = "035fd4bea9f617ba0bc978b8f673ba52d429b311097abfc7218637f5c86fd779"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.monk_signature.json"
+hash = "61a3433d400296a0989d983c93d54f1c4c4d66f38a1b18dce665c18634baf36c"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.paladin_capstone.json"
+hash = "9391a44e49026e049913b6b44ae6b699818626a4964e3a2847016149596c13bb"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.paladin_path.json"
+hash = "f5fabe148c383c0e998aafb6e40567d6026db7e63182a02dd8e178ccb5ebf600"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.paladin_signature.json"
+hash = "260082ce4c609a10842fdf6cda4e8c7df3aa09ba226a19ed5511a11e9a42d7e6"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.ranger_capstone.json"
+hash = "f05907b2d99e6f335a36353a52af7db7c765783a066fe47da855258f2d8f55c4"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.ranger_path.json"
+hash = "a781b6b862d1e56edbcf5822e99a8db5abc607cf4f0cbde17e547d32640f5199"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.ranger_signature.json"
+hash = "b2058f11b3e7eab2444c77bf4946c877bb75f318871ead709ce789662b662059"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.respec.json"
+hash = "73ab02555d6ffb78fbc285b3649778fbbeef16fca74ad7ca79ba9de51a545045"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.rogue_capstone.json"
+hash = "4a412afa6e9df4c44303e303bfbaab70b1b371647a0b2feeb5d9e0c11081d41f"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.rogue_path.json"
+hash = "be1e1bd23d58948153ebdb3639366a228fd00fd035f97e307c517aabd6fd8020"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.rogue_signature.json"
+hash = "b2b91f2354986a12555104b52e20cfb4061aeda4c93dad90e8bf1571aeba4ad0"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.shrines.json"
+hash = "501317abedfb490e1df05a2a6d8021618b4187226c46f7b6844e5062784988e4"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.sorcerer_capstone.json"
+hash = "dadc2256dbbecaf0a027b89d681262c46d2caf2595687ccf325727520c1bb25f"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.sorcerer_path.json"
+hash = "162b89ddd1c557809b77cb4c5fca485b17ebc5aae17e97bd27e612e6838cda5a"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.sorcerer_signature.json"
+hash = "69bfc84b2febae8300efc5c355c3980d2c98a9dec10d1c05f04d38656ce91057"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.warlock_capstone.json"
+hash = "8650a0bf28d15065cc039964c32b4146443da1b14fba57afb4b66701980f7d9f"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.warlock_path.json"
+hash = "5852e6276f658c77a85afa01e03bc199f9ebf23a37e380784adf03e232fb13eb"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.warlock_signature.json"
+hash = "f0482218785dd55af9a6c258cd51bc8ffcb8a3e2700fb19fe8172f8b77fa67fe"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.wizard_capstone.json"
+hash = "7f2b271402909c321baf6ca1cca3f41651215750f45c46c266728e1f7b7f3f48"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.wizard_path.json"
+hash = "621754207805e2ab98b91e99ec994c72698eb805081e72d21f38324d61e16c4b"
+
+[[files]]
+file = "config/heracles/quests/callings/callings.wizard_signature.json"
+hash = "c0053d572ce5cb347d7dd36320142f73465d6405d8394f5f0ab65e86bf58d0ec"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.alloy.json"
+hash = "4bfe42f21ba75347c19e3604787c890492a2b50c11bddc6fd90d7c97123f0534"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.arrows.json"
+hash = "330530792e7939495092e887f7e89fdd363ef4256daa78584bf1528451e82344"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.board.json"
+hash = "dcee4a20816cf56bf989f70feac821fb15fcb93155804f1e7dcbd5ec625043fc"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.brass.json"
+hash = "da8dae04b757c8c61fa5bfdd5965256ea85cd08138e318a46bff52e72daa0b70"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.essence.json"
+hash = "9c7f1fd9f4ffeb3c8ceab127a398807f684ab40f06b744bc6c431fa9bf597a21"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.flesh.json"
+hash = "e266fe50bd332c44afc25b54bbdb5bb66a53fd54199cc3e52774bc1f7f6446a5"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.logs.json"
+hash = "f7ee028da833b54a2e3907a4612c0e3e05c7baa6ca94618ffbfea1189b132dd7"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.meals.json"
+hash = "91f896a90b2e7189713692296f1d9e5e4df2904dc36f0e7bf7c349ef80204a1e"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.mechanisms.json"
+hash = "2387cf3698669f8c8dde7f6d69c36c410758e7f32f6e242e5d4e78b6297b1043"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.pearls.json"
+hash = "f79a16fac0a5b5b0fdb72fe6ac00c53ef538d477043f647a67e043648e477607"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.powder.json"
+hash = "4760e6c2bd7e108fc58c47593556d7922aa456d20b0f83c337451a9e0251e026"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.rods.json"
+hash = "8c24432d5232343097bcb65c2eb8cf78dbc5d38448299796d9726e14a6cdd78a"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.roots.json"
+hash = "71761f97cc1a0b784b29630e5d3c423e78a4d3722411c57ab0d96bc08cccc830"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.stone.json"
+hash = "86f2c06758f3e4f58400ea95b4e346bc93d4161f60f7e7d27ebbe622ebaf48b3"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.string.json"
+hash = "61769c36bca92507b8b846876c3847846e118aab629892f4052fdeb27989842b"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.wheat.json"
+hash = "4c3415788d0a48c3626b37ff93e7901bf90ed755966ab8ffe4cdc0cb1ba8c56f"
+
+[[files]]
+file = "config/heracles/quests/contracts/contracts.wool.json"
+hash = "7ddad10bcecca7dffe78f9ea0deb52c7f41fe0f45d5c2319549bbf1cb5be1bdc"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.citadel.json"
+hash = "ed2eb6a6227aca96ec77783a8db4ca7a23f425a203db187b4f411576d6438103"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.dawn.json"
+hash = "df0036fc8931eaeb4e5454c2a9f9edec67c68e6095e5d2fc2917963dbf2748be"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.dragon.json"
+hash = "5360400b000055e22d0611f70abbf996b90467bc60ed7460e5ef9d56bafe9ac1"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.end_city.json"
+hash = "e535792fe717845f227461994112c8e055728b4dee9c268f08cbda53b8f91127"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.legend.json"
+hash = "1b8ce863a85affae31432bc9be1184945c4a59b7d3981fcf4eec2bd939e53ddb"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.stronghold_eye.json"
+hash = "e37051a0c95f7d86f30a61de5b55564a1e8031ea90e508254cb0892d131b0655"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.the_end.json"
+hash = "dd20ccf40d5e6af3b47e6113cb532e7c7dabe11a4f51e1bd1ca8b81254a8dfff"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.warden.json"
+hash = "fc621604ba39635bb69ccccf2d1dab525436468aea7e694b56930a26ee293dfb"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.wither.json"
+hash = "333e755f0d85434696c0d82ddf948228d6345bb238d2e53f539d3ab27ba19e49"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.bank.json"
+hash = "f2c14a3f314c08ec68223518868d4c07bed51ff094f9ee2fe62ebaf11ca4441b"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.banker.json"
+hash = "d58d54e0ccdd07befed75d984ce18b72e438ce313af05de341cd92c57fc91e73"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.buy.json"
+hash = "cc1cc4ea16c3978ae808693317faf2476bc381e548ae0310395d098f060649ae"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.card.json"
+hash = "ae286ae6ef221909944816433f6112f6a7ba1af4ce9855633fd0edb3684b91d6"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.crown.json"
+hash = "0d016d82916b0bbcf50554492e61a228ce4a207e06d1d2416eeb7ba808f8a357"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.depositor.json"
+hash = "c282f7e0a503b728ad74a04e3eba74f2a79e95576cf313dc8178c1d6504073b5"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.purse.json"
+hash = "bf5b286f15e85beefb2e93c9da5da232f638b3e668d7b7bb119facdff9e90693"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.sell.json"
+hash = "4f804960851c4be85a88fe23913365523d40e1e97abc61cab1df2b830b48f9d3"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.stall.json"
+hash = "dd83ce0684afe3ceb34232056ea96d445542fe10f350c44ec19ff23a74fdfc4d"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.stonebridge.json"
+hash = "6b1ec107d932d6a8c711aeb061f66691b6e97a0817858d1c8c942e8aa00c45d2"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.sun.json"
+hash = "b3d8326f16b888fcdf850ebefa6ff0ff799f5e58a9596ec6f0ed4765bf47b50a"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.villager_trade.json"
+hash = "0c81b251acee8274f1cceab6d26af140919453583fd3b6eddb6529a70f7d9c67"
+
+[[files]]
+file = "config/heracles/quests/exchange/exchange.wanderer.json"
+hash = "f331865d38835dd225c94476730b68fab705dbffa1d2f6dded42a68929dcff8f"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.balanced.json"
+hash = "5cae8ed174c8482b285ba3b64200c1b57dce4b2d9e2932aaf81cde6ecf41fb2e"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.breed.json"
+hash = "a1c32ddcfb5eb2a09fd3a293fbb6c7425fbf53ee0bcce7ea2ae704a06a339982"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.crops.json"
+hash = "594bd0ff8d563803ecda89e3eb8c584713cae3ada6ed81da60f235367fe11059"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.feast.json"
+hash = "033cf4e8139bc519864100da40437866c5da0fe70f50fe8a6db3ab7b0db0809e"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.fishing.json"
+hash = "bf253452c4f50427ac8c43ec4325417df9e4f5049fdea5a52e697954600e09bb"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.greenhouse.json"
+hash = "85b6bd14e3de33e72a555859a8920ce221e21599b6ec56b2033fe356bc1f409a"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.honey.json"
+hash = "11189db94828a3a575dee5b0770b0b04628680516a3090d3adc2f70cf455593f"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.knife.json"
+hash = "c85408891326d32b9cf56c90cc8e6f5ba1eeb55ac7ba8f969ba0218adeb4ba8c"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.master.json"
+hash = "8cf16dae3200fd4daf4e52333ce8312a99f2a9a0bb290c3d8294a9aff03a8e29"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.mech_farm.json"
+hash = "1b215621b0d15c1a3ca5f9c46a7c9c0d0beff63e7f50b45d9fe0cafd39d5ebce"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.pot.json"
+hash = "edaa2555b5324b5826022790fc1c48917e6b8564df524a46c767c0c48dcc686b"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.provisions.json"
+hash = "a0ad139cbcb25525805d3ea5d14221963d6e762b639329e42ee0425f3dd40bde"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.seasons.json"
+hash = "3c98f483081f631fcc43e5f94a54092b4899f01a1bd2c4592cb372bf2faac567"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.seeds.json"
+hash = "f566acf4a436a2c31382f8122c37bd52f27fdd5975b652543844e42bef3ec68f"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.siege_larder.json"
+hash = "add5b6767667f3d1730f3b3fdcacb42e84ebd1e7985be922228885ffd7abe6bc"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.soil.json"
+hash = "a8d0ba0098aa42c81c674269a53ae1c84e10a3d2870ca2623c64ce79d0d73222"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.stew.json"
+hash = "ce358ff8f2faa7890f8f03397f902c283731e678ec307636e5a67cfffe29d07c"
+
+[[files]]
+file = "config/heracles/quests/hearth/hearth.tame.json"
+hash = "ee335c371a9d9de079c89b16ce4a02af06d8526be32dc328f4960ce049072741"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.alloy.json"
+hash = "ad8669d011ccad86e08f9b4d6d26fc17b1e75dfcee183d8f81382b4891861a80"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.belts.json"
+hash = "3a024bda2dc3db3b7be1d90f5bfed8bc8e88715420b2bd0fabc8d27387ffc13c"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.casing.json"
+hash = "00f4811b944c970703f1840e0994f8845b7d4ca2d1db6dbd5741548d305be652"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.contraption.json"
+hash = "0732004fdcb541f14dce4f361a3ed16565159d047a7be309e1406da9909a0956"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.crushing.json"
+hash = "a5db627548e1b023ae758633e10fdac34387e8ea7ca86b2cb52e9b25b717c71c"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.drill.json"
+hash = "0f8a9be05ccdd357a3f15de4c0b4de8c2daf642129515aa0624137a75f819342"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.fans.json"
+hash = "46575109cdcfec3aa8875dc295740b353f5927038b6a6062d7202d9d15321fda"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.farm.json"
+hash = "d743a8837abc1546caeabb6ba37c525c8e97cc125996849e8e6e82a1b46a9eca"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.kit.json"
+hash = "369d3d1086efd7abf147e8282cd2653b0dbde233227f030e775348dbc414c614"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.licence.json"
+hash = "1e378dc15e27833f655d33b6a1e2c77be403bed5f24f37b78714709d65719489"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.millstone.json"
+hash = "df78f7e651a5f20bf2feca96983aefad4819336b274642feb9595db257b3ff89"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.mixer.json"
+hash = "63f8ebe351189a3c52313aa58239728e207ed55f04932612ed5923bcbf7a8b81"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.power.json"
+hash = "e761633f6c6feb4a46426c9871724f7e18f2c4d8a3d0bfac3d8d0c6052f95e32"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.press.json"
+hash = "10fdb7e6c4f779ce84c7b3de020481ca84b7498fba277fc0fc435a7297bce161"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.saw.json"
+hash = "6ad1ba4a3c4530939bc10ea6e8e7f4598b30244bd63ab8033827bf9d00c99ac1"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.shafts.json"
+hash = "da131243b8617c4e3b9bebf36639c9bfc7058e508c4cf8675ef2891ab4bc6771"
+
+[[files]]
+file = "config/heracles/quests/kinetics/kinetics.stress.json"
+hash = "d45e500b3eb539df6293e9d0214c5c3e925f523cc9b9f243dad2892a9bd76fc1"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.chain.json"
+hash = "e896ee851fa851bdd57ebd4f868d494f99ab35b39f85cfffa0d5b75a6c44757a"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.controls.json"
+hash = "61474e5c94c7e9ecc6d593c0fb2e5b7bc83213e17dbf1e9d9fd4a20258f56276"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.freight.json"
+hash = "f203c7b9d26e0f685d3dcb29197660f009e0caba45f8460793965afb6be2e018"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.frogport.json"
+hash = "0485a574132d9e0bb2f57acb21bb62a54d9808426b35c8bd77d5d603225ce841"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.gauge.json"
+hash = "435efea6e7f3efaba9e757450db5f46a8534bd78a65520d7cce69d8cb25625a8"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.master.json"
+hash = "becedd9b12f64396d1f4bd5281840e3f42d7857d0687c313c3be43a8382ab3d5"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.observer.json"
+hash = "b1ce7993fe437a95dd4f223ab5ee92911905e653d1722387e28707033ad56e07"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.packager.json"
+hash = "2234e1b67febe19f997e70eac99078ab1525b933e9e5117c10ef3a0d7f82dc77"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.schedule.json"
+hash = "11d8f81d8efbc6038d7349551def02ebceae51241b17c6f23fa7b02ae694b210"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.signals.json"
+hash = "bd0de99361c0aea0a123b1e6e5d664a1f561deeee94f25dd6e3a3b999dca4fb4"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.station.json"
+hash = "eec53daaf8a6b9d18890e9e0b93f5134ea35ec13af3e2b0bd7ad1107f3d52464"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.stock.json"
+hash = "45dbe6b938a80720860395b629907926adbe1f0ee6c66280c82ba9650a5ee86f"
+
+[[files]]
+file = "config/heracles/quests/logistics/logistics.track.json"
+hash = "4643042744abad215824cdee56bea199f9b4571c9c9c3370eb28990922755dd2"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.arms.json"
+hash = "5e31faa894bf9ab6a9f04091fe026d33d86aab7e60ca91a6a16edad460ad4007"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.banner.json"
+hash = "00d067ea52c463556bda2c581f82bd082f34ec403ffd48fc111c054569cc48c9"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.calling.json"
+hash = "23d6ae8b8623c9e97f09a6d8c42194d7666ba3e39b451255ceba9ad83406f7f3"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.chapters.json"
+hash = "528ef474e0165b06b149664d69655455a22985c8baae37cc990ca483e1e8e974"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.coin.json"
+hash = "04c10ef12aec2ed7dac9df18b10185c212c6fea20494996951b2c35097818742"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.hall.json"
+hash = "196c51180740d9a54708233ec57ba4c0f6c5208210330f651479acd018f5c49a"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.map.json"
+hash = "4bedc1a2a20b0f78a47cb720f4dec101a0a2fb5403a68191752084d6dff92c45"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.meal.json"
+hash = "1b5059b6ac7b675630683a0fbe0f3bbbb6d5b3b96fbd478a50ed95a3844b151f"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.night.json"
+hash = "40b822b662f37f5363db865a58771b384d4853b4c045b88fe9fe221d6f9914d4"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.no_mining.json"
+hash = "f6f0e4040df47c5b36b52dad33c74adc7c29ac8d3fb702d274199dfc2a9ad7db"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.party.json"
+hash = "9722628b68f550262cd60b4f4dc3eb9c3b4121182997ce333aff12bddc606565"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.shelter.json"
+hash = "cf44cd316fc5c7223f05bfcb1fe8f3c346bf4d4ea897ef6a7b543c0496d993d5"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.tools.json"
+hash = "1ccdc28251d695b7416c04b2289851621d1319b9bf6c11e64a03edf877d2ed89"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.war_room.json"
+hash = "3b5b5767b066afe4a9d14a0fc323343a217fd3a3ca9d955a59f3114721b1bbbd"
+
+[[files]]
+file = "config/heracles/quests/prologue/prologue.welcome.json"
+hash = "0f64df5e4d65786c33998742758e004c80e067b4b82b60869d4f13a01a6e573b"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.coal_copper.json"
+hash = "cf3eaff8dbadecd334a68b1e5971d6ed5b8c6a6731647e8f086c7a7abe074650"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.debris.json"
+hash = "29c16937396638ab85d8738882aca2c9af4317328e527551db019b60c09cb295"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.deep.json"
+hash = "a7e76449865d05bcbe18088651f4e82b5869a195d9ee1246411e5fa15816a8aa"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.doubling.json"
+hash = "43d96d2f2d4536fce635074b0d35493b33c980efcc56694307e6223e130e89ca"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.drilling.json"
+hash = "50e09aae95ce2714d4fec2e14697d88fc2a1901fe5ea0c04fb49f87ec478a771"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.extractor.json"
+hash = "dfd82fc38ce78896d7199491491de7de4257f21641e28cda1dcb841880eed998"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.geode.json"
+hash = "a371b5ff21f7e89dda49c19c3e5e7eb094cb97eaadf95cbf63dfa525885639b8"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.iron_gold.json"
+hash = "b873f483160630d0b1fc6cd212163dff1ff75ccc15dfed1a0d4b8bc1aad95707"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.master.json"
+hash = "87e9c100b8acb4c6b946f6218c076e5a76e10fa949d005935c48d403ba797a9b"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.pick.json"
+hash = "fb33e0463ec0f8d00ee58912d1a3c35179c1bdc0e2c01e2e6639a2cace34fc81"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.redstone_lapis.json"
+hash = "d0d5e130065113367abd112cda685a8e30858d0a1319e1ed8ecde05b56c498d4"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.supplier.json"
+hash = "a3cbe1e6d4130c076bcff063a2b53726bf44bee876f1bd15f40ee09928f0d568"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.vein_finder.json"
+hash = "252aea0d0242d9398c17d7c1bd57906579f3027d9af9cfbe2dd19470e837a43f"
+
+[[files]]
+file = "config/heracles/quests/prospecting/prospecting.zinc.json"
+hash = "354896c9f1e56312208974175e57fa021f0c02ff55bea6b3940c02f4a043fd41"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.air_dock.json"
+hash = "8c52bde279d4c56949ff48179e973158276350a7f7ac501af1fab757f7bb2c9a"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.beds.json"
+hash = "f7f0defa214ef8fcc644fc44a773ce277f31b7e410d10d4f84289a86033855b9"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.citizens.json"
+hash = "943b38e8338f5e875ccb7b443ddb5e68ec5e78f15f8196660c34ee0af72d5bd7"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.forge.json"
+hash = "f12c7f33fa376dd46757e7e070b1faa8510ed74b58e8a59d1748617ded86f7cf"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.founded.json"
+hash = "f75c1f2650fcff9018307011925761ac5400ea917c023aaf4f2ba08aa1e31871"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.kitchen.json"
+hash = "92559bce6e29face4e7f084d8f4dba8bf74af765cce49eb84783420ad3e43643"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.monument.json"
+hash = "27defdc345f9e1c9de0057ef338d172bb98dcf5aced0d6e9200731f2dcdbf997"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.stockpile.json"
+hash = "62a24e41eb7b8b0f32c06a8c0d1be7dcfa7970378365927e64685341c19b25bd"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.tier2.json"
+hash = "ff57f867f743e5e0fba4c745659e41fba881fa48f47c1d19fec3f1505a5fe018"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.tier3.json"
+hash = "e5084afcbd2295469d84f8e8fce0c9cf659454af1c0f0a30952f5dd7464ea7e2"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.tier4.json"
+hash = "0118b122f7fc747d746fba1e519572de216a65b57a49ea14cc7cd6fc63ceadfa"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.trade_route.json"
+hash = "722de2a8351c8466b14ea5fa41df10154346eb5fff39136203f9a30ce6624e1f"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.walls.json"
+hash = "fd0d40f91c562ba1456b8258a89166f85c42e763bc4dec29dd032f8190ef51dd"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.watchtower.json"
+hash = "60af615409e2e2594199e4b901ca8a488392324ee5f0904ebfe176476fa785cc"
+
+[[files]]
+file = "config/heracles/quests/settlement/settlement.workshop.json"
+hash = "14464b23ff76a9feb14878156f7fa1e28a9c3a3099be5d27b8e2a4a9d502e9b7"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.aerial.json"
+hash = "d2cda00727ad195b569706cc95bec5072a304969239b329f4f5f4c46c2745679"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.commander.json"
+hash = "96f8f0be61be5aafe0dc7f2532a8d2cfce9b11537ba63681d81fba049ac000a2"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.council.json"
+hash = "ac816d7cdaf569ca8c4bb4ce07006e9f4e141e9fbcf928fc3cb527b2b4af69dd"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.depot.json"
+hash = "edbd0653ccbcae042d09a5002bb232b9b7220daf4ca440e6922cdfbd4ddba679"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.drill.json"
+hash = "af22164ecb105dc4c337ee50951a716203d2e3d953735e1d95c28603a0c5bd78"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.example.json"
+hash = "438a27b41656932c476604df9d2d835bd9323ff43766ca017d9cd110a82f5eef"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.first_tower.json"
+hash = "64474240c0c6a2f678ff87bcd9f1a1e60af281aa69c26ee2e76441a6618087bf"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.first_wave.json"
+hash = "1fb40377c89c43fe665645ddcee467674c0ce18ad4865668e7c16e09bb314073"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.golem.json"
+hash = "7fd3fb993c84f6191ee626611d60800bbb2fb178cabd163d050bb9cf8757cd75"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.guns.json"
+hash = "89f8e1d5c49157d4f73da95cf7f34ff500c4ff1066a36bb8db40e2f533860282"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.pads.json"
+hash = "1d97a21d9f73f132ed60ca8e1c41fef1aaf1adca89c0a17493f6e3b91c537fc5"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.repair.json"
+hash = "5a5313d1fd51ad0ec3277bbd8e9597e3d03432a30d27b8eb2c772a8aee2e8512"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.veteran.json"
+hash = "b5eaddfb25c77d8fbd47a19dc26c184600d489ff8a96d86a47dcd1832151524c"
+
+[[files]]
+file = "config/heracles/quests/siege/siege.victory.json"
+hash = "6d07a646bb15669a759dd12a2e499f083121c39ff8de8b0afc4b198171faed24"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.assemble.json"
+hash = "4d452d4bd9beaa422347860d3a25f375a2c0d64e39824212f2d2fbfd17b90187"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.barge.json"
+hash = "0ab84a570a1ec7a508799c35d9f38998580d4ca6178a189b319ee3e50785ad8d"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.cargo.json"
+hash = "847b826c00c1e4157ce9f62e4a755b10bff99dd0121acd75c4848e1defe2e694"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.ceiling.json"
+hash = "8ecc1d1a88d9997f34f329f519c5e437ed517957f61af48c9a7a565d688ca687"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.crew.json"
+hash = "cba0ae37b481086eb971893f134100608169b9e76ead10a3bec04a8a61a70b41"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.dock.json"
+hash = "39621efb0fd7a4a44cd9bcd2e4988d2e35a9c5f1f6a43886882a238d81ec19f2"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.first_flight.json"
+hash = "a4be78569a1b868696d0d8aa5a287c4a6357811a2b233ca6129c5ec27c650565"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.guild.json"
+hash = "de70e97baff2b15aa29f062867b8836623885a4a46db580408704a15d0ec97b3"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.landing.json"
+hash = "22a471995224a2873f9cbf29f2bf961e5594dfb1a9be3f77d7ed7d20a5595bf5"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.lift.json"
+hash = "2ba7a610558aa1d7aff6de9b4b1c8eb9a6501c834524a2761a7dd10ed4ffb0c1"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.master.json"
+hash = "9c9274c3a50fa30ca7b9e31634f2fc94223e49731cebe640dc6178d8df93a973"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.range.json"
+hash = "b891c06c4e500eb1de8b8a2a2fc12bcc7c35e193236a119c9ca1845d20fff13c"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.repair.json"
+hash = "01bfa92279d00e51363c80fb12889ceedfe72691c8e69bca272bc02018eae5dc"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.routes.json"
+hash = "3f83ebf3495beeaf41f4c9be915b65ed3b6fd459dacde1290dc701332478a377"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.scout.json"
+hash = "0fed5e187e329c2886759a95f5c188b73c4553315455fcf40b4e37500c17b413"
+
+[[files]]
+file = "config/heracles/quests/skywrights/skywrights.thrust.json"
+hash = "7905265e287e8b3d56936a40e4dee3cf70fac358a84478897275df89c83e923c"
+
+[[files]]
 file = "mods/better-combat.pw.toml"
 hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
 metafile = true

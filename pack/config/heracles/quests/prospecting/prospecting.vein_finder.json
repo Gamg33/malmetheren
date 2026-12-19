@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createoreexcavation:vein_finder",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Read the Rock\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A vein finder reveals the large ore veins under a chunk. Veins regenerate and can be drilled forever by a machine, without carving up the world."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.power",
+    "prospecting.iron_gold"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createoreexcavation:vein_finder",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

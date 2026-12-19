@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Trading Hall\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Villagers trade emeralds for crops and goods and back for books and gear. Build a few trade stalls at your town."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          36,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.barter",
+    "exchange.purse"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:emerald",
+      "amount": 32,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

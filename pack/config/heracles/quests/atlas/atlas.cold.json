@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:snowball",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Snow and Ice\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Find snowy plains and ice spikes."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          180
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:snowy_plains"
+    },
+    "t2": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:ice_spikes"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:phantom_membrane",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Gunship (Experimental)\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Cannons aboard a moving airship are untested on this server. Try it on a throwaway ship far from anything you love, and tell the admins what happened. Not needed for any other quest."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          252,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.emplacement",
+    "skywrights.barge"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I tested a cannon on a ship and reported back"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+[chapter]
+id = "contracts"
+title = "Standing Contracts"
+icon = "minecraft:writable_book"
+order = 60
+kind = "contracts"
+summary = """
+Repeatable deliveries the Guild always buys: the coin faucet behind "you do not have to mine". Press Submit with the
+goods in your inventory; claim; repeat. Rates sit a little under the Exchange's selling prices so they never beat
+honest trade, and every profession has a line. Tune the numbers in pack/questline/chapters/60_contracts.toml.
+"""
+
+[[q]]
+id = "board"
+title = "The Standing Board"
+icon = "minecraft:oak_sign"
+deps = ["prologue.no_mining"]
+text = """
+These contracts never close. Bring goods, press Submit, claim the coin, and the contract resets.
+"""
+tasks = ["check :: Show me the contracts"]
+rewards = ["coins 16"]
+
+# ---------------------------------------------------------------- farm
+[[q]]
+id = "wheat"
+title = "Grain for the Granary"
+icon = "minecraft:wheat"
+deps = ["board"]
+repeatable = true
+row = 0
+text = """
+64 wheat for the Greenwheel granary.
+"""
+tasks = ["submit minecraft:wheat 64"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "roots"
+title = "Roots and Tubers"
+icon = "minecraft:potato"
+deps = ["board"]
+repeatable = true
+row = 1
+text = """
+64 potatoes or carrots, for the hall kitchens.
+"""
+tasks = ["any: submit minecraft:potato 64 | submit minecraft:carrot 64 :: Deliver 64 potatoes or 64 carrots"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "meals"
+title = "Hot Meals"
+icon = "farmersdelight:beef_stew"
+deps = ["board", "hearth.pot"]
+repeatable = true
+row = 2
+text = """
+Eight cooked meals from the pot, any of these.
+"""
+tasks = ["any: submit farmersdelight:beef_stew 8 | submit farmersdelight:vegetable_soup 8 | submit farmersdelight:fried_rice 8 | submit farmersdelight:pasta_with_meatballs 8 :: Deliver 8 meals"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "wool"
+title = "Wool for the Weavers"
+icon = "minecraft:white_wool"
+deps = ["board"]
+repeatable = true
+row = 3
+text = """
+32 white wool. Sheep are patient workers.
+"""
+tasks = ["submit minecraft:white_wool 32"]
+rewards = ["coins 16"]
+
+# ---------------------------------------------------------------- forest and quarry
+[[q]]
+id = "logs"
+title = "Timber Order"
+icon = "minecraft:oak_log"
+deps = ["board"]
+repeatable = true
+row = 4
+text = """
+64 logs of any wood.
+"""
+tasks = ["submit #minecraft:logs 64 :: Deliver 64 logs"]
+rewards = ["coins 24"]
+
+[[q]]
+id = "stone"
+title = "Quarry Stone"
+icon = "minecraft:cobblestone"
+deps = ["board"]
+repeatable = true
+row = 5
+text = """
+256 cobblestone for roads and walls. A drill on a cobble generator does this in its sleep.
+"""
+tasks = ["submit minecraft:cobblestone 256"]
+rewards = ["coins 16"]
+
+# ---------------------------------------------------------------- hunting
+[[q]]
+id = "flesh"
+title = "Rot and Bone"
+icon = "minecraft:bone"
+deps = ["board"]
+repeatable = true
+row = 6
+text = """
+The alchemists buy what the night leaves behind: 32 rotten flesh or 32 bones.
+"""
+tasks = ["any: submit minecraft:rotten_flesh 32 | submit minecraft:bone 32 :: Deliver 32 rotten flesh or 32 bones"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "string"
+title = "Silk and String"
+icon = "minecraft:string"
+deps = ["board"]
+repeatable = true
+row = 7
+text = """
+16 string for bowyers and weavers.
+"""
+tasks = ["submit minecraft:string 16"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "powder"
+title = "Black Powder"
+icon = "minecraft:gunpowder"
+deps = ["board"]
+repeatable = true
+row = 8
+text = """
+16 gunpowder for the Artillery Corps.
+"""
+tasks = ["submit minecraft:gunpowder 16"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "pearls"
+title = "Pearls of the Void"
+icon = "minecraft:ender_pearl"
+deps = ["board"]
+repeatable = true
+row = 9
+text = """
+8 ender pearls.
+"""
+tasks = ["submit minecraft:ender_pearl 8"]
+rewards = ["coins 48"]
+
+[[q]]
+id = "rods"
+title = "Ember Rods"
+icon = "minecraft:blaze_rod"
+deps = ["board", "act5.nether"]
+repeatable = true
+row = 10
+text = """
+8 blaze rods for brewers and burners.
+"""
+tasks = ["submit minecraft:blaze_rod 8"]
+rewards = ["coins 64"]
+
+# ---------------------------------------------------------------- workshop
+[[q]]
+id = "alloy"
+title = "Alloy by the Crate"
+icon = "create:andesite_alloy"
+deps = ["board", "kinetics.alloy"]
+repeatable = true
+row = 11
+text = """
+64 andesite alloy for Guild repair crews.
+"""
+tasks = ["submit create:andesite_alloy 64"]
+rewards = ["coins 96"]
+
+[[q]]
+id = "brass"
+title = "Brass Order"
+icon = "create:brass_ingot"
+deps = ["board", "brass.brass"]
+repeatable = true
+row = 12
+text = """
+32 brass ingots for the Skywrights' yards.
+"""
+tasks = ["submit create:brass_ingot 32"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "mechanisms"
+title = "Precision Parts"
+icon = "create:precision_mechanism"
+deps = ["board", "brass.precision"]
+repeatable = true
+row = 13
+text = """
+4 precision mechanisms. Always in demand.
+"""
+tasks = ["submit create:precision_mechanism 4"]
+rewards = ["coins 192"]
+
+[[q]]
+id = "arrows"
+title = "Siege Arrows"
+icon = "minecraft:arrow"
+deps = ["board"]
+repeatable = true
+row = 14
+text = """
+64 arrows for town armouries everywhere.
+"""
+tasks = ["submit minecraft:arrow 64"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "essence"
+title = "Arcane Supply"
+icon = "irons_spellbooks:arcane_essence"
+deps = ["board", "arcana.essence"]
+repeatable = true
+row = 15
+text = """
+16 arcane essence for the Lantern Archive.
+"""
+tasks = ["submit irons_spellbooks:arcane_essence 16"]
+rewards = ["coins 96"]

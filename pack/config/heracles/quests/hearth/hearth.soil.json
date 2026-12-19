@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:rich_soil",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Rich Soil\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Organic compost matures into rich soil that grows crops faster and lets mushrooms colonise."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.crops"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "farmersdelight:organic_compost",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "farmersdelight:rich_soil",
+      "amount": 8,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

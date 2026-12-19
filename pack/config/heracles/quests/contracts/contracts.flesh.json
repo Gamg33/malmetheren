@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Rot and Bone\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The alchemists buy what the night leaves behind: 32 rotten flesh or 32 bones."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          180
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "minecraft:rotten_flesh",
+          "amount": 32,
+          "collection": "MANUAL"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "minecraft:bone",
+          "amount": 32,
+          "collection": "MANUAL"
+        }
+      },
+      "title": "Deliver 32 rotten flesh or 32 bones"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

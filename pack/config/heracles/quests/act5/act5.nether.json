@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:obsidian",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Through the Fire\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Ember was lit with fire from below. To understand it, go there: build a portal and step through."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.ashen"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:changed_dimension",
+      "to": "minecraft:the_nether",
+      "title": "Enter the Nether"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:fire_charge",
+        "count": 4
+      }
+    }
+  }
+}

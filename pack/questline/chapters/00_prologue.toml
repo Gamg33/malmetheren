@@ -1,0 +1,208 @@
+[chapter]
+id = "prologue"
+title = "Prologue: The Hall of Beginnings"
+icon = "minecraft:white_banner"
+order = 0
+kind = "campaign"
+summary = """
+The first hour. Arrive at the Wayfarer Hall, answer a Calling, learn that coin can replace a pickaxe, survive the
+first night and raise the Banner of Beginnings with your party. Ends by opening every guild chapter.
+"""
+
+[[q]]
+id = "welcome"
+title = "Welcome, Wayfarer"
+icon = "minecraft:writable_book"
+notify = true
+text = """
+The Realms broke long ago. What is left is frontier: wild land, ruined wonders and a hall full of people
+who need hands like yours.
+This book is your guide. Quests unlock one another; the lines show the way. Nothing here expires and nothing
+punishes you for taking your time.
+Tick the box, then claim your reward with the button below.
+"""
+tasks = ["check :: I am ready to begin"]
+rewards = ["item @guide", "coins 16", "item minecraft:bread 8"]
+
+[[q]]
+id = "hall"
+title = "The Wayfarer Hall"
+icon = "minecraft:bell"
+deps = ["welcome"]
+text = """
+Every road in Hearthvale starts at the Wayfarer Hall: the contract board, the class shrines, the market
+stalls and the guild rooms upstairs.
+Walk in and look around. Inside the hall nobody can break or place blocks, and nothing hostile spawns.
+"""
+tasks = ["discover wayfarer_hall"]
+rewards = ["coins 16", "xp 25"]
+
+[[q]]
+id = "calling"
+title = "Answer a Calling"
+icon = "minecraft:nether_star"
+deps = ["hall"]
+notify = true
+text = """
+Twelve shrines line the hall, one for each Calling: Fighter, Wizard, Cleric, Rogue, Barbarian, Bard, Druid,
+Monk, Paladin, Ranger, Sorcerer and Warlock.
+A Calling decides your active abilities, not what armour or tools you may touch. Your first change of heart
+is free; the Twelve Callings chapter follows your class from here.
+"""
+tasks = ["event class.chosen :: Choose a Calling at a shrine"]
+rewards = ["coins 32", "xp 50"]
+
+[[q]]
+id = "tools"
+title = "Tools of the Trade"
+icon = "minecraft:stone_pickaxe"
+deps = ["welcome"]
+text = """
+Wood, then stone. Any one of these will do for now. If you would rather not punch trees, the Exchange
+sells logs and tools for coin.
+"""
+tasks = ["any: item minecraft:stone_pickaxe | item minecraft:stone_axe | item minecraft:stone_shovel | item minecraft:iron_pickaxe :: Hold a stone tool or better"]
+rewards = ["item minecraft:torch 16", "coins 16"]
+
+[[q]]
+id = "shelter"
+title = "A Roof and a Bed"
+icon = "minecraft:red_bed"
+deps = ["tools"]
+text = """
+A bed sets where you wake after a bad night. Sleep in one, or simply carry one.
+Tip: the hall is always safe if you are caught out at dusk.
+"""
+tasks = ["any: item #minecraft:beds | advancement minecraft:adventure/sleep_in_bed :: Own a bed or sleep in one"]
+rewards = ["coins 16", "item minecraft:lantern 2"]
+
+[[q]]
+id = "meal"
+title = "Something Warm"
+icon = "minecraft:bread"
+deps = ["welcome"]
+text = """
+Hunger slows everything. Bake bread, cook meat or roast potatoes. The Hearth and Harvest chapter turns
+this into a craft: cooked meals give expedition buffs, and farms feed sieges.
+"""
+tasks = ["any: item minecraft:bread 6 | item minecraft:cooked_beef 6 | item minecraft:cooked_porkchop 6 | item minecraft:baked_potato 6 | item minecraft:cooked_chicken 6 | item minecraft:cooked_mutton 6 :: Carry six portions of cooked food"]
+rewards = ["coins 16", "item minecraft:wheat_seeds 16"]
+
+[[q]]
+id = "coin"
+title = "The Weight of Coin"
+icon = "numismatics:cog"
+deps = ["hall"]
+text = """
+The Realms trade in Guild coin. From small to large:
+spur (1), bevel (8), sprocket (16), cog (64), crown (512), sun (4096).
+Quests pay in coin. Coin buys ore, tools and food at the Exchange and at any player's vendor, and can sit
+safely in a bank account.
+"""
+tasks = ["check :: I know my coins"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "no_mining"
+title = "You Do Not Have to Mine"
+icon = "minecraft:emerald"
+deps = ["coin"]
+text = """
+A rule of this world: mining pays, but it is never required. Every common material has at least three roads:
+dig it, build a machine that makes it, or earn it adventuring and trading.
+Farm, hunt, cook, fly freight or clear ruins, then buy what you need. The Exchange and Standing Contracts
+chapters show how.
+"""
+tasks = ["check :: Show me the other roads"]
+rewards = ["coins 32", "crate supply_t1"]
+
+[[q]]
+id = "arms"
+title = "Arm Yourself"
+icon = "minecraft:iron_sword"
+deps = ["calling"]
+text = """
+Whatever your Calling, carry something sharp or something that shoots. Buy it at the Armory stall or make it.
+"""
+tasks = ["any: item minecraft:stone_sword | item minecraft:iron_sword | item minecraft:stone_axe | item minecraft:iron_axe | item minecraft:bow | item minecraft:crossbow | item minecraft:trident :: Carry a weapon"]
+rewards = ["coins 32", "item minecraft:arrow 16"]
+
+[[q]]
+id = "night"
+title = "The Night Has Teeth"
+icon = "minecraft:rotten_flesh"
+deps = ["arms"]
+text = """
+When the sun sets, the frontier wakes. Put down a handful of the things that crawl out of the dark.
+Each kind counts on its own; pick whichever you meet.
+"""
+tasks = ["any: kill minecraft:zombie 5 | kill minecraft:skeleton 5 | kill minecraft:spider 5 | kill minecraft:creeper 3 | kill minecraft:husk 5 | kill minecraft:drowned 5 :: Defeat five of one kind of night creature"]
+rewards = ["coins 32", "xp 100"]
+
+[[q]]
+id = "map"
+title = "Paper Roads"
+icon = "minecraft:map"
+deps = ["hall"]
+text = """
+The world is big and there is no teleport menu. Carry a map and a compass, mark what you find, and you will
+always find your way back to the hall.
+"""
+tasks = ["item minecraft:map :: Hold an empty or filled map"]
+rewards = ["item minecraft:compass", "coins 16"]
+
+[[q]]
+id = "party"
+title = "Gather Your Party"
+icon = "minecraft:cake"
+deps = ["calling"]
+text = """
+Most of the Realms can be walked alone, but bosses, sieges and long flights are better with friends.
+Talk to the other wayfarers in the hall. A Fighter and a Cleric, a Ranger and an engineer: roles help,
+none is mandatory, and every quest can be finished solo or in a pair.
+"""
+tasks = ["check :: I have found company (or chosen to walk alone)"]
+rewards = ["coins 16", "item minecraft:cake"]
+
+[[q]]
+id = "banner"
+title = "Raise the Banner of Beginnings"
+icon = "minecraft:white_banner"
+deps = ["night", "shelter", "meal", "party"]
+notify = true
+text = """
+In the middle of the hall stands the Banner of Beginnings. One of you raises it; the others guard the bearer
+on the road north to the Threshold. If the bearer falls, the banner drops and anyone can carry it on.
+Plant it at the altar and the campaign begins for everyone who walked with you.
+"""
+tasks = ["event campaign.banner :: Plant the Banner of Beginnings at the Threshold"]
+rewards = ["coins 64", "crate supply_t1", "xp 150", "announce raised the Banner of Beginnings. The campaign has begun!"]
+
+[[q]]
+id = "war_room"
+title = "Council in the War Room"
+icon = "minecraft:filled_map"
+deps = ["banner"]
+text = """
+Behind the hall waits the War Room: the great map table, the ready board and the weapon racks.
+This is where parties plan expeditions and, much later, where towns plan their defence.
+"""
+tasks = ["discover war_room"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "chapters"
+title = "Turn the Page"
+icon = "minecraft:book"
+deps = ["banner", "no_mining"]
+notify = true
+text = """
+From here the book branches.
+Campaign: Acts I to VI and the Epilogue, the story of the Realms.
+Guilds: Callings, Arcane Studies, Arms, the Create workshops, the Skywrights, Artillery, Hearth and Harvest,
+Prospecting, the Exchange, Town and Banner, the War Council.
+World: the Atlas, the Bestiary and Standing Contracts you can repeat for coin.
+Follow whatever calls to you. The acts will wait.
+"""
+tasks = ["check :: Open the rest of the book"]
+rewards = ["coins 32", "xp 50"]

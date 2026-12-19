@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:legendary_ink",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Legendary Ink\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The archivists of the Lantern Archive know the last recipe. A legendary scroll is a story in itself."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          252,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.stacks",
+    "arcana.epic_ink"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:legendary_ink",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Hold a legendary ink"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" brewed legendary ink.\", \"color\": \"gold\"}]"
+    }
+  }
+}
