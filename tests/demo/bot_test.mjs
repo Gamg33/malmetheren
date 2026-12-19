@@ -180,7 +180,7 @@ async function main() {
   let inHall = false;
   for (let i = 0; i < 10 && !inHall; i++) {
     inHall = await testCmd('execute if entity @a[name=Alice,x=-3,y=64,z=22,dx=6,dy=3,dz=8]');
-    if (!inHall) { await query('data get entity Alice Pos', /has the following entity data|No entity/); console.log('dbg dead', await score('Alice','lwd.dead'), 'hp', await score('Alice','lwd.hp')); await query('data get entity Alice SpawnX', /entity data|Found no/); await query('execute if score #built lwd.data matches 1', /Test/); await sleep(600); }
+    if (!inHall) { await query('data get entity Alice Pos', /has the following entity data|No entity/); await sleep(600); }
   }
   check(inHall, 'a player who dies respawns inside the hall, not on the roof');
   await tp('Bob', 0, 65, -49);

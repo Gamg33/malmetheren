@@ -10,7 +10,7 @@ scoreboard objectives add lwd.crate_ok dummy
 scoreboard objectives add lwd.trials dummy
 scoreboard objectives add lwd.used minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add lwd.deaths deathCount
-scoreboard objectives add lwd.hp health
+scoreboard objectives add lwd.alive minecraft.custom:minecraft.time_since_death
 scoreboard objectives add lwd.dead dummy
 scoreboard objectives add lwd.leave minecraft.custom:minecraft.leave_game
 scoreboard objectives add lwd.menu trigger

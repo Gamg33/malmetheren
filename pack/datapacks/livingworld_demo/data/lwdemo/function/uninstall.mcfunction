@@ -15,7 +15,7 @@ scoreboard objectives remove lwd.crate_ok
 scoreboard objectives remove lwd.trials
 scoreboard objectives remove lwd.used
 scoreboard objectives remove lwd.deaths
-scoreboard objectives remove lwd.hp
+scoreboard objectives remove lwd.alive
 scoreboard objectives remove lwd.dead
 scoreboard objectives remove lwd.leave
 scoreboard objectives remove lwd.menu

@@ -18,7 +18,8 @@ execute as @a[scores={lwd.crate=1..}] run function lwdemo:trial/crate_dispatch
 scoreboard players remove @a[scores={lwd.cd=1..}] lwd.cd 1
 execute as @a[scores={lwd.used=1..}] at @s run function lwdemo:class/use_sigil
 execute as @a[scores={lwd.deaths=1..}] at @s run function lwdemo:player/died
-execute as @a[scores={lwd.dead=1,lwd.hp=1..}] run function lwdemo:player/respawned
+# time_since_death only counts while alive, so this fires after the respawn, not on the corpse.
+execute as @a[scores={lwd.dead=1,lwd.alive=1..}] run function lwdemo:player/respawned
 function lwdemo:flag/tick
 execute if score #trial lwd.data matches 1 run function lwdemo:trial/tick
 function lwdemo:quest/kills

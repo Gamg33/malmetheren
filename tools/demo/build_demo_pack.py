@@ -235,7 +235,7 @@ def gen_core():
         ("lwd.class", "dummy"), ("lwd.respecs", "dummy"), ("lwd.cd", "dummy"), ("lwd.tmp", "dummy"),
         ("lwd.kills", "dummy"), ("lwd.crate_ok", "dummy"), ("lwd.trials", "dummy"),
         ("lwd.used", "minecraft.used:minecraft.carrot_on_a_stick"),
-        ("lwd.deaths", "deathCount"), ("lwd.hp", "health"), ("lwd.dead", "dummy"), ("lwd.leave", "minecraft.custom:minecraft.leave_game"),
+        ("lwd.deaths", "deathCount"), ("lwd.alive", "minecraft.custom:minecraft.time_since_death"), ("lwd.dead", "dummy"), ("lwd.leave", "minecraft.custom:minecraft.leave_game"),
         ("lwd.menu", "trigger"), ("lwd.buy", "trigger"), ("lwd.sell", "trigger"), ("lwd.pick", "trigger"),
         ("lwd.flag", "trigger"), ("lwd.trial", "trigger"), ("lwd.crate", "trigger"),
     ] + [(f"lwd.q{n}", "dummy") for n, *_ in QUESTS] + [
@@ -296,7 +296,8 @@ def gen_core():
        "scoreboard players remove @a[scores={lwd.cd=1..}] lwd.cd 1",
        "execute as @a[scores={lwd.used=1..}] at @s run function lwdemo:class/use_sigil",
        "execute as @a[scores={lwd.deaths=1..}] at @s run function lwdemo:player/died",
-       "execute as @a[scores={lwd.dead=1,lwd.hp=1..}] run function lwdemo:player/respawned",
+       "# time_since_death only counts while alive, so this fires after the respawn, not on the corpse.",
+       "execute as @a[scores={lwd.dead=1,lwd.alive=1..}] run function lwdemo:player/respawned",
        "function lwdemo:flag/tick",
        "execute if score #trial lwd.data matches 1 run function lwdemo:trial/tick",
        "function lwdemo:quest/kills",
@@ -339,6 +340,7 @@ def gen_core():
        "scoreboard players set @s lwd.deaths 0",
        "# A score, not a tag: entity tags do not survive the respawn.",
        "scoreboard players set @s lwd.dead 1",
+       "scoreboard players set @s lwd.alive 0",
        "# keepInventory may be on: the banner still falls where its bearer fell.",
        f"execute if items entity @s container.* {FLAG_PRED} run function lwdemo:flag/drop_from_dead",
        f"execute if items entity @s armor.head {FLAG_PRED} run function lwdemo:flag/drop_from_dead",
@@ -1240,7 +1242,7 @@ def gen_setup_admin():
        "forceload remove all",
        *[f"scoreboard objectives remove {o}" for o in
          ["lwd.data", "lwd.marks", "lwd.class", "lwd.respecs", "lwd.cd", "lwd.tmp", "lwd.kills", "lwd.crate_ok", "lwd.trials",
-          "lwd.used", "lwd.deaths", "lwd.hp", "lwd.dead", "lwd.leave", "lwd.menu", "lwd.buy", "lwd.sell", "lwd.pick", "lwd.flag", "lwd.trial", "lwd.crate"]
+          "lwd.used", "lwd.deaths", "lwd.alive", "lwd.dead", "lwd.leave", "lwd.menu", "lwd.buy", "lwd.sell", "lwd.pick", "lwd.flag", "lwd.trial", "lwd.crate"]
          + [f"lwd.q{n}" for n, *_ in QUESTS] + [f"lwd.k_{m}" for m, _ in KILL_OBJS]])
 
     # Self-test for headless servers: prints PASS/FAIL lines to the console via `say`.
