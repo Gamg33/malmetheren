@@ -88,12 +88,6 @@
       "dependencies": [
         {
           "version_id": null,
-          "project_id": "u6dRKJwZ",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
           "project_id": "LNytGWDc",
           "file_name": null,
           "dependency_type": "required"
@@ -101,6 +95,12 @@
         {
           "version_id": null,
           "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
           "file_name": null,
           "dependency_type": "optional"
         }
@@ -137,13 +137,13 @@
         },
         {
           "version_id": null,
-          "project_id": "qy8EtCnG",
+          "project_id": "LNytGWDc",
           "file_name": null,
           "dependency_type": "optional"
         },
         {
           "version_id": null,
-          "project_id": "LNytGWDc",
+          "project_id": "qy8EtCnG",
           "file_name": null,
           "dependency_type": "optional"
         }
@@ -174,13 +174,13 @@
       "dependencies": [
         {
           "version_id": null,
-          "project_id": "9s6osm5g",
+          "project_id": "gedNE4y2",
           "file_name": null,
           "dependency_type": "required"
         },
         {
           "version_id": null,
-          "project_id": "gedNE4y2",
+          "project_id": "9s6osm5g",
           "file_name": null,
           "dependency_type": "required"
         }
