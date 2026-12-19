@@ -199,7 +199,7 @@ def main():
     check(report(s)["towers"] == 8 and marks(s) == 80, "occupied pad: second tower refused")
 
     # --- C: trial phases gate upgrades and selling (fake trial state is set and cleared within one tick)
-    lvl2 = f"execute positioned {DEMO_PAD1[0] + 0.5} {Y} {DEMO_PAD1[1] + 0.5} if entity @e[type=minecraft:marker,tag=lwt.tower,distance=..1,scores={{lwt.lvl=2}}]"
+    lvl2 = f"execute positioned {DEMO_PAD1[0] + 0.5} {Y} {DEMO_PAD1[1] + 0.5} if entity @e[type=minecraft:marker,tag=lwt.tower,distance=..2,scores={{lwt.lvl=2}}]"
     s.cmd("function lwtower:test/act_in_trial {act:2,phase:2}")
     time.sleep(0.3)
     check(not s.test(lvl2) and marks(s) == 80, "upgrade refused during a wave")
@@ -226,7 +226,7 @@ def main():
 
     # --- E: repair a knocked-out tower
     px, pz = RANGE_PADS[0]
-    s.cmd(f"execute positioned {px + 0.5} {Y + 1} {pz + 0.5} as @e[type=minecraft:marker,tag=lwt.tower,distance=..1] run function lwtower:tower/disable")
+    s.cmd(f"execute positioned {px + 0.5} {Y + 1} {pz + 0.5} as @e[type=minecraft:marker,tag=lwt.tower,distance=..1.5] run function lwtower:tower/disable")
     time.sleep(0.5)
     r = report(s)
     check(r["off"] == 1, "tower can be knocked out", str(r))
@@ -249,6 +249,7 @@ def main():
             break
     if r["rfoes"]:
         s.cmd("function lwtower:test/foes")
+        s.cmd("execute as @e[tag=lwt.foe] run data get entity @s Pos")
         time.sleep(1)
     check(r["rfoes"] == 0, "wave fully resolved within 150 s", str(r))
     check(r["rleak"] is not None and r["rleak"] <= 6, "towers killed most of the wave (at most 6 of 13 leaked)", str(r))

@@ -1,5 +1,5 @@
-# Foes that reach the Range Keeper count as leaked and vanish; strays are removed.
-execute as @e[tag=lwt.foe] at @s if entity @e[tag=lwt.rkeeper,distance=..2.5] run function lwtower:range/leak
+# Foes that reach the Range Keeper's courtyard count as leaked and vanish; strays are removed.
+execute as @e[tag=lwt.foe,x=296,y=63,z=31,dx=8,dy=8,dz=10] at @s run function lwtower:range/leak
 execute as @e[tag=lwt.foe] unless entity @s[x=266,y=45,z=-68,dx=68,dy=80,dz=132] run kill @s
 tag @a remove lwt.inrange
 tag @a[x=276,y=55,z=-58,dx=48,dy=60,dz=112] add lwt.inrange

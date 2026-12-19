@@ -90,11 +90,11 @@ setblock 312 71 32 minecraft:light[level=15]
 setblock 312 71 38 minecraft:light[level=15]
 fill 293 64 -25 295 65 -23 minecraft:polished_andesite
 setblock 294 65 -24 minecraft:chiseled_stone_bricks
-summon minecraft:marker 294.5 66 -24.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.1"]}
+summon minecraft:marker 294.5 66 -23.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.1"]}
 setblock 292 65 -24 minecraft:oak_stairs[facing=east]
 fill 293 64 -11 295 65 -9 minecraft:polished_andesite
 setblock 294 65 -10 minecraft:chiseled_stone_bricks
-summon minecraft:marker 294.5 66 -10.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.2"]}
+summon minecraft:marker 294.5 66 -9.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.2"]}
 setblock 292 65 -10 minecraft:oak_stairs[facing=east]
 fill 293 64 3 295 65 5 minecraft:polished_andesite
 setblock 294 65 4 minecraft:chiseled_stone_bricks
@@ -106,11 +106,11 @@ summon minecraft:marker 294.5 66 18.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lw
 setblock 292 65 18 minecraft:oak_stairs[facing=east]
 fill 305 64 -25 307 65 -23 minecraft:polished_andesite
 setblock 306 65 -24 minecraft:chiseled_stone_bricks
-summon minecraft:marker 306.5 66 -24.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.5"]}
+summon minecraft:marker 306.5 66 -23.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.5"]}
 setblock 308 65 -24 minecraft:oak_stairs[facing=west]
 fill 305 64 -11 307 65 -9 minecraft:polished_andesite
 setblock 306 65 -10 minecraft:chiseled_stone_bricks
-summon minecraft:marker 306.5 66 -10.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.6"]}
+summon minecraft:marker 306.5 66 -9.5 {Tags:["lwt.pad","lwt.rpad","lwt.free","lwt.pad.6"]}
 setblock 308 65 -10 minecraft:oak_stairs[facing=west]
 fill 305 64 3 307 65 5 minecraft:polished_andesite
 setblock 306 65 4 minecraft:chiseled_stone_bricks

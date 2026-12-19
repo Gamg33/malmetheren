@@ -722,7 +722,7 @@ def gen_range():
             n += 1
             L += [f"fill {px - 1} {Y - 1} {pz - 1} {px + 1} {Y} {pz + 1} minecraft:polished_andesite",
                   f"setblock {px} {Y} {pz} minecraft:chiseled_stone_bricks",
-                  f"summon minecraft:marker {px}.5 {Y + 1} {pz}.5 {{Tags:[\"lwt.pad\",\"lwt.rpad\",\"lwt.free\",\"lwt.pad.{n}\"]}}",
+                  f"summon minecraft:marker {px + 0.5} {Y + 1} {pz + 0.5} {{Tags:[\"lwt.pad\",\"lwt.rpad\",\"lwt.free\",\"lwt.pad.{n}\"]}}",
                   f"setblock {px + (2 if px > rx else -2)} {Y} {pz} minecraft:oak_stairs[facing={'west' if px > rx else 'east'}]"]
     # entry platform with signs
     ex, ez = rx - 12, rz
@@ -786,8 +786,8 @@ def gen_range():
          for dx in (-3, 3)],
        f"playsound minecraft:event.raid.horn master @a[x={rx},y={Y},z={rz},distance=..80] {rx} {Y} {rz} 3 1.2")
     fn("range/tick",
-       "# Foes that reach the Range Keeper count as leaked and vanish; strays are removed.",
-       f"execute as @e[tag=lwt.foe] at @s if entity @e[tag=lwt.rkeeper,distance=..2.5] run function lwtower:range/leak",
+       "# Foes that reach the Range Keeper's courtyard count as leaked and vanish; strays are removed.",
+       f"execute as @e[tag=lwt.foe,x={rx - 4},y={Y - 2},z={rz + 31},dx=8,dy=8,dz=10] at @s run function lwtower:range/leak",
        f"execute as @e[tag=lwt.foe] unless entity @s[x={x1 - 20},y={Y - 20},z={z1 - 20},dx={x2 - x1 + 40},dy=80,dz={z2 - z1 + 40}] run kill @s",
        f"tag @a remove lwt.inrange",
        f"tag @a[x={x1 - 10},y={Y - 10},z={z1 - 10},dx={x2 - x1 + 20},dy=60,dz={z2 - z1 + 20}] add lwt.inrange",
