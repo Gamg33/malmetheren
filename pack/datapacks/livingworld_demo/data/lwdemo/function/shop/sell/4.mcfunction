@@ -1,5 +1,5 @@
-execute unless entity @s[x=4,y=-64,z=-29,dx=12,dy=20,dz=13] run tellraw @s ["",{"text":"[Hall] ","color":"gold"},{"text":"Stand at the Exchange counter to sell.","color":"red"}]
-execute unless entity @s[x=4,y=-64,z=-29,dx=12,dy=20,dz=13] run return 0
+execute unless entity @s[x=4,y=61,z=-29,dx=12,dy=20,dz=13] run tellraw @s ["",{"text":"[Hall] ","color":"gold"},{"text":"Stand at the Exchange counter to sell.","color":"red"}]
+execute unless entity @s[x=4,y=61,z=-29,dx=12,dy=20,dz=13] run return 0
 execute store result score @s lwd.tmp run clear @s minecraft:bone 0
 execute unless score @s lwd.tmp matches 8.. run tellraw @s ["",{"text":"[Hall] ","color":"gold"},{"text":"You need 8 Bones; you have ","color":"red"},{"score":{"name":"@s","objective":"lwd.tmp"},"color":"red"},{"text":".","color":"red"}]
 execute unless score @s lwd.tmp matches 8.. run return 0

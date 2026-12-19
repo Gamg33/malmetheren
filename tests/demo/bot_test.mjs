@@ -95,18 +95,18 @@ async function main() {
   // Arrival
   check(await score('Alice', 'lwd.marks') === 100, 'Alice starts with 100 Marks');
   check(await score('Bob', 'lwd.marks') === 100, 'Bob starts with 100 Marks');
-  check(await testCmd('execute if entity @a[name=Alice,x=-2,y=-61,z=24,dx=4,dy=3,dz=4]'), 'Alice arrives at the hall spawn');
+  check(await testCmd('execute if entity @a[name=Alice,x=-2,y=64,z=24,dx=4,dy=3,dz=4]'), 'Alice arrives at the hall spawn');
   check(await testCmd('execute if entity @a[name=Alice,gamemode=adventure]'), 'players are in adventure mode inside the hall');
   check(await saw(alice, /Hall of Beginnings/), 'Alice sees the welcome/help text');
 
   // Help sign (physical click)
-  await tp('Alice', 2, -60, 26);
+  await tp('Alice', 2, 65, 26);
   alice.chatLog.length = 0;
-  check(await clickSign(alice, 3, -58, 24) && await saw(alice, /You have 100 Marks/), 'clicking the "My Marks" sign shows the balance');
+  check(await clickSign(alice, 3, 67, 24) && await saw(alice, /You have 100 Marks/), 'clicking the "My Marks" sign shows the balance');
 
   // Class pick by clicking the Fighter shrine sign (west wall, z=-12)
-  await tp('Alice', -11, -60, -12, -90);
-  check(await clickSign(alice, -13, -60, -12), 'Fighter shrine sign exists');
+  await tp('Alice', -11, 65, -12, -90);
+  check(await clickSign(alice, -13, 65, -12), 'Fighter shrine sign exists');
   check(await score('Alice', 'lwd.class') === 1, 'Alice is a Fighter after clicking the shrine');
   check(await has('Alice', 'container.*', 'minecraft:carrot_on_a_stick[minecraft:custom_data={lwd_sigil:1b}]'), 'Alice received the Fighter sigil');
   check(await score('Alice', 'lwd.q1') === 1 && await score('Alice', 'lwd.marks') === 110, 'quest "A Calling" paid 10 Marks once');
@@ -116,7 +116,7 @@ async function main() {
   check(await score('Alice', 'lwd.class') === 1 && await saw(alice, /already follow a calling/), 'a second class pick is refused');
 
   // Bob picks Wizard by /trigger (the chat-menu path), then tries to shop outside the counter
-  await tp('Bob', 0, -60, 10);
+  await tp('Bob', 0, 65, 10);
   bob.chat('/trigger lwd.pick set 2'); await sleep(800);
   check(await score('Bob', 'lwd.class') === 2, 'Bob is a Wizard via /trigger');
   bob.chatLog.length = 0;
@@ -124,9 +124,9 @@ async function main() {
   check(await score('Bob', 'lwd.marks') === 110 && await saw(bob, /Stand at the Armory/), 'buying away from the counter is refused, no Marks taken');
 
   // Armory: open menu by sign, buy by trigger
-  await tp('Alice', -12, -60, -19);
+  await tp('Alice', -12, 65, -19);
   alice.chatLog.length = 0;
-  check(await clickSign(alice, -12, -60, -21) && await saw(alice, /Armory: Weapons/), 'Armory sign opens the weapons menu');
+  check(await clickSign(alice, -12, 65, -21) && await saw(alice, /Armory: Weapons/), 'Armory sign opens the weapons menu');
   alice.chat('/trigger lwd.buy set 1'); await sleep(800);
   check(await has('Alice', 'container.*', 'minecraft:iron_sword'), 'Alice bought an iron sword');
   check(await score('Alice', 'lwd.marks') === 90, 'sword cost 25, Arm Yourself paid 5 (110-25+5=90)', `got ${await score('Alice', 'lwd.marks')}`);
@@ -137,9 +137,9 @@ async function main() {
 
   // Exchange: sell wheat, buy a diamond (the no-mining route)
   cmd('give Bob minecraft:wheat 20');
-  await tp('Bob', 12, -60, -19);
+  await tp('Bob', 12, 65, -19);
   bob.chatLog.length = 0;
-  check(await clickSign(bob, 12, -60, -21) && await saw(bob, /Sell Goods/), 'Exchange sign opens the sell menu');
+  check(await clickSign(bob, 12, 65, -21) && await saw(bob, /Sell Goods/), 'Exchange sign opens the sell menu');
   bob.chat('/trigger lwd.sell set 1'); await sleep(800);
   check(await score('Bob', 'lwd.marks') === 126, 'selling 16 wheat pays 6 + Honest Work 10 (110+16=126)', `got ${await score('Bob', 'lwd.marks')}`);
   check(await testCmd('execute if items entity Bob container.* minecraft:wheat'), 'Bob kept his 4 spare wheat');
@@ -150,8 +150,8 @@ async function main() {
   check(await score('Bob', 'lwd.marks') === 91, 'diamond cost 40, Fair Trade paid 5 (126-40+5=91)', `got ${await score('Bob', 'lwd.marks')}`);
 
   // Sigil ability (Wizard Frost Nova) against a test zombie
-  await tp('Bob', 0, -60, -40, 180);
-  cmd('summon minecraft:zombie 0 -60 -43 {Tags:["lwd.testmob"],NoAI:1b,PersistenceRequired:1b,Health:20f,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",count:1}]}');
+  await tp('Bob', 0, 65, -40, 180);
+  cmd('summon minecraft:zombie 0 65 -43 {Tags:["lwd.testmob"],NoAI:1b,PersistenceRequired:1b,Health:20f,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",count:1}]}');
   await sleep(500);
   const slot = bob.inventory.items().find((i) => i.name === 'carrot_on_a_stick');
   check(!!slot, 'Bob holds a sigil item');
@@ -164,35 +164,37 @@ async function main() {
   cmd('kill @e[tag=lwd.testmob]');
 
   // The banner: refuse a classless player, then Alice raises it
-  await tp('Alice', 0, -60, 3, 180);
-  check(await clickSign(alice, 0, -60, 1), 'raise-the-banner sign exists');
+  await tp('Alice', 0, 65, 3, 180);
+  check(await clickSign(alice, 0, 65, 1), 'raise-the-banner sign exists');
   check(await has('Alice', 'armor.head', '*[minecraft:custom_data={lwd_flag:1b}]'), 'Alice wears the Banner of Beginnings');
-  check(await testCmd('execute unless block 0 -59 0 minecraft:white_banner'), 'the banner left its pedestal');
+  check(await testCmd('execute unless block 0 66 0 minecraft:white_banner'), 'the banner left its pedestal');
   check(await score('#flag', 'lwd.data') === 1, 'flag state = carried');
   // Bearer falls on the road: banner drops, Bob picks it up and carries on
-  await tp('Alice', 0, -60, -50);
+  await tp('Alice', 0, 65, -50);
   cmd('kill Alice'); await sleep(1500);
   check(await score('#flag', 'lwd.data') === 2, 'banner dropped when its bearer died');
   check(await testCmd('execute if entity @e[type=minecraft:item,tag=lwd.flag_item]'), 'dropped banner is a glowing item in the world');
   alice.respawn && alice.respawn(); await sleep(1500);
-  await tp('Bob', 0, -60, -49); await sleep(2500);
-  check(await score('#flag', 'lwd.data') === 1, 'Bob picked the banner up and is now the bearer');
+  await tp('Bob', 0, 65, -49);
+  let picked = false;
+  for (let i = 0; i < 10 && !picked; i++) { await sleep(700); picked = (await score('#flag', 'lwd.data')) === 1; }
+  check(picked, 'Bob picked the banner up and is now the bearer');
   // Disconnect / reconnect of a non-carrier keeps state
   alice.quit(); await sleep(1500);
   const alice2 = await makeBot('Alice'); await sleep(2500);
   check(await score('Alice', 'lwd.marks') === aliceMarks && await score('Alice', 'lwd.class') === 1, 'Alice reconnects with Marks and class intact');
   check(await saw(alice2, /Welcome back/), 'reconnect greeting shown');
   // Carry to the Threshold
-  await tp('Bob', 0, -60, -107); await sleep(1500);
+  await tp('Bob', 0, 65, -107); await sleep(1500);
   check(await score('#flag', 'lwd.data') === 3, 'reaching the altar starts the campaign');
-  check(await testCmd('execute if block 0 -59 -110 minecraft:white_banner'), 'banner planted on the Threshold altar');
+  check(await testCmd('execute if block 0 66 -110 minecraft:white_banner'), 'banner planted on the Threshold altar');
   check(await score('Bob', 'lwd.q6') === 1 && await score('Alice', 'lwd.q6') === 1, 'The Banner Bearer completed for the whole party');
   check(!(await has('Bob', 'container.*', '*[minecraft:custom_data={lwd_flag:1b}]')), 'no banner item left in inventories');
 
   // Trial of the Banner (siege drill) with both players
-  await tp('Alice', 1, -60, -106); await tp('Bob', -1, -60, -106);
+  await tp('Alice', 1, 65, -106); await tp('Bob', -1, 65, -106);
   alice2.chatLog.length = 0;
-  check(await clickSign(alice2, 0, -60, -109) && await saw(alice2, /Trial of the Banner begins/), 'trial sign starts the trial');
+  check(await clickSign(alice2, 0, 65, -109) && await saw(alice2, /Trial of the Banner begins/), 'trial sign starts the trial');
   check(await testCmd('execute if entity @e[tag=lwd.keeper]'), 'Banner Keeper is present');
   let lastWave = 0;
   for (let i = 0; i < 90; i++) {

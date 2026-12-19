@@ -18,9 +18,9 @@ NS = "lwdemo"
 DATA_VERSION = 1  # bump + add a migration in migrate() when scoreboards/state change shape
 
 # ---------------------------------------------------------------- layout constants
-FLOOR = -61          # floor block layer (default superflat grass level)
-Y = -60              # standing level
-HALL = dict(x1=-16, x2=16, z1=-30, z2=30, top=-48)
+FLOOR = 64           # floor block layer = grass level of the demo flat preset (bedrock, 124 stone, 3 dirt, grass)
+Y = FLOOR + 1        # standing level. Kept above y=40 so superflat slime-chunk spawning cannot happen.
+HALL = dict(x1=-16, x2=16, z1=-30, z2=30, top=Y + 12)
 SPAWN = (0, Y, 26)
 PEDESTAL = (0, Y, 0)
 ALTAR = (0, Y, -110)
@@ -356,10 +356,10 @@ def gen_menus():
 
 # ================================================================ classes
 def gen_classes():
-    disp = ["execute unless entity @s[x=-16,y=-64,z=-30,dx=32,dy=20,dz=60] run " +
+    disp = [f"execute unless entity @s[x=-16,y={FLOOR - 3},z=-30,dx=32,dy=20,dz=60] run " +
             say("@s", PREFIX, {"text": "Choose your class at the shrines inside the Hall.", "color": "red"})]
     for i, c in enumerate(CLASSES, 1):
-        disp.append(f"execute if score @s lwd.pick matches {i} if entity @s[x=-16,y=-64,z=-30,dx=32,dy=20,dz=60] run function lwdemo:class/pick/{c[0]}")
+        disp.append(f"execute if score @s lwd.pick matches {i} if entity @s[x=-16,y={FLOOR - 3},z=-30,dx=32,dy=20,dz=60] run function lwdemo:class/pick/{c[0]}")
     disp.append("scoreboard players set @s lwd.pick 0")
     fn("class/pick_dispatch", *disp)
     ability = ["# Dispatch by class id."]
@@ -665,7 +665,7 @@ def gen_flag():
        "scoreboard players operation #m lwd.tmp %= #20 lwd.data",
        "execute if score #m lwd.tmp matches 0 run effect give @a[tag=lwd.carrier] minecraft:glowing 2 0 true",
        "execute if score #m lwd.tmp matches 0 run effect give @a[tag=lwd.carrier] minecraft:slowness 2 0 true",
-       "execute if score #ambush lwd.data matches 0 if entity @a[tag=lwd.carrier,x=-12,y=-64,z=-72,dx=24,dy=20,dz=8] run function lwdemo:flag/ambush",
+       f"execute if score #ambush lwd.data matches 0 if entity @a[tag=lwd.carrier,x=-12,y={FLOOR - 3},z=-72,dx=24,dy=20,dz=8] run function lwdemo:flag/ambush",
        f"execute positioned {ax}.5 {ay} {az}.5 if entity @a[tag=lwd.carrier,distance=..4] run function lwdemo:campaign/start")
     fn("flag/drop_from_dead",
        f"clear @s {FLAG_PRED}",

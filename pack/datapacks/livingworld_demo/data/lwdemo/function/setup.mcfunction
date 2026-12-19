@@ -7,6 +7,6 @@ gamerule doPatrolSpawning false
 gamerule doTraderSpawning false
 difficulty normal
 forceload add -48 -144 47 47
-setworldspawn 0 -60 26 180
+setworldspawn 0 65 26 180
 schedule function lwdemo:setup_2 40t replace
 say [lwdemo] setup: chunks loading, building in 2 seconds

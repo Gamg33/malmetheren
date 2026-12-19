@@ -12,7 +12,7 @@ scoreboard players set @s lwd.q6 0
 scoreboard players set @s lwd.q7 0
 scoreboard players set @s lwd.kills 0
 scoreboard players set @s lwd.crate_ok 0
-execute if score #built lwd.data matches 1 run tp @s 0 -60 26 facing 0 -60 0
+execute if score #built lwd.data matches 1 run tp @s 0 65 26 facing 0 65 0
 advancement grant @s only lwdemo:root
 title @s times 10 60 20
 title @s subtitle {"text":"Choose a calling. Arm yourself. Raise the banner.","color":"gray"}
