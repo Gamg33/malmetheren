@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Minecraft Status
+Comment=Show the Minecraft container and its last 30 log lines
+Exec=gnome-terminal -- bash -c "/home/archie/MinecraftServerScripts/check-status.sh; exec bash"
+Icon=utilities-terminal
+Terminal=false

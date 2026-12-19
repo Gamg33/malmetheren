@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Update Minecraft
+Comment=Back up, pull the newest image and restart the Minecraft server
+Exec=gnome-terminal -- bash -c "/home/archie/MinecraftServerScripts/update-minecraft.sh; exec bash"
+Icon=system-software-update
+Terminal=false

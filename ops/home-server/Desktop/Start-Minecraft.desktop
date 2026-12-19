@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Start Minecraft
+Comment=Start the Living World Minecraft server
+Exec=gnome-terminal -- bash -c "/home/archie/MinecraftServerScripts/start-minecraft.sh; exec bash"
+Icon=media-playback-start
+Terminal=false
