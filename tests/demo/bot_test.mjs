@@ -177,7 +177,12 @@ async function main() {
   check(await score('#flag', 'lwd.data') === 2, 'banner dropped when its bearer died');
   check(await testCmd('execute if entity @e[type=minecraft:item,tag=lwd.flag_item]'), 'dropped banner is a glowing item in the world');
   alice.respawn && alice.respawn(); await sleep(1500);
-  check(await testCmd('execute if entity @a[name=Alice,x=-3,y=64,z=22,dx=6,dy=3,dz=8]'), 'a player who dies respawns inside the hall, not on the roof');
+  let inHall = false;
+  for (let i = 0; i < 10 && !inHall; i++) {
+    inHall = await testCmd('execute if entity @a[name=Alice,x=-3,y=64,z=22,dx=6,dy=3,dz=8]');
+    if (!inHall) { await query('data get entity Alice Pos', /has the following entity data|No entity/); await sleep(600); }
+  }
+  check(inHall, 'a player who dies respawns inside the hall, not on the roof');
   await tp('Bob', 0, 65, -49);
   let picked = false;
   for (let i = 0; i < 10 && !picked; i++) { await sleep(700); picked = (await score('#flag', 'lwd.data')) === 1; }
