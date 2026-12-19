@@ -114,8 +114,10 @@ jobs:
         run: |
           cp "$RUNNER_TEMP/boot.json" pack/manifest/boot-results.json 2>/dev/null || true
           [ -f "$RUNNER_TEMP/boot-packwiz.json" ] && cp "$RUNNER_TEMP/boot-packwiz.json" pack/manifest/boot-packwiz.json
-          git add pack/mods pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
+          git add pack/mods pack/resourcepacks pack/options.txt pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          # every file the index names must be in the commit, or players' installs break
+          python3 ops/pack/check_index_files.py pack --git
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
           for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase origin "${GITHUB_REF_NAME}"; done
@@ -139,9 +141,10 @@ jobs:
       - name: Collect client jars for the client launch test
         if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/client-mods"
-          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
-          ls "$RUNNER_TEMP/client-mods"
+          mkdir -p "$RUNNER_TEMP/client-mods/mods" "$RUNNER_TEMP/client-mods/resourcepacks"
+          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]+('/resourcepacks/' if m.get('type')=='resourcepack' else '/mods/')) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
+          [ -f pack/options.txt ] && cp pack/options.txt "$RUNNER_TEMP/client-mods/"
+          ls -R "$RUNNER_TEMP/client-mods"
 
       - name: Upload client jars
         if: always()
@@ -160,12 +163,12 @@ jobs:
 
   # Launches a real NeoForge 1.21.1 CLIENT with every player-side mod under Xvfb (HeadlessMC), creates a
   # singleplayer world and quits. Catches client-only crashes the server boot cannot see. HeadlessMC picks the
-  # NeoForge 21.1.x build itself, so this checks the mod set, not the exact loader pin.
+  # NeoForge 21.1.x build itself (21.1.268 on 2026-12-19, the same as our pin); check its log if that changes.
   client:
     needs: pack
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/setup-java@v4
         with:
@@ -174,8 +177,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: client-mods
-          path: run/mods
-      - run: ls run/mods
+          path: run
+      - run: ls -R run
       - name: Launch client and join a singleplayer world
         uses: headlesshq/mc-runtime-test@5.0.0
         with:
@@ -187,3 +190,12 @@ jobs:
           xvfb: true
           dummy-assets: true
           cache-mc: github
+          # World-load check only. With game tests on, the mods' own tests run (Sable's physics tests did,
+          # one optional one failed) and the harness waited until the job timed out (run 50514180313).
+          headlessmc-command: '--jvm "-Djava.awt.headless=true -DMcRuntimeGameTest=false"'
+      - name: Check the shipped resource packs were switched on
+        if: hashFiles('run/options.txt') != ''
+        run: |
+          grep -o '"file/[^"]*"' run/options.txt | tr -d '"' | while read -r p; do
+            if grep -rlF --include='*.log' "$p" . >/dev/null 2>&1; then echo "loaded: $p"; else echo "::error::resource pack $p not in the client's resource reload log"; grep -rh --include='*.log' "Reloading ResourceManager" . | head -3; exit 1; fi
+          done

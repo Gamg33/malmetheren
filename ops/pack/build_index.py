@@ -10,6 +10,8 @@ import re
 import sys
 
 PACK = sys.argv[1] if len(sys.argv) > 1 else "pack"
+# Written only if the player does not have the file yet, so their own settings are never overwritten.
+PRESERVE = {"options.txt"}
 
 
 def ignored_patterns():
@@ -57,6 +59,8 @@ def main():
         out += ["[[files]]", f'file = "{rel}"', f'hash = "{sha256(os.path.join(PACK, rel))}"']
         if rel.endswith(".pw.toml"):
             out.append("metafile = true")
+        if rel in PRESERVE:
+            out.append("preserve = true")
         out.append("")
     index_path = os.path.join(PACK, "index.toml")
     with open(index_path, "w", encoding="utf-8", newline="\n") as fh:

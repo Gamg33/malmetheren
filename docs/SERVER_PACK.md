@@ -17,6 +17,7 @@ Before merge, replace `main` with the branch name to test it.
 | 2 | Combat and magic | Iron's Spells 'n Spellbooks, Better Combat, Create Big Cannons |
 | 3 | Terrain and biomes | Terralith |
 | 4 | Food and farming | Farmer's Delight, Serene Seasons |
+| 4 | Look (players only) | Excalibur resource pack (16x medieval fantasy) |
 
 CI (`.github/workflows/pack.yml`) boots a dedicated server with layers 0..0, 0..1, ... and restarts each once,
 so a mod that breaks the server is caught in its own layer.
@@ -24,6 +25,7 @@ so a mod that breaks the server is caught in its own layer.
 ## Adding, removing or upgrading a mod
 
 1. Add one line to `pack/mods.txt`, e.g. `5  jei  latest` (layer, Modrinth slug from the mod's URL, version).
+   Resource packs work the same way (slug from `modrinth.com/resourcepack/<slug>`).
    Remove a mod by deleting its line. Pin a version by writing it instead of `latest`.
 2. Push to a branch. The **Server pack** workflow pins the exact file, checks its hash, adds its required
    libraries, boots the server with it, and commits the pins back to the branch.
@@ -85,7 +87,13 @@ Uses [Prism Launcher](https://prismlauncher.org/) (free, Windows/macOS/Linux), w
 6. Launch. The first launch shows a packwiz window downloading the mods; later launches only fetch changes.
 7. *Multiplayer* > add the server address.
 
-Client-only mods (if any are added later) install on players but not on the server, from the same list.
+Client-only mods and resource packs install on players but not on the server, from the same list.
+
+**Resource pack:** Excalibur is downloaded into `resourcepacks/` and switched on automatically for a new
+instance (the pack ships an `options.txt` that is only written when the player has none). If you had already
+launched the instance before, turn it on yourself: *Options* > *Resource Packs* > move **Excalibur** to the right.
+It retextures vanilla blocks, items and mobs; Create, Iron's Spells and the other mods keep their own textures.
+Some extras (random mob textures, connected glass) need OptiFine-style mods and are simply absent here.
 
 ## Known limits (see PACK_VERSIONS.md for the current run)
 - CI proves the server starts, runs `/livingworld` commands, saves and restarts with each layer. It does **not**

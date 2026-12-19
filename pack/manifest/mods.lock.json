@@ -34,6 +34,11 @@
         "filename": "create-1.21.1-6.0.10.jar"
       },
       "evidence": "Modrinth version 6.0.10+mc1.21.1 (release, 2026-04-21) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 15,
+        "supported_formats": null
+      },
       "bundledJars": [
         "com.tterrag.registrate:Registrate MC1.21-1.3.0+67",
         "dev.engine-room.flywheel:flywheel-neoforge-1.21.1 1.0.6",
@@ -138,6 +143,8 @@
         "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar"
       },
       "evidence": "Modrinth version 1.3.3+mc1.21.1 (release, 2026-11-20) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [
         "dev.eriksonn.aeronautics:aeronautics-neoforge-1.21.1 1.3.3",
         "dev.ryanhcode.offroad:offroad-neoforge-1.21.1 1.3.3",
@@ -186,6 +193,11 @@
         "filename": "createoreexcavation-1.21-1.6.8.jar"
       },
       "evidence": "Modrinth version 1.21.1-1.6.8 (release, 2025-11-08) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 9,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -257,6 +269,8 @@
         "filename": "sable-neoforge-1.21.1-2.0.6.jar"
       },
       "evidence": "Modrinth version 2.0.6+mc1.21.1 (release, 2026-10-03) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [
         "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1 1.6.0",
         "dev.ryanhcode.sable:sable_rapier 2.0.6",
@@ -340,6 +354,8 @@
         "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar"
       },
       "evidence": "Modrinth version 2.4.0+1.21.1-neoforge (release, 2026-07-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [
         "maven.modrinth:tiny-config 3.1.0-neoforge"
       ],
@@ -411,6 +427,11 @@
         "filename": "createbigcannons-5.11.7+mc.1.21.1.jar"
       },
       "evidence": "Modrinth version 5.11.7 (release, 2026-06-22) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 9,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -529,6 +550,11 @@
         "filename": "irons_spellbooks-1.21.1-3.16.5.jar"
       },
       "evidence": "Modrinth version 1.21.1-3.16.5 (release, 2026-12-19) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 34,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -622,6 +648,11 @@
         "filename": "cloth-config-15.0.166-neoforge.jar"
       },
       "evidence": "Modrinth version 15.0.166+neoforge (release, 2026-12-13) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 4,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -659,6 +690,11 @@
         "filename": "curios-neoforge-9.6.1+1.21.1.jar"
       },
       "evidence": "Modrinth version 9.6.1+1.21.1 (release, 2026-11-25) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 10,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -703,6 +739,8 @@
         "filename": "geckolib-neoforge-1.21.1-4.9.6.jar"
       },
       "evidence": "Modrinth version 4.9.6 (release, 2026-11-30) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -754,6 +792,8 @@
         "filename": "irons_lib-1.21.1-2.5.0.jar"
       },
       "evidence": "Modrinth version 1.21.1-2.5.0 (release, 2026-12-16) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -818,6 +858,8 @@
         "filename": "player-animation-lib-forge-2.0.4+1.21.1.jar"
       },
       "evidence": "Modrinth version 2.0.4+1.21.1-forge (beta, 2025-12-28) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -855,6 +897,11 @@
         "filename": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar"
       },
       "evidence": "Modrinth version 2.1.2 (release, 2026-02-07) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 8,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -899,6 +946,14 @@
         "filename": "Terralith_1.21.1_v2.6.2_Neoforge.jar"
       },
       "evidence": "Modrinth version 2.6.2 (release, 2026-06-09) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 48,
+        "supported_formats": [
+          48,
+          61
+        ]
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -954,6 +1009,14 @@
         "filename": "lithostitched-1.8.1-neoforge-21.1.jar"
       },
       "evidence": "Modrinth version 1.8.1-neoforge-21.1 (release, 2026-10-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 48,
+        "supported_formats": [
+          48,
+          999
+        ]
+      },
       "bundledJars": [
         "maven.modrinth:apollib 1.2.0-neoforge-21.1"
       ],
@@ -973,6 +1036,41 @@
           "side": "BOTH"
         }
       ],
+      "dependencies": []
+    },
+    {
+      "id": "excal",
+      "name": "Excalibur",
+      "modId": "excal",
+      "modIds": [],
+      "version": "26.3_01",
+      "loader": "neoforge",
+      "side": "client",
+      "required": true,
+      "layer": 4,
+      "autoDependencyOf": null,
+      "status": "candidate-unverified",
+      "bootTested": true,
+      "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: n/a. Distributed by Modrinth URL only, never re-hosted.",
+      "sha512": "d69b094493c9a55f607c64293a8acccc3365bf5519601d37300359ac3053a39e5aad62bf33bff5412644703fa2b71e8aa667dee7793871eeeb3258ea171c062d",
+      "source": {
+        "project": "https://modrinth.com/mod/excal",
+        "modrinthProjectId": "hJAzl1Bs",
+        "modrinthVersionId": "lk2oxwrP",
+        "downloadUrl": "https://cdn.modrinth.com/data/hJAzl1Bs/versions/lk2oxwrP/Excalibur_V26.3_01.zip",
+        "filename": "Excalibur_V26.3_01.zip"
+      },
+      "evidence": "Modrinth version 26.3_01 (release, 2026-09-22) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "resourcepack",
+      "packFormat": {
+        "pack_format": 75,
+        "supported_formats": {
+          "min_inclusive": 18,
+          "max_inclusive": 999
+        }
+      },
+      "bundledJars": [],
+      "declaredDependencies": [],
       "dependencies": []
     },
     {
@@ -1000,6 +1098,8 @@
         "filename": "FarmersDelight-1.21.1-1.3.4.jar"
       },
       "evidence": "Modrinth version 1.21.1-1.3.4 (release, 2026-08-29) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": null,
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -1051,6 +1151,11 @@
         "filename": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar"
       },
       "evidence": "Modrinth version 10.1.0.9 (beta, 2026-09-05) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 48,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -1101,6 +1206,11 @@
         "filename": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar"
       },
       "evidence": "Modrinth version 2.1.0.2 (beta, 2026-05-18) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "type": "mod",
+      "packFormat": {
+        "pack_format": 13,
+        "supported_formats": null
+      },
       "bundledJars": [],
       "declaredDependencies": [
         {
