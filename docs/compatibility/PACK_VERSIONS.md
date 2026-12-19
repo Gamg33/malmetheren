@@ -19,7 +19,7 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 | 2 | [playerAnimator](https://modrinth.com/mod/playeranimator) | 2.0.4+1.21.1-forge | both | playeranimator | MIT | needed by irons-spells-n-spellbooks | pass |
 | 2 | [Ritchie's Projectile Library](https://modrinth.com/mod/rpl) | 2.1.2 | both | ritchiesprojectilelib | MIT | needed by create-big-cannons | pass |
 | 3 | [Terralith](https://modrinth.com/mod/terralith) | 2.6.2 | both | terralith | LicenseRef-Stardust-Labs-License | listed | pass |
-| 3 | [Lithostitched](https://modrinth.com/mod/lithostitched) | 1.8.1-neoforge-21.1 | server | lithostitched | MIT | needed by terralith | pass |
+| 3 | [Lithostitched](https://modrinth.com/mod/lithostitched) | 1.8.1-neoforge-21.1 | both | lithostitched | MIT | needed by terralith | pass |
 | 4 | [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | 1.21.1-1.3.4 | both | farmersdelight | MIT | listed | pass |
 | 4 | [Serene Seasons](https://modrinth.com/mod/serene-seasons) | 10.1.0.9 | both | sereneseasons | LicenseRef-All-Rights-Reserved | listed | pass |
 | 4 | [GlitchCore](https://modrinth.com/mod/glitchcore) | 2.1.0.2 | both | glitchcore | LicenseRef-All-Rights-Reserved | needed by serene-seasons | pass |
@@ -28,14 +28,8 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 24s / 18s |  |
-| 0..1 | pass | 5 | 34s / 27s |  |
-| 0..2 | pass | 14 | 36s / 30s |  |
-| 0..3 | pass | 16 | 42s / 30s |  |
-| 0..4 | pass | 19 | 43s / 30s |  |
-
-## Required mod ids not shipped as their own jar
-
-- create needs mod id 'flywheel' [1.0.0,2.0) (side CLIENT); not a separate jar in the pack (may be bundled: com.tterrag.registrate:Registrate MC1.21-1.3.0+67, dev.engine-room.flywheel:flywheel-neoforge-1.21.1 1.0.6, net.createmod.ponder:ponder-neoforge 1.0.82+mc1.21.1)
-- create needs mod id 'ponder' [1.0.82,) (side BOTH); not a separate jar in the pack (may be bundled: com.tterrag.registrate:Registrate MC1.21-1.3.0+67, dev.engine-room.flywheel:flywheel-neoforge-1.21.1 1.0.6, net.createmod.ponder:ponder-neoforge 1.0.82+mc1.21.1)
-- lithostitched needs mod id 'apollib' [1.2.0,) (side BOTH); not a separate jar in the pack (may be bundled: maven.modrinth:apollib 1.2.0-neoforge-21.1)
+| 0..0 | pass | 1 | 15s / 12s |  |
+| 0..1 | pass | 5 | 21s / 18s |  |
+| 0..2 | pass | 14 | 24s / 18s |  |
+| 0..3 | pass | 16 | 27s / 21s |  |
+| 0..4 | pass | 19 | 27s / 21s |  |
