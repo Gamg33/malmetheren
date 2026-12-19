@@ -199,6 +199,15 @@ HOSTILES = ["zombie", "husk", "drowned", "zombie_villager", "skeleton", "stray",
 UNDEAD = ["zombie", "husk", "drowned", "zombie_villager", "skeleton", "stray", "bogged", "wither_skeleton",
           "phantom", "zoglin", "zombie_horse", "skeleton_horse", "zombified_piglin", "wither"]
 
+FRIENDLY = ["player", "villager", "wandering_trader", "iron_golem", "snow_golem", "allay", "armor_stand", "item",
+            "experience_orb", "item_frame", "glow_item_frame", "painting", "marker", "text_display", "block_display",
+            "item_display", "interaction", "arrow", "spectral_arrow", "trident", "firework_rocket", "potion",
+            "experience_bottle", "snowball", "egg", "ender_pearl", "fishing_bobber", "lightning_bolt", "area_effect_cloud",
+            "falling_block", "tnt", "boat", "chest_boat", "minecart", "leash_knot", "end_crystal",
+            "cat", "wolf", "horse", "donkey", "mule", "llama", "trader_llama", "parrot", "axolotl", "fox", "cow", "mooshroom",
+            "pig", "sheep", "chicken", "rabbit", "bee", "goat", "frog", "tadpole", "camel", "sniffer", "armadillo", "turtle",
+            "ocelot", "panda", "polar_bear", "strider", "dolphin", "squid", "glow_squid", "cod", "salmon", "pufferfish",
+            "tropical_fish", "bat", "skeleton_horse", "zombie_horse"]
 FLAG_PRED = "*[minecraft:custom_data={lwd_flag:1b}]"
 FLAG_ITEM = ("minecraft:white_banner[minecraft:custom_data={lwd_flag:1b},"
              "minecraft:item_name='{\"text\":\"Banner of Beginnings\",\"color\":\"gold\"}',"
@@ -226,7 +235,7 @@ def gen_core():
         ("lwd.class", "dummy"), ("lwd.respecs", "dummy"), ("lwd.cd", "dummy"), ("lwd.tmp", "dummy"),
         ("lwd.kills", "dummy"), ("lwd.crate_ok", "dummy"), ("lwd.trials", "dummy"),
         ("lwd.used", "minecraft.used:minecraft.carrot_on_a_stick"),
-        ("lwd.deaths", "deathCount"), ("lwd.leave", "minecraft.custom:minecraft.leave_game"),
+        ("lwd.deaths", "deathCount"), ("lwd.hp", "health"), ("lwd.leave", "minecraft.custom:minecraft.leave_game"),
         ("lwd.menu", "trigger"), ("lwd.buy", "trigger"), ("lwd.sell", "trigger"), ("lwd.pick", "trigger"),
         ("lwd.flag", "trigger"), ("lwd.trial", "trigger"), ("lwd.crate", "trigger"),
     ] + [(f"lwd.q{n}", "dummy") for n, *_ in QUESTS] + [
@@ -287,10 +296,15 @@ def gen_core():
        "scoreboard players remove @a[scores={lwd.cd=1..}] lwd.cd 1",
        "execute as @a[scores={lwd.used=1..}] at @s run function lwdemo:class/use_sigil",
        "execute as @a[scores={lwd.deaths=1..}] at @s run function lwdemo:player/died",
+       "execute as @a[tag=lwd.dead,scores={lwd.hp=1..}] run function lwdemo:player/respawned",
        "function lwdemo:flag/tick",
        "execute if score #trial lwd.data matches 1 run function lwdemo:trial/tick",
        "function lwdemo:quest/kills",
-       "execute if score #built lwd.data matches 1 run function lwdemo:player/zones")
+       "execute if score #built lwd.data matches 1 run function lwdemo:player/zones",
+       "scoreboard players operation #m20 lwd.tmp = #t lwd.data",
+       "scoreboard players set #20 lwd.data 20",
+       "scoreboard players operation #m20 lwd.tmp %= #20 lwd.data",
+       "execute if score #m20 lwd.tmp matches 0 if score #built lwd.data matches 1 run function lwdemo:map/sweep")
     x1, z1, x2, z2 = HALL_BOX
     box = f"x={x1},y={FLOOR - 3},z={z1},dx={x2 - x1},dy=20,dz={z2 - z1}"
     fn("player/zones",
@@ -312,12 +326,18 @@ def gen_core():
        f"title @s subtitle {tj({'text': 'Choose a calling. Arm yourself. Raise the banner.', 'color': 'gray'})}",
        f"title @s title {tj({'text': 'Hall of Beginnings', 'color': 'gold', 'bold': True})}",
        "function lwdemo:menu/help")
+    fn("player/respawned",
+       "# The vanilla respawn search puts players on the hall roof (top block at spawn). Bring them inside,",
+       "# unless they set their own bed or anchor spawn.",
+       "tag @s remove lwd.dead",
+       "execute unless data entity @s SpawnX if score #built lwd.data matches 1 run tp @s {} {} {} facing {} {} {}".format(*SPAWN, *PEDESTAL))
     fn("player/rejoin",
        "scoreboard players set @s lwd.leave 0",
        say("@s", PREFIX, "Welcome back. Your class, Marks and quests are kept. ",
            click("[Journal]", "/trigger lwd.menu set 2")))
     fn("player/died",
        "scoreboard players set @s lwd.deaths 0",
+       "tag @s add lwd.dead",
        "# keepInventory may be on: the banner still falls where its bearer fell.",
        f"execute if items entity @s container.* {FLAG_PRED} run function lwdemo:flag/drop_from_dead",
        f"execute if items entity @s armor.head {FLAG_PRED} run function lwdemo:flag/drop_from_dead",
@@ -430,8 +450,10 @@ def gen_classes():
        say("@s", PREFIX, "Your calling is cleared. Click any shrine to choose again. ",
            {"text": f"(Further changes cost {RESPEC_PRICE} Marks.)", "color": "gray"}))
 
-    H = "#lwdemo:hostile"
     U = "#lwdemo:undead"
+    # Any entity that is not on the friendly list counts as an enemy, so modded mobs are hit too.
+    # Damage/effects on non-living entities simply fail.
+    ENEMY = "type=!#lwdemo:friendly,tag=!lwd.deco,tag=!lwd.keeper"
 
     def ab(cid, cd, *lines):
         fn(f"class/ability/{cid}", f"scoreboard players set @s lwd.cd {cd * 20}", *lines)
@@ -443,8 +465,8 @@ def gen_classes():
        "playsound minecraft:item.armor.equip_iron player @a ~ ~ ~ 1 0.8",
        f"title @s actionbar {tj({'text': 'Second Wind!', 'color': 'red'})}")
     ab("wizard", cds["wizard"],
-       f"execute as @e[type={H},distance=..6] run damage @s 5 minecraft:magic by @p",
-       f"effect give @e[type={H},distance=..6] minecraft:slowness 4 3 true",
+       f"execute as @e[{ENEMY},distance=..6] run damage @s 5 minecraft:magic by @p",
+       f"effect give @e[{ENEMY},distance=..6] minecraft:slowness 4 3 true",
        "particle minecraft:snowflake ~ ~1 ~ 3 0.5 3 0.05 200",
        "playsound minecraft:block.glass.break player @a ~ ~ ~ 1 0.6",
        f"title @s actionbar {tj({'text': 'Frost Nova!', 'color': 'aqua'})}")
@@ -457,7 +479,7 @@ def gen_classes():
        f"title @s actionbar {tj({'text': 'Ward Circle!', 'color': 'yellow'})}")
     ab("rogue", cds["rogue"], "effect give @s minecraft:invisibility 4 0 true",
        "effect give @s minecraft:speed 4 1 true",
-       f"effect give @e[type={H},distance=..5] minecraft:blindness 3 0 true",
+       f"effect give @e[{ENEMY},distance=..5] minecraft:blindness 3 0 true",
        "particle minecraft:large_smoke ~ ~1 ~ 1 1 1 0.02 80",
        "playsound minecraft:entity.ender_dragon.flap player @a ~ ~ ~ 0.6 1.6",
        f"title @s actionbar {tj({'text': 'Smoke Step!', 'color': 'gray'})}")
@@ -472,13 +494,13 @@ def gen_classes():
        "particle minecraft:note ~ ~2 ~ 3 1 3 1 30",
        "playsound minecraft:item.goat_horn.sound.1 player @a ~ ~ ~ 1 1",
        f"title @s actionbar {tj({'text': 'Rally Song!', 'color': 'light_purple'})}")
-    ab("druid", cds["druid"], f"effect give @e[type={H},distance=..6] minecraft:slowness 4 5 true",
-       f"effect give @e[type={H},distance=..6] minecraft:weakness 4 0 true",
+    ab("druid", cds["druid"], f"effect give @e[{ENEMY},distance=..6] minecraft:slowness 4 5 true",
+       f"effect give @e[{ENEMY},distance=..6] minecraft:weakness 4 0 true",
        "effect give @a[distance=..6] minecraft:regeneration 6 0 true",
        "particle minecraft:happy_villager ~ ~0.5 ~ 3 0.3 3 0 80",
        "playsound minecraft:block.azalea_leaves.break player @a ~ ~ ~ 1 0.6",
        f"title @s actionbar {tj({'text': 'Entangle!', 'color': 'dark_green'})}")
-    ab("monk", cds["monk"], f"execute as @e[type={H},distance=..3.5] run damage @s 4 minecraft:player_attack by @p",
+    ab("monk", cds["monk"], f"execute as @e[{ENEMY},distance=..3.5] run damage @s 4 minecraft:player_attack by @p",
        "effect give @s minecraft:speed 3 2 true",
        "effect give @s minecraft:jump_boost 3 1 true",
        "particle minecraft:sweep_attack ~ ~1 ~ 1.5 0.3 1.5 0 8",
@@ -490,25 +512,25 @@ def gen_classes():
        "playsound minecraft:block.beacon.activate player @a ~ ~ ~ 1 1.4",
        f"title @s actionbar {tj({'text': 'Sacred Aura!', 'color': 'white'})}")
     fn("class/ability/ranger",
-       f"execute unless entity @e[type={H},distance=..24] run title @s actionbar {tj({'text': 'No quarry in range.', 'color': 'gray'})}",
-       f"execute unless entity @e[type={H},distance=..24] run return 0",
+       f"execute unless entity @e[{ENEMY},distance=..24] run title @s actionbar {tj({'text': 'No quarry in range.', 'color': 'gray'})}",
+       f"execute unless entity @e[{ENEMY},distance=..24] run return 0",
        f"scoreboard players set @s lwd.cd {cds['ranger'] * 20}",
-       f"execute as @e[type={H},distance=..24,sort=nearest,limit=1] at @s run function lwdemo:class/ability/ranger_hit",
+       f"execute as @e[{ENEMY},distance=..24,sort=nearest,limit=1] at @s run function lwdemo:class/ability/ranger_hit",
        "playsound minecraft:entity.arrow.hit_player player @s ~ ~ ~ 1 0.8",
        f"title @s actionbar {tj({'text': 'Quarry marked!', 'color': 'green'})}")
     fn("class/ability/ranger_hit", "effect give @s minecraft:glowing 10 0 true",
        "effect give @s minecraft:slowness 5 1 true", "damage @s 4 minecraft:arrow by @p",
        "particle minecraft:crit ~ ~1 ~ 0.3 0.5 0.3 0.2 20")
-    ab("sorcerer", cds["sorcerer"], f"execute as @e[type={H},distance=..5] run damage @s 6 minecraft:magic by @p",
-       f"execute as @e[type={H},distance=..5] run data merge entity @s {{Fire:80s}}",
+    ab("sorcerer", cds["sorcerer"], f"execute as @e[{ENEMY},distance=..5] run damage @s 6 minecraft:magic by @p",
+       f"execute as @e[{ENEMY},distance=..5] run data merge entity @s {{Fire:80s}}",
        "particle minecraft:flame ~ ~1 ~ 2.5 0.6 2.5 0.05 150",
        "playsound minecraft:item.firecharge.use player @a ~ ~ ~ 1 0.8",
        f"title @s actionbar {tj({'text': 'Flame Burst!', 'color': 'dark_purple'})}")
     fn("class/ability/warlock",
-       f"execute unless entity @e[type={H},distance=..12] run title @s actionbar {tj({'text': 'Nothing to siphon.', 'color': 'gray'})}",
-       f"execute unless entity @e[type={H},distance=..12] run return 0",
+       f"execute unless entity @e[{ENEMY},distance=..12] run title @s actionbar {tj({'text': 'Nothing to siphon.', 'color': 'gray'})}",
+       f"execute unless entity @e[{ENEMY},distance=..12] run return 0",
        f"scoreboard players set @s lwd.cd {cds['warlock'] * 20}",
-       f"execute as @e[type={H},distance=..12,sort=nearest,limit=1] at @s run function lwdemo:class/ability/warlock_hit",
+       f"execute as @e[{ENEMY},distance=..12,sort=nearest,limit=1] at @s run function lwdemo:class/ability/warlock_hit",
        "effect give @s minecraft:regeneration 3 2 true",
        "playsound minecraft:entity.evoker.cast_spell player @a ~ ~ ~ 1 0.6",
        f"title @s actionbar {tj({'text': 'Eldritch Siphon!', 'color': 'dark_gray'})}")
@@ -1137,8 +1159,18 @@ def gen_build():
             B(f"setblock {px_ + cx_} {FLOOR} {pz_ + cz_} minecraft:polished_blackstone_bricks")
         L2.append(f"summon minecraft:marker {px_}.5 {Y} {pz_}.5 {{Tags:[\"lwd.deco\",\"lwd.pad\",\"lwd.pad.{n}\"]}}")
         L2.append(text_display(px_ + 0.5, Y + 0.6, pz_ + 0.5, {"text": f"Tower Pad {n}", "color": "aqua"}, 0.8))
+    # spawn-proofing: invisible light blocks 2 above the floor every 4 blocks (only where there is air)
+    for x in range(x1 + 2, x2 - 1, 4):
+        for z in range(z1 + 2, z2 - 1, 4):
+            B(f"execute if block {x} {Y + 2} {z} minecraft:air run setblock {x} {Y + 2} {z} minecraft:light[level=15]")
     B(sign(ax, ay, az - 1, "north", [{"text": "Ready!", "color": "dark_green", "bold": True}, "Skip the rest of", "the build phase", ""], "/trigger lwd.trial set 2", "dark_oak", True))
     fn("map/world", *L, *P, *L2, "scoreboard players set #built lwd.data 1")
+
+
+def gen_sweep():
+    fn("map/sweep",
+       "# Belt and braces on top of the lighting: no hostile mob may stand in or on the hall. Removed without loot.",
+       "execute as @e[type=#lwdemo:hostile,x=-19,y=-64,z=-34,dx=38,dy=400,dz=67] at @s run tp @s ~ -200 ~")
 
 
 def gen_setup_admin():
@@ -1251,8 +1283,9 @@ def gen_setup_admin():
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "pack/datapacks/livingworld_demo"
-    gen_core(); gen_menus(); gen_classes(); gen_shops(); gen_quests(); gen_flag(); gen_campaign(); gen_build(); gen_setup_admin()
+    gen_core(); gen_menus(); gen_classes(); gen_shops(); gen_quests(); gen_flag(); gen_campaign(); gen_build(); gen_sweep(); gen_setup_admin()
     files[f"data/{NS}/tags/entity_type/hostile.json"] = [json.dumps({"values": [f"minecraft:{m}" for m in HOSTILES]}, indent=2)]
+    files[f"data/{NS}/tags/entity_type/friendly.json"] = [json.dumps({"values": [f"minecraft:{m}" for m in FRIENDLY]}, indent=2)]
     files[f"data/{NS}/tags/entity_type/undead.json"] = [json.dumps({"values": [f"minecraft:{m}" for m in UNDEAD]}, indent=2)]
     files["pack.mcmeta"] = [json.dumps({"pack": {"pack_format": 48, "description": "Living World demo: Hall of Beginnings (MC 1.21.1)"}}, indent=2)]
     if out.exists():

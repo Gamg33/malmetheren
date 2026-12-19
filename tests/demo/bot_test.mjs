@@ -97,6 +97,8 @@ async function main() {
   check(await score('Bob', 'lwd.marks') === 100, 'Bob starts with 100 Marks');
   check(await testCmd('execute if entity @a[name=Alice,x=-2,y=64,z=24,dx=4,dy=3,dz=4]'), 'Alice arrives at the hall spawn');
   check(await testCmd('execute if entity @a[name=Alice,gamemode=adventure]'), 'players are in adventure mode inside the hall');
+  cmd('summon minecraft:zombie 0 65 10 {Tags:["lwd.testmob2"],PersistenceRequired:1b}'); await sleep(1500);
+  check(await testCmd('execute unless entity @e[tag=lwd.testmob2,y=0,dy=200]'), 'a hostile mob inside the hall is removed within a second');
   check(await saw(alice, /Hall of Beginnings/), 'Alice sees the welcome/help text');
 
   // Help sign (physical click)
@@ -175,6 +177,7 @@ async function main() {
   check(await score('#flag', 'lwd.data') === 2, 'banner dropped when its bearer died');
   check(await testCmd('execute if entity @e[type=minecraft:item,tag=lwd.flag_item]'), 'dropped banner is a glowing item in the world');
   alice.respawn && alice.respawn(); await sleep(1500);
+  check(await testCmd('execute if entity @a[name=Alice,x=-3,y=64,z=22,dx=6,dy=3,dz=8]'), 'a player who dies respawns inside the hall, not on the roof');
   await tp('Bob', 0, 65, -49);
   let picked = false;
   for (let i = 0; i < 10 && !picked; i++) { await sleep(700); picked = (await score('#flag', 'lwd.data')) === 1; }
