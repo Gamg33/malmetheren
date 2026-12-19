@@ -35,6 +35,7 @@ crash-reports/
 *.jar
 !game/gradle/wrapper/gradle-wrapper.jar
 mods/
+!/pack/mods/
 /staging/
 /backups/
 *.mca
