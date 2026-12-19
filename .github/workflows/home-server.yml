@@ -1,0 +1,117 @@
+name: Home server (Docker)
+
+# Runs the home-server kit (ops/home-server) end to end on a GitHub runner, the way it runs on archie-A6:
+# builds the single-file installer, installs into a throwaway $HOME, starts the itzg/minecraft-server
+# container with the packwiz pack, checks server.properties, switches to the Hall of Beginnings demo
+# world and back, then backs up and runs the update script.
+on:
+  push:
+    paths:
+      - 'ops/home-server/**'
+      - '.github/workflows/home-server.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: home-server-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HOME_T: /tmp/archie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Demo datapack zip (from main, or the demo-map branch until it is merged)
+        run: |
+          set -e
+          if [ ! -d pack/datapacks/livingworld_demo ]; then
+            git fetch origin claude/project-thread-wga201 && git checkout FETCH_HEAD -- pack/datapacks/livingworld_demo || true
+          fi
+          if [ -d pack/datapacks/livingworld_demo ]; then
+            (cd pack/datapacks/livingworld_demo && zip -qr /tmp/livingworld_demo_datapack.zip .)
+            echo "DEMO_ARGS=--demo-zip /tmp/livingworld_demo_datapack.zip" >> "$GITHUB_ENV"
+          else
+            echo "::warning::demo datapack not found; demo steps will be skipped"
+          fi
+
+      - name: Build and run the installer (non-interactive)
+        run: |
+          set -e
+          ops/home-server/build_installer.sh /tmp/install-minecraft.sh $DEMO_ARGS
+          mkdir -p "$HOME_T"
+          HOME="$HOME_T" bash /tmp/install-minecraft.sh < /dev/null
+          cd "$HOME_T/minecraft-server"
+          sed -i -e 's/^EULA=.*/EULA=TRUE/' -e 's/^MEMORY=.*/MEMORY=6G/' -e 's/^MEM_LIMIT=.*/MEM_LIMIT=9g/' .env
+          docker compose config > /dev/null
+          ls -la "$HOME_T" "$HOME_T/MinecraftServerScripts" "$HOME_T/Desktop"
+
+      - name: Start and wait for the server
+        run: |
+          set -e
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/start-minecraft.sh"
+          for i in $(seq 1 180); do
+            docker logs minecraft-server 2>&1 | grep -q 'Done (' && break
+            docker ps -a --filter name=minecraft-server --format '{{.Status}}' | grep -q Exited && break
+            sleep 5
+          done
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/check-status.sh"
+          docker logs minecraft-server 2>&1 | grep -q 'Done (' || { docker logs minecraft-server 2>&1 | tail -200; exit 1; }
+
+      - name: Check settings, mods and console
+        run: |
+          set -e
+          P="$HOME_T/minecraft-server/data/server.properties"
+          sudo grep -E '^(allow-flight|white-list|enforce-whitelist|online-mode|level-name|max-tick-time)=' "$P"
+          sudo grep -q '^allow-flight=true' "$P"
+          sudo grep -q '^white-list=true' "$P"
+          echo "mods installed: $(sudo ls "$HOME_T/minecraft-server/data/mods" | wc -l)"
+          sudo ls "$HOME_T/minecraft-server/data/mods"
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/console-minecraft.sh" list
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/console-minecraft.sh" whitelist add Notch
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/console-minecraft.sh" whitelist list
+
+      - name: Demo world on, setup, off
+        if: env.DEMO_ARGS != ''
+        run: |
+          set -e
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/demo-minecraft.sh" on
+          for i in $(seq 1 24); do docker logs minecraft-server 2>&1 | grep -q 'build complete' && break; sleep 5; done
+          docker logs minecraft-server 2>&1 | grep -E 'Done \(|lwdemo|setup' | tail -20
+          sudo ls "$HOME_T/minecraft-server/data/hall_demo/datapacks"
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/console-minecraft.sh" datapack list enabled
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/console-minecraft.sh" datapack list enabled | grep -q livingworld_demo
+          docker logs minecraft-server 2>&1 | grep -q 'build complete' || { echo "lwdemo:setup did not report 'build complete'"; exit 1; }
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/demo-minecraft.sh" off
+          for i in $(seq 1 120); do docker logs minecraft-server 2>&1 | grep -q 'Done (' && break; sleep 5; done
+          docker logs minecraft-server 2>&1 | grep -q 'Done (' || { docker logs minecraft-server 2>&1 | tail -100; exit 1; }
+          sudo grep '^level-name=' "$HOME_T/minecraft-server/data/server.properties"
+
+      - name: Stop, backup, update
+        run: |
+          set -e
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/stop-minecraft.sh"
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/backup-minecraft.sh"
+          B=$(ls -1t "$HOME_T"/minecraft-backups/*.tar.gz | head -1)
+          tar tzf "$B" | grep -E '^data/world/level.dat$'
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/update-minecraft.sh"
+          for i in $(seq 1 120); do docker logs minecraft-server 2>&1 | grep -q 'Done (' && break; sleep 5; done
+          docker logs minecraft-server 2>&1 | grep -q 'Done (' || { docker logs minecraft-server 2>&1 | tail -100; exit 1; }
+          HOME="$HOME_T" "$HOME_T/MinecraftServerScripts/stop-minecraft.sh"
+
+      - name: Logs
+        if: always()
+        run: |
+          mkdir -p /tmp/out
+          docker logs minecraft-server > /tmp/out/container.log 2>&1 || true
+          sudo cp -r "$HOME_T/minecraft-server/data/logs" /tmp/out/ 2>/dev/null || true
+          sudo chmod -R a+r /tmp/out || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-server-logs
+          path: /tmp/out
