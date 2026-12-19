@@ -25,7 +25,11 @@ if [ ! -f "$SERVER/server.jar" ]; then
 fi
 
 # 2. Fresh superflat world + datapack.
-python3 "$REPO/tools/demo/build_demo_pack.py" "$SERVER/world/datapacks/livingworld_demo"
+# Test exactly what is committed (git archive), not a fresh regeneration, so ignored or missing files show up.
+rm -rf "$SERVER/world/datapacks/livingworld_demo"
+mkdir -p "$SERVER/world/datapacks/livingworld_demo"
+git -C "$REPO" archive HEAD pack/datapacks/livingworld_demo | tar -x -C "$WORK" 
+cp -r "$WORK/pack/datapacks/livingworld_demo/." "$SERVER/world/datapacks/livingworld_demo/"
 echo "eula=true" > "$SERVER/eula.txt"
 cat > "$SERVER/server.properties" <<'PROPS'
 level-name=world
@@ -76,6 +80,7 @@ wait $PID || true
 cat "$WORK/stdout.log"
 FAIL=0
 grep -E "Failed to load function|Couldn't load|Unknown or incomplete|Couldn't parse|ERROR\]" "$WORK/stdout.log" && FAIL=1
+grep -q "SETUP FAILED" "$WORK/stdout.log" && FAIL=1
 grep -q "\[lwdemo-selftest\] ALL PASS" "$WORK/stdout.log" || { echo "self-test did not pass"; FAIL=1; }
 grep -q "file/livingworld_demo" "$WORK/stdout.log" || { echo "datapack not listed as enabled"; FAIL=1; }
 

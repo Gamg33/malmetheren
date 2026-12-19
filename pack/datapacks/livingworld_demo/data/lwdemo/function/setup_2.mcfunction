@@ -1,4 +1,7 @@
-function lwdemo:build/world
+scoreboard players set #built lwd.data 0
+function lwdemo:map/world
+execute unless score #built lwd.data matches 1 run say [lwdemo] SETUP FAILED: lwdemo:map/world did not run. The datapack is incomplete; rebuild it with tools/demo/build_demo_pack.py.
+execute unless score #built lwd.data matches 1 run return fail
 function lwdemo:flag/reset
 time set day
 forceload remove -48 -144 47 47

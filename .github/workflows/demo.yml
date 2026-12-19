@@ -28,6 +28,9 @@ jobs:
           python3 tools/demo/build_demo_pack.py
           git diff --exit-code -- pack/datapacks/livingworld_demo
           test -z "$(git status --porcelain -- pack/datapacks/livingworld_demo)"
+          # every generated file must be tracked (catches .gitignore rules such as build/)
+          untracked=$(cd pack/datapacks/livingworld_demo && find . -type f | sed 's|^./||' | while read -r f; do git ls-files --error-unmatch "$f" >/dev/null 2>&1 || echo "$f"; done)
+          if [ -n "$untracked" ]; then echo "Generated but not committed:"; echo "$untracked"; exit 1; fi
       - name: Build demo world on vanilla 1.21.1 server and self-test
         run: ops/demo/build_demo_world.sh demo-work
       - name: Upload demo world

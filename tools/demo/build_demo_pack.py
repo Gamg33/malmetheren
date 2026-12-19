@@ -1009,7 +1009,7 @@ def gen_build():
     A(f"setblock {ax + 4} {Y + 9} {az - 8} minecraft:lantern")
     L2.append(text_display(ax + 0.5, Y + 10, az - 7.5, {"text": "The Threshold", "color": "gold", "bold": True}, 2.5))
     L2.append(text_display(ax + 0.5, Y + 3.5, az + 0.5, {"text": "Plant the Banner here", "color": "yellow"}, 1.2))
-    fn("build/world", *L, *L2, "scoreboard players set #built lwd.data 1")
+    fn("map/world", *L, *L2, "scoreboard players set #built lwd.data 1")
 
 
 def gen_setup_admin():
@@ -1027,7 +1027,10 @@ def gen_setup_admin():
        "schedule function lwdemo:setup_2 40t replace",
        "say [lwdemo] setup: chunks loading, building in 2 seconds")
     fn("setup_2",
-       "function lwdemo:build/world",
+       "scoreboard players set #built lwd.data 0",
+       "function lwdemo:map/world",
+       "execute unless score #built lwd.data matches 1 run say [lwdemo] SETUP FAILED: lwdemo:map/world did not run. The datapack is incomplete; rebuild it with tools/demo/build_demo_pack.py.",
+       "execute unless score #built lwd.data matches 1 run return fail",
        "function lwdemo:flag/reset",
        "time set day",
        "forceload remove -48 -144 47 47",
