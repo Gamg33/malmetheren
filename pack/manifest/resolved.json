@@ -4,6 +4,7 @@
   "mods": [
     {
       "slug": "create",
+      "type": "mod",
       "title": "Create",
       "projectId": "LNytGWDc",
       "versionId": "UjX6dr61",
@@ -28,6 +29,7 @@
     },
     {
       "slug": "create-aeronautics",
+      "type": "mod",
       "title": "Create Aeronautics",
       "projectId": "oWaK0Q19",
       "versionId": "demX2roU",
@@ -65,6 +67,7 @@
     },
     {
       "slug": "create-ore-excavation",
+      "type": "mod",
       "title": "Create Ore Excavation",
       "projectId": "ResbpANg",
       "versionId": "tivxiPTo",
@@ -108,6 +111,7 @@
     },
     {
       "slug": "sable",
+      "type": "mod",
       "title": "Sable",
       "projectId": "T9PomCSv",
       "versionId": "fg9dTRz9",
@@ -137,13 +141,13 @@
         },
         {
           "version_id": null,
-          "project_id": "LNytGWDc",
+          "project_id": "qy8EtCnG",
           "file_name": null,
           "dependency_type": "optional"
         },
         {
           "version_id": null,
-          "project_id": "qy8EtCnG",
+          "project_id": "LNytGWDc",
           "file_name": null,
           "dependency_type": "optional"
         }
@@ -151,6 +155,7 @@
     },
     {
       "slug": "better-combat",
+      "type": "mod",
       "title": "Better Combat",
       "projectId": "5sy6g3kz",
       "versionId": "VhIOvcXP",
@@ -188,6 +193,7 @@
     },
     {
       "slug": "create-big-cannons",
+      "type": "mod",
       "title": "Create Big Cannons",
       "projectId": "GWp4jCJj",
       "versionId": "bOiDu0LS",
@@ -225,6 +231,7 @@
     },
     {
       "slug": "irons-spells-n-spellbooks",
+      "type": "mod",
       "title": "Iron's Spells 'n Spellbooks",
       "projectId": "s4OWxYQQ",
       "versionId": "ZRR0xe46",
@@ -254,7 +261,7 @@
         },
         {
           "version_id": null,
-          "project_id": "8BmcQJ2H",
+          "project_id": "gedNE4y2",
           "file_name": null,
           "dependency_type": "required"
         },
@@ -266,7 +273,7 @@
         },
         {
           "version_id": null,
-          "project_id": "gedNE4y2",
+          "project_id": "8BmcQJ2H",
           "file_name": null,
           "dependency_type": "required"
         }
@@ -274,6 +281,7 @@
     },
     {
       "slug": "cloth-config",
+      "type": "mod",
       "title": "Cloth Config API",
       "projectId": "9s6osm5g",
       "versionId": "hKRoaPL6",
@@ -298,6 +306,7 @@
     },
     {
       "slug": "curios",
+      "type": "mod",
       "title": "Curios API",
       "projectId": "vvuO3ImH",
       "versionId": "8lywiRts",
@@ -322,6 +331,7 @@
     },
     {
       "slug": "geckolib",
+      "type": "mod",
       "title": "Geckolib",
       "projectId": "8BmcQJ2H",
       "versionId": "k7D9pAsm",
@@ -346,6 +356,7 @@
     },
     {
       "slug": "irons-lib",
+      "type": "mod",
       "title": "Iron's Lib",
       "projectId": "9nfaJPtX",
       "versionId": "UhUo5Pkj",
@@ -370,6 +381,7 @@
     },
     {
       "slug": "playeranimator",
+      "type": "mod",
       "title": "playerAnimator",
       "projectId": "gedNE4y2",
       "versionId": "HJZB6bmA",
@@ -401,6 +413,7 @@
     },
     {
       "slug": "rpl",
+      "type": "mod",
       "title": "Ritchie's Projectile Library",
       "projectId": "B3pb093D",
       "versionId": "hZ6B2Z0x",
@@ -425,6 +438,7 @@
     },
     {
       "slug": "terralith",
+      "type": "mod",
       "title": "Terralith",
       "projectId": "8oi3bsk5",
       "versionId": "IY93YaEe",
@@ -456,6 +470,7 @@
     },
     {
       "slug": "lithostitched",
+      "type": "mod",
       "title": "Lithostitched",
       "projectId": "XaDC71GB",
       "versionId": "cZu4cHY3",
@@ -479,7 +494,33 @@
       "dependencies": []
     },
     {
+      "slug": "excal",
+      "type": "resourcepack",
+      "title": "Excalibur",
+      "projectId": "hJAzl1Bs",
+      "versionId": "lk2oxwrP",
+      "versionNumber": "26.3_01",
+      "versionType": "release",
+      "datePublished": "2026-09-22T17:48:02.993285Z",
+      "how": "newest release",
+      "layer": 4,
+      "side": "client",
+      "auto": false,
+      "requiredBy": null,
+      "filename": "Excalibur_V26.3_01.zip",
+      "url": "https://cdn.modrinth.com/data/hJAzl1Bs/versions/lk2oxwrP/Excalibur_V26.3_01.zip",
+      "sha512": "d69b094493c9a55f607c64293a8acccc3365bf5519601d37300359ac3053a39e5aad62bf33bff5412644703fa2b71e8aa667dee7793871eeeb3258ea171c062d",
+      "size": 20792055,
+      "license": "LicenseRef-All-Rights-Reserved",
+      "licenseUrl": null,
+      "clientSide": "required",
+      "serverSide": "unsupported",
+      "page": "https://modrinth.com/mod/excal",
+      "dependencies": []
+    },
+    {
       "slug": "farmers-delight",
+      "type": "mod",
       "title": "Farmer's Delight",
       "projectId": "R2OftAxM",
       "versionId": "XTVZDOol",
@@ -504,6 +545,7 @@
     },
     {
       "slug": "serene-seasons",
+      "type": "mod",
       "title": "Serene Seasons",
       "projectId": "e0bNACJD",
       "versionId": "pHEgQQUE",
@@ -535,6 +577,7 @@
     },
     {
       "slug": "glitchcore",
+      "type": "mod",
       "title": "GlitchCore",
       "projectId": "s3dmwKy5",
       "versionId": "S2TfWrZR",

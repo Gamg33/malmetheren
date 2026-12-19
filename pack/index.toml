@@ -89,3 +89,13 @@ metafile = true
 file = "mods/terralith.pw.toml"
 hash = "81c5c05f9ed4c07b9f027ff6c421939bb04e476075091f135d34aaa05af1f950"
 metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "cf880d79e573b64ccb3f9b44bb35b8f6fa3044ec56b400cb6a0b15da2102a6c3"
+preserve = true
+
+[[files]]
+file = "resourcepacks/excal.pw.toml"
+hash = "9e647f601dfdc3916a2b165081d4107c9060010a4bc202004b0612b648f436e5"
+metafile = true

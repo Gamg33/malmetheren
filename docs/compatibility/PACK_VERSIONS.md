@@ -20,6 +20,7 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 | 2 | [Ritchie's Projectile Library](https://modrinth.com/mod/rpl) | 2.1.2 | both | ritchiesprojectilelib | MIT | needed by create-big-cannons | pass |
 | 3 | [Terralith](https://modrinth.com/mod/terralith) | 2.6.2 | both | terralith | LicenseRef-Stardust-Labs-License | listed | pass |
 | 3 | [Lithostitched](https://modrinth.com/mod/lithostitched) | 1.8.1-neoforge-21.1 | both | lithostitched | MIT | needed by terralith | pass |
+| 4 | [Excalibur](https://modrinth.com/mod/excal) | 26.3_01 | client | resource pack, format 75 | LicenseRef-All-Rights-Reserved | listed | pass |
 | 4 | [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | 1.21.1-1.3.4 | both | farmersdelight | MIT | listed | pass |
 | 4 | [Serene Seasons](https://modrinth.com/mod/serene-seasons) | 10.1.0.9 | both | sereneseasons | LicenseRef-All-Rights-Reserved | listed | pass |
 | 4 | [GlitchCore](https://modrinth.com/mod/glitchcore) | 2.1.0.2 | both | glitchcore | LicenseRef-All-Rights-Reserved | needed by serene-seasons | pass |
@@ -28,8 +29,8 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 24s / 16s |  |
-| 0..1 | pass | 5 | 33s / 24s |  |
+| 0..0 | pass | 1 | 24s / 19s |  |
+| 0..1 | pass | 5 | 30s / 27s |  |
 | 0..2 | pass | 14 | 37s / 27s |  |
 | 0..3 | pass | 16 | 39s / 31s |  |
 | 0..4 | pass | 19 | 39s / 30s |  |
