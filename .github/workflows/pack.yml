@@ -160,12 +160,12 @@ jobs:
 
   # Launches a real NeoForge 1.21.1 CLIENT with every player-side mod under Xvfb (HeadlessMC), creates a
   # singleplayer world and quits. Catches client-only crashes the server boot cannot see. HeadlessMC picks the
-  # NeoForge 21.1.x build itself, so this checks the mod set, not the exact loader pin.
+  # NeoForge 21.1.x build itself (21.1.268 on 2026-12-19, the same as our pin); check its log if that changes.
   client:
     needs: pack
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/setup-java@v4
         with:
@@ -187,3 +187,6 @@ jobs:
           xvfb: true
           dummy-assets: true
           cache-mc: github
+          # World-load check only. With game tests on, the mods' own tests run (Sable's physics tests did,
+          # one optional one failed) and the harness waited until the job timed out (run 50514180313).
+          headlessmc-command: '--jvm "-Djava.awt.headless=true -DMcRuntimeGameTest=false"'

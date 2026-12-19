@@ -4,5 +4,5 @@
 |---|---|---|
 | P0-01 Repo, ADRs, NeoForge mod, CI | **partial** | Scaffold, `/livingworld` command, CI, ops scripts written. Compile against NeoForge 21.1.268 and unit tests pass in GitHub Actions (run 50142535790). Dedicated boot and client join not yet run. |
 | P0-02 Create/Sable/Aeronautics lock | **blocked** | Versions identified from Aeronautics 1.3.3 source; release jars, hashes and in-game ship tests pending. See docs/compatibility/COMPATIBILITY_REGISTER.md. |
-| PACK-01 Playable server pack (packwiz) | **partial** | `pack/mods.txt` layers 1-4 pinned; CI boots a dedicated server per layer and restarts it, installs through packwiz-installer and boots it (all pass, see docs/compatibility/PACK_VERSIONS.md). Headless client launch added. In-game airship/cannon/spell checks still need players. Guide: docs/SERVER_PACK.md. |
+| PACK-01 Playable server pack (packwiz) | **partial** | `pack/mods.txt` layers 1-4 pinned; CI boots a dedicated server per layer and restarts it, installs through packwiz-installer and boots it (all pass, see docs/compatibility/PACK_VERSIONS.md). Headless client loads all player mods and joins a world (CI run 50520057340). In-game airship/cannon/spell checks still need players. Guide: docs/SERVER_PACK.md. |
 | P0-03 .. P4-03 | not started | Do not start until P0-01 and P0-02 pass. |
