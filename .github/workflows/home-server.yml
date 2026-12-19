@@ -32,12 +32,12 @@ jobs:
           if [ ! -d pack/datapacks/livingworld_demo ]; then
             git fetch origin claude/project-thread-wga201 && git checkout FETCH_HEAD -- pack/datapacks/livingworld_demo tools/demo || true
           fi
-          # The generated build/ functions are not in git (.gitignore has build/), so regenerate like a user would.
+          # Regenerate like a user would, then check that every function setup calls is in the zip.
           if [ -f tools/demo/build_demo_pack.py ]; then python3 tools/demo/build_demo_pack.py; fi
           if [ -d pack/datapacks/livingworld_demo ]; then
             (cd pack/datapacks/livingworld_demo && zip -qr /tmp/livingworld_demo_datapack.zip .)
-            python3 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); print(len(n),'entries'); sys.exit(0 if any(x.endswith('function/build/world.mcfunction') for x in n) else 1)" /tmp/livingworld_demo_datapack.zip \
-              || { ls -R pack/datapacks/livingworld_demo/data/lwdemo/function | head -30; echo "::error::demo zip has no build/world.mcfunction; the hall would not be built"; exit 1; }
+            python3 -c "import re,sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); n=set(z.namelist()); r=set(re.findall(r'function lwdemo:([\w/]+)', z.read('data/lwdemo/function/setup_2.mcfunction').decode())); m=[x for x in r if 'data/lwdemo/function/'+x+'.mcfunction' not in n]; print('missing: '+', '.join(m) if m else 'ok: setup functions present'); sys.exit(1 if m else 0)" /tmp/livingworld_demo_datapack.zip \
+              || { echo "::error::demo zip is missing functions that lwdemo:setup_2 calls; the hall would not be built"; exit 1; }
             echo "DEMO_ARGS=--demo-zip /tmp/livingworld_demo_datapack.zip" >> "$GITHUB_ENV"
           else
             echo "::warning::demo datapack not found; demo steps will be skipped"
