@@ -61,5 +61,21 @@ execute as @e[type=minecraft:armor_stand,tag=lwd.shrine] if data entity @s Armor
 execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 shrine stands show chest armour
 execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL shrine stands missing chest armour
 execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1
+scoreboard players set #n lwd.tmp 0
+execute positioned -14 66 -12 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned -14 66 -7 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned -14 66 -2 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned -14 66 3 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned -14 66 8 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned -14 66 13 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 -12 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 -7 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 -2 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 3 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 8 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute positioned 14 66 13 if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1
+execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS all 12 class displays stand on their pedestals
+execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL some class displays are off their pedestals
+execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1
 execute if score #fail lwd.tmp matches 0 run say [lwdemo-selftest] ALL PASS
 execute unless score #fail lwd.tmp matches 0 run say [lwdemo-selftest] SOME FAILED

@@ -5,7 +5,7 @@ scoreboard players set #idle lwd.data 0
 tag @a remove lwd.trial_p
 execute positioned 0 65 -110 run tag @a[distance=..48] add lwd.trial_p
 kill @e[tag=lwd.keeper]
-summon minecraft:villager 0.5 65 -112.5 {Tags:["lwd.keeper"],NoAI:1b,Silent:1b,PersistenceRequired:1b,CustomName:'{"text":"Banner Keeper","color":"gold"}',CustomNameVisible:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:5},Offers:{Recipes:[]},active_effects:[{id:"minecraft:resistance",amplifier:4b,duration:-1,show_particles:0b}]}
+summon minecraft:villager 0.5 65 -111.5 {Tags:["lwd.keeper"],NoAI:1b,Silent:1b,PersistenceRequired:1b,CustomName:'{"text":"Banner Keeper","color":"gold"}',CustomNameVisible:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:cleric",level:5},Offers:{Recipes:[]},active_effects:[{id:"minecraft:resistance",amplifier:4b,duration:-1,show_particles:0b}]}
 bossbar set lwdemo:ward value 20
 bossbar set lwdemo:ward players @a[tag=lwd.trial_p]
 bossbar set lwdemo:ward visible true

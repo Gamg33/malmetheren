@@ -703,7 +703,7 @@ def gen_flag():
        "execute if score #m lwd.tmp matches 0 run effect give @a[tag=lwd.carrier] minecraft:glowing 2 0 true",
        "execute if score #m lwd.tmp matches 0 run effect give @a[tag=lwd.carrier] minecraft:slowness 2 0 true",
        f"execute if score #ambush lwd.data matches 0 if entity @a[tag=lwd.carrier,x=-12,y={FLOOR - 3},z=-72,dx=24,dy=20,dz=8] run function lwdemo:flag/ambush",
-       f"execute positioned {ax}.5 {ay} {az}.5 if entity @a[tag=lwd.carrier,distance=..4] run function lwdemo:campaign/start")
+       f"execute positioned {ax + 0.5} {ay} {az + 0.5} if entity @a[tag=lwd.carrier,distance=..4] run function lwdemo:campaign/start")
     fn("flag/drop_from_dead",
        f"clear @s {FLAG_PRED}",
        f"summon minecraft:item ~ ~1 ~ {{Tags:[\"lwd.flag_item\"],Glowing:1b,Invulnerable:1b,Age:-32768s,PickupDelay:40s,Item:{{id:\"minecraft:white_banner\",count:1}}}}",
@@ -769,7 +769,7 @@ def gen_campaign():
        "tag @a remove lwd.trial_p",
        f"execute positioned {ax} {ay} {az} run tag @a[distance=..48] add lwd.trial_p",
        "kill @e[tag=lwd.keeper]",
-       f"summon minecraft:villager {ax}.5 {ay} {az - 2}.5 {{Tags:[\"lwd.keeper\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,"
+       f"summon minecraft:villager {ax + 0.5} {ay} {az - 1.5} {{Tags:[\"lwd.keeper\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,"
        f"CustomName:'{{\"text\":\"Banner Keeper\",\"color\":\"gold\"}}',CustomNameVisible:1b,"
        f"VillagerData:{{type:\"minecraft:plains\",profession:\"minecraft:cleric\",level:5}},Offers:{{Recipes:[]}},"
        f"active_effects:[{{id:\"minecraft:resistance\",amplifier:4b,duration:-1,show_particles:0b}}]}}",
@@ -1001,7 +1001,7 @@ def gen_build():
                 return f"{{id:\"minecraft:{v[0]}\",count:1,components:{{\"minecraft:dyed_color\":{{rgb:{v[1]}}}}}}}"
             return f"{{id:\"minecraft:{v}\",count:1}}"
         yaw = -90 if west else 90
-        L2.append(f"summon minecraft:armor_stand {px_}.5 {Y + 1} {z}.5 {{Tags:[\"lwd.deco\",\"lwd.shrine\"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,"
+        L2.append(f"summon minecraft:armor_stand {px_ + 0.5} {Y + 1} {z + 0.5} {{Tags:[\"lwd.deco\",\"lwd.shrine\"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,"
                   f"NoBasePlate:1b,DisabledSlots:4144959,Rotation:[{yaw}f,0f],"
                   f"CustomName:{snbt_str({'text': name, 'color': color, 'bold': True})},CustomNameVisible:1b,"
                   f"ArmorItems:[{it(None)},{it(None)},{it(d.get('chest'))},{it(d.get('head'))}],"
@@ -1023,7 +1023,7 @@ def gen_build():
             A(sign(sx, Y, -21, "south", [{"text": label, "color": "black", "bold": True}, what, "",
                                          {"text": "Click to browse", "color": "dark_green"}], f"/trigger lwd.menu set {menu_id}", "spruce"))
         kx, prof = keeper
-        L2.append(f"summon minecraft:villager {kx}.5 {Y} -24.5 {{Tags:[\"lwd.deco\"],NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,"
+        L2.append(f"summon minecraft:villager {kx + 0.5} {Y} -24.5 {{Tags:[\"lwd.deco\"],NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,"
                   f"Rotation:[0f,0f],CustomName:{snbt_str({'text': label + ' Keeper', 'color': color})},CustomNameVisible:1b,"
                   f"VillagerData:{{type:\"minecraft:plains\",profession:\"minecraft:{prof}\",level:5}},Offers:{{Recipes:[]}}}}")
         for j, item in enumerate(frames):
@@ -1160,7 +1160,7 @@ def gen_build():
         B(f"setblock {px_} {FLOOR} {pz_} minecraft:chiseled_stone_bricks")
         for cx_, cz_ in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
             B(f"setblock {px_ + cx_} {FLOOR} {pz_ + cz_} minecraft:polished_blackstone_bricks")
-        L2.append(f"summon minecraft:marker {px_}.5 {Y} {pz_}.5 {{Tags:[\"lwd.deco\",\"lwd.pad\",\"lwd.pad.{n}\"]}}")
+        L2.append(f"summon minecraft:marker {px_ + 0.5} {Y} {pz_ + 0.5} {{Tags:[\"lwd.deco\",\"lwd.pad\",\"lwd.pad.{n}\"]}}")
         L2.append(text_display(px_ + 0.5, Y + 0.6, pz_ + 0.5, {"text": f"Tower Pad {n}", "color": "aqua"}, 0.8))
     # spawn-proofing: invisible light blocks 2 above the floor every 4 blocks (only where there is air)
     for x in range(x1 + 2, x2 - 1, 4):
@@ -1279,6 +1279,15 @@ def gen_setup_admin():
         lines.append(f"execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 shrine stands show {what}")
         lines.append(f"execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL shrine stands missing {what}")
         lines.append("execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1")
+    lines.append("scoreboard players set #n lwd.tmp 0")
+    for i, c in enumerate(CLASSES):
+        west = i < 6
+        x = HALL["x1"] + 2 if west else HALL["x2"] - 2
+        z = [-12, -7, -2, 3, 8, 13][i % 6]
+        lines.append(f"execute positioned {x} {Y + 1} {z} if entity @e[type=minecraft:armor_stand,tag=lwd.shrine,dx=0,dy=0,dz=0] run scoreboard players add #n lwd.tmp 1")
+    lines.append("execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS all 12 class displays stand on their pedestals")
+    lines.append("execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL some class displays are off their pedestals")
+    lines.append("execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1")
     lines.append("execute if score #fail lwd.tmp matches 0 run say [lwdemo-selftest] ALL PASS")
     lines.append("execute unless score #fail lwd.tmp matches 0 run say [lwdemo-selftest] SOME FAILED")
     fn("test/selftest", *lines)
