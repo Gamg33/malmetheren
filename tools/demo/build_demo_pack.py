@@ -75,7 +75,7 @@ def sign(x, y, z, facing, lines, cmd=None, wood="spruce", glow=False):
 
 
 def text_display(x, y, z, text, scale=1.5, tag="lwd.deco"):
-    return (f"summon minecraft:text_display {x} {y} {z} {{Tags:[\"{tag}\"],billboard:\"center\","
+    return (f"summon minecraft:text_display {x} {y} {z} {{Tags:[\"{tag}\"],billboard:\"center\",alignment:\"center\","
             f"text:{snbt_str(text)},background:1073741824,"
             f"transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
             f"translation:[0f,0f,0f],scale:[{scale}f,{scale}f,{scale}f]}}}}")
@@ -1076,6 +1076,7 @@ def gen_setup_admin():
         (f"block 12 {Y} -21 minecraft:spruce_wall_sign", "exchange sign"),
         (f"block -20 {Y} -45 minecraft:wheat[age=7]", "wheat field"),
         ("entity @e[type=minecraft:armor_stand,tag=lwd.deco]", "class display stands"),
+        ("entity @e[type=minecraft:text_display,tag=lwd.deco]", "floating labels"),
         ("score #version lwd.data matches 1..", "data version record"),
         ("score #built lwd.data matches 1", "built flag"),
     ]

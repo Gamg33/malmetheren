@@ -29,6 +29,9 @@ execute unless block -20 -60 -45 minecraft:wheat[age=7] run scoreboard players a
 execute if entity @e[type=minecraft:armor_stand,tag=lwd.deco] run say [lwdemo-selftest] PASS class display stands
 execute unless entity @e[type=minecraft:armor_stand,tag=lwd.deco] run say [lwdemo-selftest] FAIL class display stands
 execute unless entity @e[type=minecraft:armor_stand,tag=lwd.deco] run scoreboard players add #fail lwd.tmp 1
+execute if entity @e[type=minecraft:text_display,tag=lwd.deco] run say [lwdemo-selftest] PASS floating labels
+execute unless entity @e[type=minecraft:text_display,tag=lwd.deco] run say [lwdemo-selftest] FAIL floating labels
+execute unless entity @e[type=minecraft:text_display,tag=lwd.deco] run scoreboard players add #fail lwd.tmp 1
 execute if score #version lwd.data matches 1.. run say [lwdemo-selftest] PASS data version record
 execute unless score #version lwd.data matches 1.. run say [lwdemo-selftest] FAIL data version record
 execute unless score #version lwd.data matches 1.. run scoreboard players add #fail lwd.tmp 1

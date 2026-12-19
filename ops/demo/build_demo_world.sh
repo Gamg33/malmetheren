@@ -30,6 +30,7 @@ echo "eula=true" > "$SERVER/eula.txt"
 cat > "$SERVER/server.properties" <<'PROPS'
 level-name=world
 level-type=minecraft\:flat
+generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains"}
 generate-structures=false
 difficulty=normal
 gamemode=survival
