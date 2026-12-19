@@ -1,0 +1,7 @@
+tellraw @s ["",{"text":"\n=== Siege towers ===","color":"aqua","bold":true}]
+tellraw @s ["",{"text":"1. ","color":"gray"},"Stand on an empty build pad (3x3 polished stone) and pick a tower in chat."]
+tellraw @s ["",{"text":"2. ","color":"gray"},"Build and upgrade during the Trial's build phase (30 s before each wave), or any time outside a trial."]
+tellraw @s ["",{"text":"3. ","color":"gray"},"Towers fire on their own. Stand next to a Ballista or Cannon and look at a foe to crew it."]
+tellraw @s ["",{"text":"4. ","color":"gray"},"Foes next to a tower wear it down. Repair it any time, even mid-wave."]
+tellraw @s ["",{"text":"5. ","color":"gray"},"Drop caltrops on a lane once every 45 s: ",{"text":"[Set trap]","color":"yellow","clickEvent":{"action":"run_command","value":"/trigger lwt.act set 5"}}]
+tellraw @s ["",{"text":"Test range: ","color":"gray"},{"text":"[Go to range]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwt.act set 20"}}," ",{"text":"[Back to the Hall]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwt.act set 21"}}]

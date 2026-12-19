@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:vindicator",
+    "minecraft:ravager",
+    "minecraft:evoker",
+    "minecraft:illusioner",
+    "minecraft:piglin_brute",
+    "minecraft:wither_skeleton",
+    "minecraft:husk"
+  ]
+}

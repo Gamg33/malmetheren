@@ -1,0 +1,6 @@
+execute store result score #rfoes lwt.data if entity @e[tag=lwt.foe]
+execute store result score #towers lwt.data if entity @e[type=minecraft:marker,tag=lwt.tower]
+execute store result score #t1 lwt.tmp if entity @e[type=minecraft:marker,tag=lwt.tower,scores={lwt.type=1}]
+execute store result score #off lwt.tmp if entity @e[type=minecraft:marker,tag=lwt.tower,tag=lwt.off]
+execute store result score #heads lwt.tmp if entity @e[type=minecraft:item_display,tag=lwt.head]
+execute store result score #traps lwt.tmp if entity @e[type=minecraft:marker,tag=lwt.trap]
