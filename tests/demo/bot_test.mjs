@@ -98,7 +98,7 @@ async function main() {
   check(await testCmd('execute if entity @a[name=Alice,x=-2,y=64,z=24,dx=4,dy=3,dz=4]'), 'Alice arrives at the hall spawn');
   check(await testCmd('execute if entity @a[name=Alice,gamemode=adventure]'), 'players are in adventure mode inside the hall');
   cmd('summon minecraft:zombie 0 65 10 {Tags:["lwd.testmob2"],PersistenceRequired:1b}'); await sleep(1500);
-  check(await testCmd('execute unless entity @e[tag=lwd.testmob2,y=0,dy=200]'), 'a hostile mob inside the hall is removed within a second');
+  check(await testCmd('execute unless entity @e[tag=lwd.testmob2,x=-20,y=60,z=-35,dx=40,dy=40,dz=70]'), 'a hostile mob inside the hall is removed within a second');
   check(await saw(alice, /Hall of Beginnings/), 'Alice sees the welcome/help text');
 
   // Help sign (physical click)
