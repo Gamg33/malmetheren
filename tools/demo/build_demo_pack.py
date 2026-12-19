@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 NS = "lwdemo"
-DATA_VERSION = 1  # bump + add a migration in migrate() when scoreboards/state change shape
+DATA_VERSION = 2  # bump + add a migration in migrate() when scoreboards/state change shape
 
 # ---------------------------------------------------------------- layout constants
 FLOOR = 64           # floor block layer = grass level of the demo flat preset (bedrock, 124 stone, 3 dirt, grass)
@@ -27,7 +27,11 @@ ALTAR = (0, Y, -110)
 ARMORY_ZONE = (-16, -29, -4, -16)    # x1 z1 x2 z2 (inclusive)
 EXCHANGE_ZONE = (4, -29, 16, -16)
 START_MARKS = 100
+BUILD_TICKS = 600    # trial build phase before wave 1 and between waves (30 s; all-ready skips to 3 s)
 RESPEC_PRICE = 25
+# Tower pads around the Threshold altar (x, z): two per lane (west, east, north). Read by the towers pack.
+PADS = [(ALTAR[0] - 10, ALTAR[2] - 4), (ALTAR[0] - 10, ALTAR[2] + 4), (ALTAR[0] + 10, ALTAR[2] - 4),
+        (ALTAR[0] + 10, ALTAR[2] + 4), (ALTAR[0] - 5, ALTAR[2] - 15), (ALTAR[0] + 5, ALTAR[2] - 15)]
 
 files: dict[str, list[str]] = {}
 
@@ -109,7 +113,7 @@ CLASSES = [
     ("monk", "Monk", "aqua", "brown", "Mobility", "Flurry",
      "Strike enemies within 3.5 blocks for 4 damage and dash away fast.", 8,
      ("generic.movement_speed", 0.1, "add_multiplied_base"),
-     dict(chest=("leather_chestplate", 8606770))),
+     dict(chest=("leather_chestplate", 8606770), main="bamboo")),
     ("paladin", "Paladin", "white", "yellow", "Tank and support", "Sacred Aura",
      "Allies within 8 blocks gain Resistance; undead nearby take 6 damage.", 20,
      ("generic.max_health", 4, "add_value"),
@@ -248,12 +252,20 @@ def gen_core():
        "scoreboard players set #wave lwd.data 0",
        "scoreboard players set #ward lwd.data 20",
        "scoreboard players set #cool lwd.data 0",
+       "scoreboard players set #phase lwd.data 0",
        "scoreboard players set #idle lwd.data 0",
        "scoreboard players set #built lwd.data 0")
     fn("migrate/run",
        "# Explicit, ordered migrations. Each step upgrades #version by exactly one.",
        f"# Current data version: {DATA_VERSION}. Add 'execute if score #version lwd.data matches N run function lwdemo:migrate/vN_to_vN+1' here.",
+       "execute if score #version lwd.data matches 1 run function lwdemo:migrate/v1_to_v2",
        f"execute if score #version lwd.data matches {DATA_VERSION + 1}.. run tellraw @a {tj([PREFIX, {'text': 'Demo data is newer than this pack. Do not downgrade; restore a backup instead.', 'color': 'red'}])}")
+    fn("migrate/v1_to_v2",
+       "# v2 adds the trial build phase (#phase: 0 idle, 1 build, 2 wave). A trial running during the upgrade is ended safely.",
+       "scoreboard players set #phase lwd.data 0",
+       "execute if score #trial lwd.data matches 1 run function lwdemo:trial/end_common",
+       "scoreboard players set #version lwd.data 2",
+       "tellraw @a[tag=lwd.admin] {\"text\":\"[Hall] Demo data migrated v1 -> v2\",\"color\":\"gold\"}")
     files["data/minecraft/tags/function/load.json"] = [json.dumps({"values": [f"{NS}:load"]})]
     files["data/minecraft/tags/function/tick.json"] = [json.dumps({"values": [f"{NS}:tick"]})]
 
@@ -685,7 +697,7 @@ def gen_flag():
        say("@a", PREFIX, {"text": "Raiders burst from the roadside to seize the Banner!", "color": "red"}),
        "playsound minecraft:event.raid.horn master @a ~ ~ ~ 4 1",
        *[f"function lwdemo:trial/spawn/zombie {{x:{x},z:{z}}}" for x, z in [(-10, -78), (10, -78), (-12, -66), (12, -66)]],
-       *[f"function lwdemo:trial/spawn/skeleton {{x:{x},z:{z}}}" for x, z in [(-8, -84), (8, -84)]],
+       *[f"function lwdemo:trial/spawn/skeleton {{x:{x},z:{z}}}" for x, z in [(-8, -80), (8, -80)]],
        "tag @e[tag=lwd.siege] add lwd.ambusher",
        "tag @e[tag=lwd.ambusher] remove lwd.siege")
 
@@ -714,6 +726,8 @@ def gen_campaign():
            click(" [Begin Trial]", "/trigger lwd.trial set 1", "red")))
 
     fn("trial/request",
+       "execute if score @s lwd.trial matches 2 run function lwdemo:trial/ready",
+       "execute if score @s lwd.trial matches 2 run return run scoreboard players set @s lwd.trial 0",
        "scoreboard players set @s lwd.trial 0",
        "execute unless score #flag lwd.data matches 3 run " + say("@s", PREFIX, {"text": "The Banner must be planted at the Threshold first.", "color": "red"}),
        "execute unless score #flag lwd.data matches 3 run return 0",
@@ -726,7 +740,6 @@ def gen_campaign():
        "scoreboard players set #trial lwd.data 1",
        "scoreboard players set #wave lwd.data 0",
        "scoreboard players set #ward lwd.data 20",
-       "scoreboard players set #cool lwd.data 200",
        "scoreboard players set #idle lwd.data 0",
        "tag @a remove lwd.trial_p",
        f"execute positioned {ax} {ay} {az} run tag @a[distance=..48] add lwd.trial_p",
@@ -738,10 +751,27 @@ def gen_campaign():
        "bossbar set lwdemo:ward value 20",
        "bossbar set lwdemo:ward players @a[tag=lwd.trial_p]",
        "bossbar set lwdemo:ward visible true",
-       "bossbar set lwdemo:ward name {\"text\":\"Banner Ward - first wave in 10 s\",\"color\":\"gold\"}",
        say("@a[tag=lwd.trial_p]", PREFIX, {"text": "The Trial of the Banner begins! ", "color": "red", "bold": True},
-           "Three waves will come for the Banner Keeper. Each foe that reaches the altar cracks the Ward. Hold the line!"),
-       "playsound minecraft:event.raid.horn master @a[tag=lwd.trial_p] ~ ~ ~ 4 1")
+           "Three waves will come for the Banner Keeper along the west, east and north lanes. Each foe that reaches the altar cracks the Ward. Hold the line!"),
+       "playsound minecraft:event.raid.horn master @a[tag=lwd.trial_p] ~ ~ ~ 4 1",
+       "function lwdemo:trial/build_phase")
+    fn("trial/build_phase",
+       "# Build phase (Dungeon Defenders style): towers may be built on the lwd.pad pads now (see the towers pack).",
+       "scoreboard players set #phase lwd.data 1",
+       f"scoreboard players set #cool lwd.data {BUILD_TICKS}",
+       "tag @a remove lwd.ready",
+       say("@a[tag=lwd.trial_p]", PREFIX, {"text": f"Build phase: {BUILD_TICKS // 20} s. ", "color": "aqua", "bold": True},
+           "Build and upgrade towers on the pads, re-arm and position. ",
+           click("[Ready]", "/trigger lwd.trial set 2", "green", "Everyone ready skips the rest of the build phase")))
+    fn("trial/ready",
+       "execute unless score #trial lwd.data matches 1 run return fail",
+       "execute unless score #phase lwd.data matches 1 run " + say("@s", PREFIX, {"text": "There is no build phase to skip right now.", "color": "red"}),
+       "execute unless score #phase lwd.data matches 1 run return fail",
+       "execute unless entity @s[tag=lwd.trial_p] run return fail",
+       "tag @s add lwd.ready",
+       say("@a[tag=lwd.trial_p]", PREFIX, {"selector": "@s"}, {"text": " is ready.", "color": "green"}),
+       "execute unless entity @a[tag=lwd.trial_p,tag=!lwd.ready] if score #cool lwd.data matches 61.. run scoreboard players set #cool lwd.data 60",
+       "execute unless entity @a[tag=lwd.trial_p,tag=!lwd.ready] run " + say("@a[tag=lwd.trial_p]", PREFIX, {"text": "Everyone is ready. The wave comes in 3 seconds!", "color": "red"}))
     fn("trial/tick",
        "# No offline or absentee sieges: the trial pauses when nobody is near and is called off after 30 s.",
        f"execute positioned {ax} {ay} {az} unless entity @a[tag=lwd.trial_p,distance=..64] run scoreboard players add #idle lwd.data 1",
@@ -765,10 +795,15 @@ def gen_campaign():
     fn("trial/between_waves",
        "execute if score #wave lwd.data matches 3.. run function lwdemo:trial/victory",
        "execute if score #wave lwd.data matches 3.. run return 0",
-       "execute if score #cool lwd.data matches 200 if score #wave lwd.data matches 1.. run " +
-       say("@a[tag=lwd.trial_p]", PREFIX, {"text": "Wave cleared! The next wave comes in 10 seconds.", "color": "green"}),
-       "execute if score #cool lwd.data matches 200 if score #wave lwd.data matches 1.. run bossbar set lwdemo:ward name {\"text\":\"Banner Ward - next wave in 10 s\",\"color\":\"gold\"}",
+       "execute if score #phase lwd.data matches 2 run " + say("@a[tag=lwd.trial_p]", PREFIX, {"text": "Wave cleared!", "color": "green"}),
+       "execute if score #phase lwd.data matches 2 run function lwdemo:trial/build_phase",
        "scoreboard players remove #cool lwd.data 1",
+       "scoreboard players operation #s lwd.tmp = #cool lwd.data",
+       "scoreboard players set #20 lwd.data 20",
+       "scoreboard players operation #r lwd.tmp = #cool lwd.data",
+       "scoreboard players operation #r lwd.tmp %= #20 lwd.data",
+       "scoreboard players operation #s lwd.tmp /= #20 lwd.data",
+       "execute if score #r lwd.tmp matches 0 run bossbar set lwdemo:ward name [{\"text\":\"Build phase - wave \",\"color\":\"aqua\"},{\"score\":{\"name\":\"#wave\",\"objective\":\"lwd.data\"},\"color\":\"aqua\"},{\"text\":\" cleared, next in \",\"color\":\"aqua\"},{\"score\":{\"name\":\"#s\",\"objective\":\"lwd.tmp\"},\"color\":\"white\"},{\"text\":\" s\",\"color\":\"aqua\"}]",
        "execute if score #cool lwd.data matches ..0 run function lwdemo:trial/next_wave")
     sp = {"w": (ax - 20, az), "e": (ax + 20, az), "n": (ax, az - 22)}
 
@@ -777,7 +812,8 @@ def gen_campaign():
         return f"function lwdemo:trial/spawn/{kind} {{x:{x},z:{z}}}"
     fn("trial/next_wave",
        "scoreboard players add #wave lwd.data 1",
-       "scoreboard players set #cool lwd.data 200",
+       "scoreboard players set #phase lwd.data 2",
+       "tag @a remove lwd.ready",
        "execute if score #wave lwd.data matches 1 run function lwdemo:trial/wave/1",
        "execute if score #wave lwd.data matches 2 run function lwdemo:trial/wave/2",
        "execute if score #wave lwd.data matches 3 run function lwdemo:trial/wave/3",
@@ -795,19 +831,24 @@ def gen_campaign():
     fn("trial/wave/1", *[spawn("zombie", w) for w in ("w", "w", "e", "e")])
     fn("trial/wave/2", *[spawn("zombie", w) for w in ("w", "e", "n", "n")], *[spawn("skeleton", w) for w in ("w", "e", "n")])
     fn("trial/wave/3", *[spawn("zombie", w) for w in ("w", "w", "e", "e", "n")], *[spawn("skeleton", w) for w in ("w", "e", "n")],
-       spawn("captain", "n"))
+       spawn("captain", "n"), *[spawn("phantom", w) for w in ("w", "e")])
     helmet = "{id:\"minecraft:leather_helmet\",count:1,components:{\"minecraft:dyed_color\":{rgb:6045741}}}"
     common = f"Tags:[\"lwd.siege\"],PersistenceRequired:1b,ArmorDropChances:[0f,0f,0f,0f],HandDropChances:[0f,0f]"
     fn("trial/spawn/zombie",
        f"$summon minecraft:zombie $(x) {ay} $(z) {{{common},ArmorItems:[{{}},{{}},{{}},{helmet}]}}")
     fn("trial/spawn/skeleton",
        f"$summon minecraft:skeleton $(x) {ay} $(z) {{{common},ArmorItems:[{{}},{{}},{{}},{helmet}],HandItems:[{{id:\"minecraft:bow\",count:1}},{{}}]}}")
+    fn("trial/spawn/phantom",
+       f"$summon minecraft:phantom $(x) {ay + 14} $(z) {{{common},Size:0,"
+       f"active_effects:[{{id:\"minecraft:fire_resistance\",amplifier:0b,duration:-1,show_particles:0b}}]}}")
     fn("trial/spawn/captain",
        f"$summon minecraft:vindicator $(x) {ay} $(z) {{{common},PatrolLeader:0b,CustomName:'{{\"text\":\"Warband Captain\",\"color\":\"red\"}}',"
        f"HandItems:[{{id:\"minecraft:iron_axe\",count:1}},{{}}],attributes:[{{id:\"minecraft:generic.max_health\",base:40d}}],Health:40f}}")
     fn("trial/end_common",
        "scoreboard players set #trial lwd.data 0",
        "scoreboard players set #wave lwd.data 0",
+       "scoreboard players set #phase lwd.data 0",
+       "tag @a remove lwd.ready",
        "execute as @e[tag=lwd.siege] at @s run tp @s ~ -200 ~",
        "kill @e[tag=lwd.siege]",
        "kill @e[tag=lwd.keeper]",
@@ -866,7 +907,7 @@ def gen_build():
     A("# Builds the Hall of Beginnings, the road, fields and the Threshold. Idempotent; called by lwdemo:setup.")
     A("kill @e[tag=lwd.deco]")
     # clear + shell
-    A(f"fill {x1 - 1} {Y} {z1 - 1} {x2 + 1} {top + 3} {z2 + 1} minecraft:air")
+    A(f"fill {x1 - 3} {Y} {z1 - 4} {x2 + 3} {top + 20} {z2 + 3} minecraft:air")
     A(f"fill {x1} {FLOOR} {z1} {x2} {top} {z2} minecraft:stone_bricks hollow")
     A(f"fill {x1 - 1} {FLOOR} {z1 - 1} {x2 + 1} {FLOOR} {z2 + 1} minecraft:stone_bricks")
     # wall pillars and base trim
@@ -878,7 +919,8 @@ def gen_build():
             A(f"fill {x} {FLOOR} {z} {x} {top} {z} minecraft:deepslate_bricks")
     A(f"fill {x1} {top} {z1} {x2} {top} {z2} minecraft:deepslate_tiles")
     A(f"fill {x1 + 1} {top} {z1 + 1} {x2 - 1} {top} {z2 - 1} minecraft:spruce_planks")
-    A(f"fill -2 {top} {z1 + 2} 2 {top} {z2 - 2} minecraft:glass")
+    for z in range(z1 + 3, z2 - 1, 5):
+        A(f"fill {x1 + 1} {top - 1} {z} {x2 - 1} {top - 1} {z} minecraft:stripped_dark_oak_log[axis=x]")
     # windows high on the long walls
     for z in range(z1 + 3, z2 - 1, 5):
         for x in (x1, x2):
@@ -934,7 +976,7 @@ def gen_build():
                 return f"{{id:\"minecraft:{v[0]}\",count:1,components:{{\"minecraft:dyed_color\":{{rgb:{v[1]}}}}}}}"
             return f"{{id:\"minecraft:{v}\",count:1}}"
         yaw = -90 if west else 90
-        L2.append(f"summon minecraft:armor_stand {px_}.5 {Y + 1} {z}.5 {{Tags:[\"lwd.deco\"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,"
+        L2.append(f"summon minecraft:armor_stand {px_}.5 {Y + 1} {z}.5 {{Tags:[\"lwd.deco\",\"lwd.shrine\"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,"
                   f"NoBasePlate:1b,DisabledSlots:4144959,Rotation:[{yaw}f,0f],"
                   f"CustomName:{snbt_str({'text': name, 'color': color, 'bold': True})},CustomNameVisible:1b,"
                   f"ArmorItems:[{it(None)},{it(None)},{it(d.get('chest'))},{it(d.get('head'))}],"
@@ -1009,7 +1051,94 @@ def gen_build():
     A(f"setblock {ax + 4} {Y + 9} {az - 8} minecraft:lantern")
     L2.append(text_display(ax + 0.5, Y + 10, az - 7.5, {"text": "The Threshold", "color": "gold", "bold": True}, 2.5))
     L2.append(text_display(ax + 0.5, Y + 3.5, az + 0.5, {"text": "Plant the Banner here", "color": "yellow"}, 1.2))
-    fn("map/world", *L, *L2, "scoreboard players set #built lwd.data 1")
+    P = []  # polish pass: exterior, interior details, landscape, Threshold pads and lanes
+    B = P.append
+    # -- exterior: buttresses on the long walls
+    for z in range(z1 + 5, z2, 5):
+        for x, xo, f in ((x1, x1 - 1, "west"), (x2, x2 + 1, "east")):
+            xo2 = xo - 1 if f == "west" else xo + 1
+            B(f"fill {xo} {Y} {z} {xo} {Y + 8} {z} minecraft:stone_bricks")
+            B(f"fill {xo2} {Y} {z} {xo2} {Y + 4} {z} minecraft:stone_bricks")
+            B(f"setblock {xo2} {Y + 5} {z} minecraft:stone_brick_stairs[facing={'east' if f == 'west' else 'west'}]")
+            B(f"setblock {xo} {Y + 9} {z} minecraft:stone_brick_stairs[facing={'east' if f == 'west' else 'west'}]")
+    # -- pitched roof (deepslate tile stairs) with gable ends and rose windows
+    for k in range(0, 18):
+        xw, xe, y = x1 - 2 + k, x2 + 2 - k, top + 1 + k
+        if xw >= xe:
+            break
+        B(f"fill {xw} {y} {z1 - 2} {xw} {y} {z2 + 2} minecraft:deepslate_tile_stairs[facing=east]")
+        B(f"fill {xe} {y} {z1 - 2} {xe} {y} {z2 + 2} minecraft:deepslate_tile_stairs[facing=west]")
+        if xe - xw >= 2:
+            for gz in (z1, z2):
+                B(f"fill {xw + 1} {y} {gz} {xe - 1} {y} {gz} minecraft:stone_bricks")
+    B(f"fill 0 {top + 18} {z1 - 2} 0 {top + 18} {z2 + 2} minecraft:deepslate_tile_slab")
+    for gz in (z1, z2):
+        B(f"fill -2 {top + 4} {gz} 2 {top + 8} {gz} minecraft:orange_stained_glass_pane")
+        B(f"fill -1 {top + 3} {gz} 1 {top + 9} {gz} minecraft:orange_stained_glass_pane")
+        B(f"setblock 0 {top + 6} {gz} minecraft:yellow_stained_glass_pane")
+    # -- corner towers with crenellations and a lantern
+    for cx in (x1, x2):
+        for cz in (z1, z2):
+            B(f"fill {cx - 1} {FLOOR} {cz - 1} {cx + 1} {top + 5} {cz + 1} minecraft:deepslate_bricks")
+            for dx, dz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+                B(f"setblock {cx + dx} {top + 6} {cz + dz} minecraft:deepslate_brick_wall")
+            B(f"setblock {cx} {top + 6} {cz} minecraft:lantern")
+            for h in (4, 8):
+                B(f"setblock {cx + (1 if cx > 0 else -1)} {Y + h} {cz} minecraft:soul_lantern")
+    # -- north portico over the exit
+    for px_ in (-4, 4):
+        B(f"fill {px_} {Y} {z1 - 3} {px_} {Y + 5} {z1 - 3} minecraft:polished_deepslate_wall")
+        B(f"setblock {px_} {Y + 6} {z1 - 3} minecraft:chiseled_deepslate")
+    B(f"fill -4 {Y + 6} {z1 - 3} 4 {Y + 6} {z1 - 1} minecraft:deepslate_tile_slab[type=bottom]")
+    B(f"fill -4 {Y + 6} {z1 - 3} 4 {Y + 6} {z1 - 3} minecraft:chiseled_deepslate")
+    for bx_ in (-3, 3):
+        B(f"setblock {bx_} {Y + 3} {z1 - 1} minecraft:red_wall_banner[facing=north]")
+    B(f"setblock -5 {Y} {z1 - 6} minecraft:spruce_fence")
+    B(f"setblock -5 {Y + 1} {z1 - 6} minecraft:spruce_fence")
+    B(f"setblock -5 {Y + 2} {z1 - 6} minecraft:spruce_planks")
+    B(sign(-5, Y + 2, z1 - 7, "north", ["", {"text": "The Threshold", "color": "black", "bold": True}, "straight ahead", "\u2191 north \u2191"], None, "spruce"))
+    L2.append(text_display(0.5, Y + 8, z1 - 2.5, {"text": "Hall of Beginnings", "color": "gold", "bold": True}, 2.2))
+    # -- interior: shrine carpets, benches, library wall, potted plants
+    for i, c in enumerate(CLASSES):
+        z = zs[i % 6]
+        west = i < 6
+        cx = (x1 + 4, x1 + 5) if west else (x2 - 5, x2 - 4)
+        B(f"fill {cx[0]} {Y} {z - 1} {cx[1]} {Y} {z + 1} minecraft:{c[3]}_carpet")
+    for z in (14, 16, 18):
+        for xa, xb in ((-9, -4), (4, 9)):
+            B(f"fill {xa} {Y} {z} {xb} {Y} {z} minecraft:spruce_stairs[facing=south]")
+    for xa, xb in ((x1 + 1, -6), (6, x2 - 1)):
+        B(f"fill {xa} {Y} {z2 - 1} {xb} {Y + 2} {z2 - 1} minecraft:bookshelf")
+        B(f"fill {xa} {Y + 3} {z2 - 1} {xb} {Y + 3} {z2 - 1} minecraft:spruce_slab[type=bottom]")
+    for x in (-5, 5):
+        B(f"setblock {x} {Y} {z2 - 1} minecraft:lectern[facing=north]")
+    for x, z in ((-5, -5), (5, -5), (-5, 5), (5, 5)):
+        B(f"setblock {x} {Y} {z} minecraft:potted_flowering_azalea_bush")
+    # -- landscape: hedges and flowers by the hall, a creek with a bridge on the road
+    for x, z in ((-24, -20), (-24, 0), (-24, 20), (24, -20), (24, 0), (24, 20), (-10, 36), (10, 36), (-28, -32), (28, -32)):
+        B(f"place feature minecraft:flower_default {x} {Y} {z}")
+    for x in (x1 - 4, x2 + 4):
+        B(f"fill {x} {Y} {z1 + 2} {x} {Y} {z2 - 2} minecraft:oak_leaves[persistent=true]")
+    B(f"fill -45 {FLOOR - 1} -86 45 {FLOOR} -84 minecraft:water")
+    B(f"fill -2 {FLOOR} -87 2 {FLOOR} -83 minecraft:stone_bricks")
+    B(f"fill -2 {Y} -87 -2 {Y} -83 minecraft:stone_brick_wall")
+    B(f"fill 2 {Y} -87 2 {Y} -83 minecraft:stone_brick_wall")
+    B(f"fill -1 {FLOOR} -87 1 {FLOOR} -83 minecraft:polished_andesite")
+    # -- Threshold: siege lanes and tower pads (contract with the towers pack: marker tag lwd.pad + lwd.pad.<n>,
+    #    3x3 footprint, 6 blocks of clear air above, inside the permanently forceloaded area)
+    for (xa, za, xb, zb) in ((ax - 20, az - 1, ax - 6, az + 1), (ax + 6, az - 1, ax + 20, az + 1), (ax - 1, az - 22, ax + 1, az - 6)):
+        B(f"fill {xa} {FLOOR} {za} {xb} {FLOOR} {zb} minecraft:coarse_dirt")
+        B(f"fill {xa} {Y} {za} {xb} {Y + 6} {zb} minecraft:air")
+    for n, (px_, pz_) in enumerate(PADS, 1):
+        B(f"fill {px_ - 1} {Y} {pz_ - 1} {px_ + 1} {Y + 6} {pz_ + 1} minecraft:air")
+        B(f"fill {px_ - 1} {FLOOR} {pz_ - 1} {px_ + 1} {FLOOR} {pz_ + 1} minecraft:polished_andesite")
+        B(f"setblock {px_} {FLOOR} {pz_} minecraft:chiseled_stone_bricks")
+        for cx_, cz_ in ((-2, -2), (2, -2), (-2, 2), (2, 2)):
+            B(f"setblock {px_ + cx_} {FLOOR} {pz_ + cz_} minecraft:polished_blackstone_bricks")
+        L2.append(f"summon minecraft:marker {px_}.5 {Y} {pz_}.5 {{Tags:[\"lwd.deco\",\"lwd.pad\",\"lwd.pad.{n}\"]}}")
+        L2.append(text_display(px_ + 0.5, Y + 0.6, pz_ + 0.5, {"text": f"Tower Pad {n}", "color": "aqua"}, 0.8))
+    B(sign(ax, ay, az - 1, "north", [{"text": "Ready!", "color": "dark_green", "bold": True}, "Skip the rest of", "the build phase", ""], "/trigger lwd.trial set 2", "dark_oak", True))
+    fn("map/world", *L, *P, *L2, "scoreboard players set #built lwd.data 1")
 
 
 def gen_setup_admin():
@@ -1024,8 +1153,22 @@ def gen_setup_admin():
        "difficulty normal",
        "forceload add -48 -144 47 47",
        f"setworldspawn {SPAWN[0]} {SPAWN[1]} {SPAWN[2]} 180",
-       "schedule function lwdemo:setup_2 40t replace",
-       "say [lwdemo] setup: chunks loading, building in 2 seconds")
+       "scoreboard players set #tries lwd.tmp 0",
+       "schedule function lwdemo:setup_wait 20t replace",
+       "say [lwdemo] setup: waiting for the build area to load")
+    # Wait until every chunk of the build area is loaded (a modded server can take many seconds to
+    # generate 72 fresh chunks). Building into unloaded chunks silently drops blocks and entities.
+    checks = [f"execute unless loaded {x} {Y} {z} run scoreboard players add #unloaded lwd.tmp 1"
+              for x in range(-48, 48, 16) for z in range(-144, 48, 16)]
+    fn("setup_wait",
+       "scoreboard players set #unloaded lwd.tmp 0",
+       *checks,
+       "scoreboard players add #tries lwd.tmp 1",
+       "execute if score #unloaded lwd.tmp matches 0 run function lwdemo:setup_2",
+       "execute if score #unloaded lwd.tmp matches 0 run return 0",
+       "execute if score #tries lwd.tmp matches 120.. run say [lwdemo] SETUP FAILED: build area still not loaded after 120 s",
+       "execute if score #tries lwd.tmp matches 120.. run return fail",
+       "schedule function lwdemo:setup_wait 20t replace")
     fn("setup_2",
        "scoreboard players set #built lwd.data 0",
        "function lwdemo:map/world",
@@ -1080,6 +1223,9 @@ def gen_setup_admin():
         (f"block -20 {Y} -45 minecraft:wheat[age=7]", "wheat field"),
         ("entity @e[type=minecraft:armor_stand,tag=lwd.deco]", "class display stands"),
         ("entity @e[type=minecraft:text_display,tag=lwd.deco]", "floating labels"),
+        ("entity @e[type=minecraft:marker,tag=lwd.pad.6]", "tower pad 6 marker"),
+        (f"block {PADS[0][0]} {Y + 5} {PADS[0][1]} minecraft:air", "tower pad 1 headroom clear"),
+        (f"block 0 {HALL['top'] + 18} 0 minecraft:deepslate_tile_slab", "roof ridge"),
         ("score #version lwd.data matches 1..", "data version record"),
         ("score #built lwd.data matches 1", "built flag"),
     ]
@@ -1092,6 +1238,12 @@ def gen_setup_admin():
     lines.append("execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 class stands")
     lines.append("execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL expected 12 class stands")
     lines.append("execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1")
+    for what, path in [("main-hand item", "HandItems[0].id"), ("chest armour", "ArmorItems[2].id")]:
+        lines.append("scoreboard players set #n lwd.tmp 0")
+        lines.append(f"execute as @e[type=minecraft:armor_stand,tag=lwd.shrine] if data entity @s {path} run scoreboard players add #n lwd.tmp 1")
+        lines.append(f"execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 shrine stands show {what}")
+        lines.append(f"execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL shrine stands missing {what}")
+        lines.append("execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1")
     lines.append("execute if score #fail lwd.tmp matches 0 run say [lwdemo-selftest] ALL PASS")
     lines.append("execute unless score #fail lwd.tmp matches 0 run say [lwdemo-selftest] SOME FAILED")
     fn("test/selftest", *lines)

@@ -32,6 +32,15 @@ execute unless entity @e[type=minecraft:armor_stand,tag=lwd.deco] run scoreboard
 execute if entity @e[type=minecraft:text_display,tag=lwd.deco] run say [lwdemo-selftest] PASS floating labels
 execute unless entity @e[type=minecraft:text_display,tag=lwd.deco] run say [lwdemo-selftest] FAIL floating labels
 execute unless entity @e[type=minecraft:text_display,tag=lwd.deco] run scoreboard players add #fail lwd.tmp 1
+execute if entity @e[type=minecraft:marker,tag=lwd.pad.6] run say [lwdemo-selftest] PASS tower pad 6 marker
+execute unless entity @e[type=minecraft:marker,tag=lwd.pad.6] run say [lwdemo-selftest] FAIL tower pad 6 marker
+execute unless entity @e[type=minecraft:marker,tag=lwd.pad.6] run scoreboard players add #fail lwd.tmp 1
+execute if block -10 70 -114 minecraft:air run say [lwdemo-selftest] PASS tower pad 1 headroom clear
+execute unless block -10 70 -114 minecraft:air run say [lwdemo-selftest] FAIL tower pad 1 headroom clear
+execute unless block -10 70 -114 minecraft:air run scoreboard players add #fail lwd.tmp 1
+execute if block 0 95 0 minecraft:deepslate_tile_slab run say [lwdemo-selftest] PASS roof ridge
+execute unless block 0 95 0 minecraft:deepslate_tile_slab run say [lwdemo-selftest] FAIL roof ridge
+execute unless block 0 95 0 minecraft:deepslate_tile_slab run scoreboard players add #fail lwd.tmp 1
 execute if score #version lwd.data matches 1.. run say [lwdemo-selftest] PASS data version record
 execute unless score #version lwd.data matches 1.. run say [lwdemo-selftest] FAIL data version record
 execute unless score #version lwd.data matches 1.. run scoreboard players add #fail lwd.tmp 1
@@ -41,6 +50,16 @@ execute unless score #built lwd.data matches 1 run scoreboard players add #fail 
 execute store result score #n lwd.tmp if entity @e[type=minecraft:armor_stand,tag=lwd.deco]
 execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 class stands
 execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL expected 12 class stands
+execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1
+scoreboard players set #n lwd.tmp 0
+execute as @e[type=minecraft:armor_stand,tag=lwd.shrine] if data entity @s HandItems[0].id run scoreboard players add #n lwd.tmp 1
+execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 shrine stands show main-hand item
+execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL shrine stands missing main-hand item
+execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1
+scoreboard players set #n lwd.tmp 0
+execute as @e[type=minecraft:armor_stand,tag=lwd.shrine] if data entity @s ArmorItems[2].id run scoreboard players add #n lwd.tmp 1
+execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 shrine stands show chest armour
+execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL shrine stands missing chest armour
 execute unless score #n lwd.tmp matches 12 run scoreboard players add #fail lwd.tmp 1
 execute if score #fail lwd.tmp matches 0 run say [lwdemo-selftest] ALL PASS
 execute unless score #fail lwd.tmp matches 0 run say [lwdemo-selftest] SOME FAILED

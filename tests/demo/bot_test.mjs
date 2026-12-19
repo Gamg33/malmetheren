@@ -196,15 +196,25 @@ async function main() {
   alice2.chatLog.length = 0;
   check(await clickSign(alice2, 0, 65, -109) && await saw(alice2, /Trial of the Banner begins/), 'trial sign starts the trial');
   check(await testCmd('execute if entity @e[tag=lwd.keeper]'), 'Banner Keeper is present');
-  let lastWave = 0;
-  for (let i = 0; i < 90; i++) {
+  check(await score('#phase', 'lwd.data') === 1, 'trial opens with a build phase');
+  check(await testCmd('execute if entity @e[type=minecraft:marker,tag=lwd.pad]'), 'tower pads are marked for the towers pack');
+  alice2.chat('/trigger lwd.trial set 2'); await sleep(600);
+  check(await score('#phase', 'lwd.data') === 1 && (await score('#cool', 'lwd.data')) > 100, 'one player ready does not skip the build phase');
+  bob.chat('/trigger lwd.trial set 2'); await sleep(600);
+  check((await score('#cool', 'lwd.data')) <= 60, 'all players ready skips the build phase to 3 s');
+  let lastWave = 0, sawPhantom = false;
+  for (let i = 0; i < 120; i++) {
     const w = await score('#wave', 'lwd.data');
     if (w !== null && w > lastWave) lastWave = w;
     const t = await score('#trial', 'lwd.data');
     if (t === 0) break;
-    cmd('kill @e[tag=lwd.siege]');
+    if (!sawPhantom && await testCmd('execute if entity @e[type=minecraft:phantom,tag=lwd.siege]')) sawPhantom = true;
+    const ph = await score('#phase', 'lwd.data');
+    if (ph === 1) { alice2.chat('/trigger lwd.trial set 2'); bob.chat('/trigger lwd.trial set 2'); }
+    if (!(lastWave === 3 && !sawPhantom)) cmd('kill @e[tag=lwd.siege]');
     await sleep(1000);
   }
+  check(sawPhantom, 'wave 3 includes phantoms for anti-air towers');
   check(lastWave === 3, 'three waves were spawned', `last wave ${lastWave}`);
   check(await score('Alice', 'lwd.q7') === 1 && await score('Bob', 'lwd.q7') === 1, 'Hold the Line completed for both');
   check(await score('Alice', 'lwd.crate_ok') === 1, 'Alice has a reward crate to claim');

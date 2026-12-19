@@ -1,6 +1,6 @@
 # Builds the Hall of Beginnings, the road, fields and the Threshold. Idempotent; called by lwdemo:setup.
 kill @e[tag=lwd.deco]
-fill -17 65 -31 17 80 31 minecraft:air
+fill -19 65 -34 19 97 33 minecraft:air
 fill -16 64 -30 16 77 30 minecraft:stone_bricks hollow
 fill -17 64 -31 17 64 31 minecraft:stone_bricks
 fill -16 64 -30 -16 77 -30 minecraft:deepslate_bricks
@@ -49,7 +49,18 @@ fill 16 64 -30 16 77 -30 minecraft:deepslate_bricks
 fill 16 64 30 16 77 30 minecraft:deepslate_bricks
 fill -16 77 -30 16 77 30 minecraft:deepslate_tiles
 fill -15 77 -29 15 77 29 minecraft:spruce_planks
-fill -2 77 -28 2 77 28 minecraft:glass
+fill -15 76 -27 15 76 -27 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 -22 15 76 -22 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 -17 15 76 -17 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 -12 15 76 -12 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 -7 15 76 -7 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 -2 15 76 -2 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 3 15 76 3 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 8 15 76 8 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 13 15 76 13 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 18 15 76 18 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 23 15 76 23 minecraft:stripped_dark_oak_log[axis=x]
+fill -15 76 28 15 76 28 minecraft:stripped_dark_oak_log[axis=x]
 fill -16 71 -27 -16 73 -26 minecraft:glass_pane
 fill 16 71 -27 16 73 -26 minecraft:glass_pane
 fill -16 71 -22 -16 73 -21 minecraft:glass_pane
@@ -284,19 +295,324 @@ fill 4 65 -118 4 72 -118 minecraft:stone_bricks
 fill -5 73 -118 5 73 -118 minecraft:chiseled_stone_bricks
 setblock -4 74 -118 minecraft:lantern
 setblock 4 74 -118 minecraft:lantern
+fill -17 65 -25 -17 73 -25 minecraft:stone_bricks
+fill -18 65 -25 -18 69 -25 minecraft:stone_bricks
+setblock -18 70 -25 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 -25 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 -25 17 73 -25 minecraft:stone_bricks
+fill 18 65 -25 18 69 -25 minecraft:stone_bricks
+setblock 18 70 -25 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 -25 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 -20 -17 73 -20 minecraft:stone_bricks
+fill -18 65 -20 -18 69 -20 minecraft:stone_bricks
+setblock -18 70 -20 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 -20 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 -20 17 73 -20 minecraft:stone_bricks
+fill 18 65 -20 18 69 -20 minecraft:stone_bricks
+setblock 18 70 -20 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 -20 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 -15 -17 73 -15 minecraft:stone_bricks
+fill -18 65 -15 -18 69 -15 minecraft:stone_bricks
+setblock -18 70 -15 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 -15 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 -15 17 73 -15 minecraft:stone_bricks
+fill 18 65 -15 18 69 -15 minecraft:stone_bricks
+setblock 18 70 -15 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 -15 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 -10 -17 73 -10 minecraft:stone_bricks
+fill -18 65 -10 -18 69 -10 minecraft:stone_bricks
+setblock -18 70 -10 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 -10 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 -10 17 73 -10 minecraft:stone_bricks
+fill 18 65 -10 18 69 -10 minecraft:stone_bricks
+setblock 18 70 -10 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 -10 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 -5 -17 73 -5 minecraft:stone_bricks
+fill -18 65 -5 -18 69 -5 minecraft:stone_bricks
+setblock -18 70 -5 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 -5 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 -5 17 73 -5 minecraft:stone_bricks
+fill 18 65 -5 18 69 -5 minecraft:stone_bricks
+setblock 18 70 -5 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 -5 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 0 -17 73 0 minecraft:stone_bricks
+fill -18 65 0 -18 69 0 minecraft:stone_bricks
+setblock -18 70 0 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 0 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 0 17 73 0 minecraft:stone_bricks
+fill 18 65 0 18 69 0 minecraft:stone_bricks
+setblock 18 70 0 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 0 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 5 -17 73 5 minecraft:stone_bricks
+fill -18 65 5 -18 69 5 minecraft:stone_bricks
+setblock -18 70 5 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 5 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 5 17 73 5 minecraft:stone_bricks
+fill 18 65 5 18 69 5 minecraft:stone_bricks
+setblock 18 70 5 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 5 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 10 -17 73 10 minecraft:stone_bricks
+fill -18 65 10 -18 69 10 minecraft:stone_bricks
+setblock -18 70 10 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 10 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 10 17 73 10 minecraft:stone_bricks
+fill 18 65 10 18 69 10 minecraft:stone_bricks
+setblock 18 70 10 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 10 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 15 -17 73 15 minecraft:stone_bricks
+fill -18 65 15 -18 69 15 minecraft:stone_bricks
+setblock -18 70 15 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 15 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 15 17 73 15 minecraft:stone_bricks
+fill 18 65 15 18 69 15 minecraft:stone_bricks
+setblock 18 70 15 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 15 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 20 -17 73 20 minecraft:stone_bricks
+fill -18 65 20 -18 69 20 minecraft:stone_bricks
+setblock -18 70 20 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 20 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 20 17 73 20 minecraft:stone_bricks
+fill 18 65 20 18 69 20 minecraft:stone_bricks
+setblock 18 70 20 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 20 minecraft:stone_brick_stairs[facing=west]
+fill -17 65 25 -17 73 25 minecraft:stone_bricks
+fill -18 65 25 -18 69 25 minecraft:stone_bricks
+setblock -18 70 25 minecraft:stone_brick_stairs[facing=east]
+setblock -17 74 25 minecraft:stone_brick_stairs[facing=east]
+fill 17 65 25 17 73 25 minecraft:stone_bricks
+fill 18 65 25 18 69 25 minecraft:stone_bricks
+setblock 18 70 25 minecraft:stone_brick_stairs[facing=west]
+setblock 17 74 25 minecraft:stone_brick_stairs[facing=west]
+fill -18 78 -32 -18 78 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 18 78 -32 18 78 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -17 78 -30 17 78 -30 minecraft:stone_bricks
+fill -17 78 30 17 78 30 minecraft:stone_bricks
+fill -17 79 -32 -17 79 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 17 79 -32 17 79 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -16 79 -30 16 79 -30 minecraft:stone_bricks
+fill -16 79 30 16 79 30 minecraft:stone_bricks
+fill -16 80 -32 -16 80 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 16 80 -32 16 80 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -15 80 -30 15 80 -30 minecraft:stone_bricks
+fill -15 80 30 15 80 30 minecraft:stone_bricks
+fill -15 81 -32 -15 81 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 15 81 -32 15 81 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -14 81 -30 14 81 -30 minecraft:stone_bricks
+fill -14 81 30 14 81 30 minecraft:stone_bricks
+fill -14 82 -32 -14 82 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 14 82 -32 14 82 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -13 82 -30 13 82 -30 minecraft:stone_bricks
+fill -13 82 30 13 82 30 minecraft:stone_bricks
+fill -13 83 -32 -13 83 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 13 83 -32 13 83 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -12 83 -30 12 83 -30 minecraft:stone_bricks
+fill -12 83 30 12 83 30 minecraft:stone_bricks
+fill -12 84 -32 -12 84 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 12 84 -32 12 84 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -11 84 -30 11 84 -30 minecraft:stone_bricks
+fill -11 84 30 11 84 30 minecraft:stone_bricks
+fill -11 85 -32 -11 85 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 11 85 -32 11 85 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -10 85 -30 10 85 -30 minecraft:stone_bricks
+fill -10 85 30 10 85 30 minecraft:stone_bricks
+fill -10 86 -32 -10 86 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 10 86 -32 10 86 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -9 86 -30 9 86 -30 minecraft:stone_bricks
+fill -9 86 30 9 86 30 minecraft:stone_bricks
+fill -9 87 -32 -9 87 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 9 87 -32 9 87 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -8 87 -30 8 87 -30 minecraft:stone_bricks
+fill -8 87 30 8 87 30 minecraft:stone_bricks
+fill -8 88 -32 -8 88 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 8 88 -32 8 88 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -7 88 -30 7 88 -30 minecraft:stone_bricks
+fill -7 88 30 7 88 30 minecraft:stone_bricks
+fill -7 89 -32 -7 89 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 7 89 -32 7 89 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -6 89 -30 6 89 -30 minecraft:stone_bricks
+fill -6 89 30 6 89 30 minecraft:stone_bricks
+fill -6 90 -32 -6 90 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 6 90 -32 6 90 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -5 90 -30 5 90 -30 minecraft:stone_bricks
+fill -5 90 30 5 90 30 minecraft:stone_bricks
+fill -5 91 -32 -5 91 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 5 91 -32 5 91 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -4 91 -30 4 91 -30 minecraft:stone_bricks
+fill -4 91 30 4 91 30 minecraft:stone_bricks
+fill -4 92 -32 -4 92 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 4 92 -32 4 92 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -3 92 -30 3 92 -30 minecraft:stone_bricks
+fill -3 92 30 3 92 30 minecraft:stone_bricks
+fill -3 93 -32 -3 93 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 3 93 -32 3 93 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -2 93 -30 2 93 -30 minecraft:stone_bricks
+fill -2 93 30 2 93 30 minecraft:stone_bricks
+fill -2 94 -32 -2 94 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 2 94 -32 2 94 32 minecraft:deepslate_tile_stairs[facing=west]
+fill -1 94 -30 1 94 -30 minecraft:stone_bricks
+fill -1 94 30 1 94 30 minecraft:stone_bricks
+fill -1 95 -32 -1 95 32 minecraft:deepslate_tile_stairs[facing=east]
+fill 1 95 -32 1 95 32 minecraft:deepslate_tile_stairs[facing=west]
+fill 0 95 -30 0 95 -30 minecraft:stone_bricks
+fill 0 95 30 0 95 30 minecraft:stone_bricks
+fill 0 95 -32 0 95 32 minecraft:deepslate_tile_slab
+fill -2 81 -30 2 85 -30 minecraft:orange_stained_glass_pane
+fill -1 80 -30 1 86 -30 minecraft:orange_stained_glass_pane
+setblock 0 83 -30 minecraft:yellow_stained_glass_pane
+fill -2 81 30 2 85 30 minecraft:orange_stained_glass_pane
+fill -1 80 30 1 86 30 minecraft:orange_stained_glass_pane
+setblock 0 83 30 minecraft:yellow_stained_glass_pane
+fill -17 64 -31 -15 82 -29 minecraft:deepslate_bricks
+setblock -17 83 -31 minecraft:deepslate_brick_wall
+setblock -15 83 -31 minecraft:deepslate_brick_wall
+setblock -17 83 -29 minecraft:deepslate_brick_wall
+setblock -15 83 -29 minecraft:deepslate_brick_wall
+setblock -16 83 -30 minecraft:lantern
+setblock -17 69 -30 minecraft:soul_lantern
+setblock -17 73 -30 minecraft:soul_lantern
+fill -17 64 29 -15 82 31 minecraft:deepslate_bricks
+setblock -17 83 29 minecraft:deepslate_brick_wall
+setblock -15 83 29 minecraft:deepslate_brick_wall
+setblock -17 83 31 minecraft:deepslate_brick_wall
+setblock -15 83 31 minecraft:deepslate_brick_wall
+setblock -16 83 30 minecraft:lantern
+setblock -17 69 30 minecraft:soul_lantern
+setblock -17 73 30 minecraft:soul_lantern
+fill 15 64 -31 17 82 -29 minecraft:deepslate_bricks
+setblock 15 83 -31 minecraft:deepslate_brick_wall
+setblock 17 83 -31 minecraft:deepslate_brick_wall
+setblock 15 83 -29 minecraft:deepslate_brick_wall
+setblock 17 83 -29 minecraft:deepslate_brick_wall
+setblock 16 83 -30 minecraft:lantern
+setblock 17 69 -30 minecraft:soul_lantern
+setblock 17 73 -30 minecraft:soul_lantern
+fill 15 64 29 17 82 31 minecraft:deepslate_bricks
+setblock 15 83 29 minecraft:deepslate_brick_wall
+setblock 17 83 29 minecraft:deepslate_brick_wall
+setblock 15 83 31 minecraft:deepslate_brick_wall
+setblock 17 83 31 minecraft:deepslate_brick_wall
+setblock 16 83 30 minecraft:lantern
+setblock 17 69 30 minecraft:soul_lantern
+setblock 17 73 30 minecraft:soul_lantern
+fill -4 65 -33 -4 70 -33 minecraft:polished_deepslate_wall
+setblock -4 71 -33 minecraft:chiseled_deepslate
+fill 4 65 -33 4 70 -33 minecraft:polished_deepslate_wall
+setblock 4 71 -33 minecraft:chiseled_deepslate
+fill -4 71 -33 4 71 -31 minecraft:deepslate_tile_slab[type=bottom]
+fill -4 71 -33 4 71 -33 minecraft:chiseled_deepslate
+setblock -3 68 -31 minecraft:red_wall_banner[facing=north]
+setblock 3 68 -31 minecraft:red_wall_banner[facing=north]
+setblock -5 65 -36 minecraft:spruce_fence
+setblock -5 66 -36 minecraft:spruce_fence
+setblock -5 67 -36 minecraft:spruce_planks
+setblock -5 67 -37 minecraft:spruce_wall_sign[facing=north]{is_waxed:1b,front_text:{messages:['{"text":""}','{"text":"The Threshold","color":"black","bold":true}','{"text":"straight ahead"}','{"text":"↑ north ↑"}']}} replace
+fill -12 65 -13 -11 65 -11 minecraft:red_carpet
+fill -12 65 -8 -11 65 -6 minecraft:blue_carpet
+fill -12 65 -3 -11 65 -1 minecraft:white_carpet
+fill -12 65 2 -11 65 4 minecraft:gray_carpet
+fill -12 65 7 -11 65 9 minecraft:orange_carpet
+fill -12 65 12 -11 65 14 minecraft:magenta_carpet
+fill 11 65 -13 12 65 -11 minecraft:green_carpet
+fill 11 65 -8 12 65 -6 minecraft:brown_carpet
+fill 11 65 -3 12 65 -1 minecraft:yellow_carpet
+fill 11 65 2 12 65 4 minecraft:lime_carpet
+fill 11 65 7 12 65 9 minecraft:purple_carpet
+fill 11 65 12 12 65 14 minecraft:black_carpet
+fill -9 65 14 -4 65 14 minecraft:spruce_stairs[facing=south]
+fill 4 65 14 9 65 14 minecraft:spruce_stairs[facing=south]
+fill -9 65 16 -4 65 16 minecraft:spruce_stairs[facing=south]
+fill 4 65 16 9 65 16 minecraft:spruce_stairs[facing=south]
+fill -9 65 18 -4 65 18 minecraft:spruce_stairs[facing=south]
+fill 4 65 18 9 65 18 minecraft:spruce_stairs[facing=south]
+fill -15 65 29 -6 67 29 minecraft:bookshelf
+fill -15 68 29 -6 68 29 minecraft:spruce_slab[type=bottom]
+fill 6 65 29 15 67 29 minecraft:bookshelf
+fill 6 68 29 15 68 29 minecraft:spruce_slab[type=bottom]
+setblock -5 65 29 minecraft:lectern[facing=north]
+setblock 5 65 29 minecraft:lectern[facing=north]
+setblock -5 65 -5 minecraft:potted_flowering_azalea_bush
+setblock 5 65 -5 minecraft:potted_flowering_azalea_bush
+setblock -5 65 5 minecraft:potted_flowering_azalea_bush
+setblock 5 65 5 minecraft:potted_flowering_azalea_bush
+place feature minecraft:flower_default -24 65 -20
+place feature minecraft:flower_default -24 65 0
+place feature minecraft:flower_default -24 65 20
+place feature minecraft:flower_default 24 65 -20
+place feature minecraft:flower_default 24 65 0
+place feature minecraft:flower_default 24 65 20
+place feature minecraft:flower_default -10 65 36
+place feature minecraft:flower_default 10 65 36
+place feature minecraft:flower_default -28 65 -32
+place feature minecraft:flower_default 28 65 -32
+fill -20 65 -28 -20 65 28 minecraft:oak_leaves[persistent=true]
+fill 20 65 -28 20 65 28 minecraft:oak_leaves[persistent=true]
+fill -45 63 -86 45 64 -84 minecraft:water
+fill -2 64 -87 2 64 -83 minecraft:stone_bricks
+fill -2 65 -87 -2 65 -83 minecraft:stone_brick_wall
+fill 2 65 -87 2 65 -83 minecraft:stone_brick_wall
+fill -1 64 -87 1 64 -83 minecraft:polished_andesite
+fill -20 64 -111 -6 64 -109 minecraft:coarse_dirt
+fill -20 65 -111 -6 71 -109 minecraft:air
+fill 6 64 -111 20 64 -109 minecraft:coarse_dirt
+fill 6 65 -111 20 71 -109 minecraft:air
+fill -1 64 -132 1 64 -116 minecraft:coarse_dirt
+fill -1 65 -132 1 71 -116 minecraft:air
+fill -11 65 -115 -9 71 -113 minecraft:air
+fill -11 64 -115 -9 64 -113 minecraft:polished_andesite
+setblock -10 64 -114 minecraft:chiseled_stone_bricks
+setblock -12 64 -116 minecraft:polished_blackstone_bricks
+setblock -8 64 -116 minecraft:polished_blackstone_bricks
+setblock -12 64 -112 minecraft:polished_blackstone_bricks
+setblock -8 64 -112 minecraft:polished_blackstone_bricks
+fill -11 65 -107 -9 71 -105 minecraft:air
+fill -11 64 -107 -9 64 -105 minecraft:polished_andesite
+setblock -10 64 -106 minecraft:chiseled_stone_bricks
+setblock -12 64 -108 minecraft:polished_blackstone_bricks
+setblock -8 64 -108 minecraft:polished_blackstone_bricks
+setblock -12 64 -104 minecraft:polished_blackstone_bricks
+setblock -8 64 -104 minecraft:polished_blackstone_bricks
+fill 9 65 -115 11 71 -113 minecraft:air
+fill 9 64 -115 11 64 -113 minecraft:polished_andesite
+setblock 10 64 -114 minecraft:chiseled_stone_bricks
+setblock 8 64 -116 minecraft:polished_blackstone_bricks
+setblock 12 64 -116 minecraft:polished_blackstone_bricks
+setblock 8 64 -112 minecraft:polished_blackstone_bricks
+setblock 12 64 -112 minecraft:polished_blackstone_bricks
+fill 9 65 -107 11 71 -105 minecraft:air
+fill 9 64 -107 11 64 -105 minecraft:polished_andesite
+setblock 10 64 -106 minecraft:chiseled_stone_bricks
+setblock 8 64 -108 minecraft:polished_blackstone_bricks
+setblock 12 64 -108 minecraft:polished_blackstone_bricks
+setblock 8 64 -104 minecraft:polished_blackstone_bricks
+setblock 12 64 -104 minecraft:polished_blackstone_bricks
+fill -6 65 -126 -4 71 -124 minecraft:air
+fill -6 64 -126 -4 64 -124 minecraft:polished_andesite
+setblock -5 64 -125 minecraft:chiseled_stone_bricks
+setblock -7 64 -127 minecraft:polished_blackstone_bricks
+setblock -3 64 -127 minecraft:polished_blackstone_bricks
+setblock -7 64 -123 minecraft:polished_blackstone_bricks
+setblock -3 64 -123 minecraft:polished_blackstone_bricks
+fill 4 65 -126 6 71 -124 minecraft:air
+fill 4 64 -126 6 64 -124 minecraft:polished_andesite
+setblock 5 64 -125 minecraft:chiseled_stone_bricks
+setblock 3 64 -127 minecraft:polished_blackstone_bricks
+setblock 7 64 -127 minecraft:polished_blackstone_bricks
+setblock 3 64 -123 minecraft:polished_blackstone_bricks
+setblock 7 64 -123 minecraft:polished_blackstone_bricks
+setblock 0 65 -111 minecraft:dark_oak_wall_sign[facing=north]{is_waxed:1b,front_text:{messages:['{"text":"Ready!","color":"dark_green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger lwd.trial set 2"}}','{"text":"Skip the rest of"}','{"text":"the build phase"}','{"text":""}'],has_glowing_text:1b}} replace
 summon minecraft:text_display 0.5 68.2 0.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"The Banner of Beginnings","color":"gold","bold":true}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}
-summon minecraft:armor_stand -14.5 66 -12.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Fighter","color":"red","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:iron_chestplate",count:1},{id:"minecraft:iron_helmet",count:1}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:shield",count:1}]}
-summon minecraft:armor_stand -14.5 66 -7.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Wizard","color":"blue","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:3361970}}},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:dyed_color":{rgb:3361970}}}],HandItems:[{id:"minecraft:blaze_rod",count:1},{}]}
-summon minecraft:armor_stand -14.5 66 -2.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Cleric","color":"yellow","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:golden_chestplate",count:1},{id:"minecraft:golden_helmet",count:1}],HandItems:[{id:"minecraft:mace",count:1},{}]}
-summon minecraft:armor_stand -14.5 66 3.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Rogue","color":"gray","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:1908001}}},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:dyed_color":{rgb:1908001}}}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:iron_sword",count:1}]}
-summon minecraft:armor_stand -14.5 66 8.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Barbarian","color":"gold","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:chainmail_chestplate",count:1},{}],HandItems:[{id:"minecraft:iron_axe",count:1},{}]}
-summon minecraft:armor_stand -14.5 66 13.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Bard","color":"light_purple","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:13061821}}},{}],HandItems:[{id:"minecraft:goat_horn",count:1},{}]}
-summon minecraft:armor_stand 14.5 66 -12.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Druid","color":"dark_green","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:6192150}}},{}],HandItems:[{id:"minecraft:oak_sapling",count:1},{}]}
-summon minecraft:armor_stand 14.5 66 -7.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Monk","color":"aqua","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:8606770}}},{}],HandItems:[{},{}]}
-summon minecraft:armor_stand 14.5 66 -2.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Paladin","color":"white","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:iron_chestplate",count:1},{id:"minecraft:golden_helmet",count:1}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:shield",count:1}]}
-summon minecraft:armor_stand 14.5 66 3.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Ranger","color":"green","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:5470243}}},{}],HandItems:[{id:"minecraft:bow",count:1},{}]}
-summon minecraft:armor_stand 14.5 66 8.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Sorcerer","color":"dark_purple","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:8339378}}},{}],HandItems:[{id:"minecraft:fire_charge",count:1},{}]}
-summon minecraft:armor_stand 14.5 66 13.5 {Tags:["lwd.deco"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Warlock","color":"dark_gray","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:1973019}}},{}],HandItems:[{id:"minecraft:ender_eye",count:1},{}]}
+summon minecraft:armor_stand -14.5 66 -12.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Fighter","color":"red","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:iron_chestplate",count:1},{id:"minecraft:iron_helmet",count:1}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:shield",count:1}]}
+summon minecraft:armor_stand -14.5 66 -7.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Wizard","color":"blue","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:3361970}}},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:dyed_color":{rgb:3361970}}}],HandItems:[{id:"minecraft:blaze_rod",count:1},{}]}
+summon minecraft:armor_stand -14.5 66 -2.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Cleric","color":"yellow","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:golden_chestplate",count:1},{id:"minecraft:golden_helmet",count:1}],HandItems:[{id:"minecraft:mace",count:1},{}]}
+summon minecraft:armor_stand -14.5 66 3.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Rogue","color":"gray","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:1908001}}},{id:"minecraft:leather_helmet",count:1,components:{"minecraft:dyed_color":{rgb:1908001}}}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:iron_sword",count:1}]}
+summon minecraft:armor_stand -14.5 66 8.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Barbarian","color":"gold","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:chainmail_chestplate",count:1},{}],HandItems:[{id:"minecraft:iron_axe",count:1},{}]}
+summon minecraft:armor_stand -14.5 66 13.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[-90f,0f],CustomName:'{"text":"Bard","color":"light_purple","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:13061821}}},{}],HandItems:[{id:"minecraft:goat_horn",count:1},{}]}
+summon minecraft:armor_stand 14.5 66 -12.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Druid","color":"dark_green","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:6192150}}},{}],HandItems:[{id:"minecraft:oak_sapling",count:1},{}]}
+summon minecraft:armor_stand 14.5 66 -7.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Monk","color":"aqua","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:8606770}}},{}],HandItems:[{id:"minecraft:bamboo",count:1},{}]}
+summon minecraft:armor_stand 14.5 66 -2.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Paladin","color":"white","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:iron_chestplate",count:1},{id:"minecraft:golden_helmet",count:1}],HandItems:[{id:"minecraft:iron_sword",count:1},{id:"minecraft:shield",count:1}]}
+summon minecraft:armor_stand 14.5 66 3.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Ranger","color":"green","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:5470243}}},{}],HandItems:[{id:"minecraft:bow",count:1},{}]}
+summon minecraft:armor_stand 14.5 66 8.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Sorcerer","color":"dark_purple","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:8339378}}},{}],HandItems:[{id:"minecraft:fire_charge",count:1},{}]}
+summon minecraft:armor_stand 14.5 66 13.5 {Tags:["lwd.deco","lwd.shrine"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[90f,0f],CustomName:'{"text":"Warlock","color":"dark_gray","bold":true}',CustomNameVisible:1b,ArmorItems:[{},{},{id:"minecraft:leather_chestplate",count:1,components:{"minecraft:dyed_color":{rgb:1973019}}},{}],HandItems:[{id:"minecraft:ender_eye",count:1},{}]}
 summon minecraft:text_display -12.5 70 0.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Choose your Calling","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}
 summon minecraft:text_display 13.5 70 0.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Choose your Calling","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.4f,1.4f,1.4f]}}
 summon minecraft:villager -10.5 65 -24.5 {Tags:["lwd.deco"],NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Rotation:[0f,0f],CustomName:'{"text":"Armory Keeper","color":"red"}',CustomNameVisible:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:weaponsmith",level:5},Offers:{Recipes:[]}}
@@ -318,4 +634,17 @@ summon minecraft:text_display 10.5 69.5 -22.5 {Tags:["lwd.deco"],billboard:"cent
 summon minecraft:text_display 0.5 68.5 23.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Welcome, Wayfarer","color":"gold"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]}}
 summon minecraft:text_display 0.5 75 -117.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"The Threshold","color":"gold","bold":true}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.5f,2.5f]}}
 summon minecraft:text_display 0.5 68.5 -109.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Plant the Banner here","color":"yellow"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}
+summon minecraft:text_display 0.5 73 -32.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Hall of Beginnings","color":"gold","bold":true}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.2f,2.2f,2.2f]}}
+summon minecraft:marker -10.5 65 -114.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.1"]}
+summon minecraft:text_display -9.5 65.6 -113.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 1","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+summon minecraft:marker -10.5 65 -106.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.2"]}
+summon minecraft:text_display -9.5 65.6 -105.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 2","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+summon minecraft:marker 10.5 65 -114.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.3"]}
+summon minecraft:text_display 10.5 65.6 -113.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 3","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+summon minecraft:marker 10.5 65 -106.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.4"]}
+summon minecraft:text_display 10.5 65.6 -105.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 4","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+summon minecraft:marker -5.5 65 -125.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.5"]}
+summon minecraft:text_display -4.5 65.6 -124.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 5","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
+summon minecraft:marker 5.5 65 -125.5 {Tags:["lwd.deco","lwd.pad","lwd.pad.6"]}
+summon minecraft:text_display 5.5 65.6 -124.5 {Tags:["lwd.deco"],billboard:"center",alignment:"center",text:'{"text":"Tower Pad 6","color":"aqua"}',background:1073741824,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.8f,0.8f,0.8f]}}
 scoreboard players set #built lwd.data 1

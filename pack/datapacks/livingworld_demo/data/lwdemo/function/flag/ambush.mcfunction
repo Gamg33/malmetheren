@@ -5,7 +5,7 @@ function lwdemo:trial/spawn/zombie {x:-10,z:-78}
 function lwdemo:trial/spawn/zombie {x:10,z:-78}
 function lwdemo:trial/spawn/zombie {x:-12,z:-66}
 function lwdemo:trial/spawn/zombie {x:12,z:-66}
-function lwdemo:trial/spawn/skeleton {x:-8,z:-84}
-function lwdemo:trial/spawn/skeleton {x:8,z:-84}
+function lwdemo:trial/spawn/skeleton {x:-8,z:-80}
+function lwdemo:trial/spawn/skeleton {x:8,z:-80}
 tag @e[tag=lwd.siege] add lwd.ambusher
 tag @e[tag=lwd.ambusher] remove lwd.siege

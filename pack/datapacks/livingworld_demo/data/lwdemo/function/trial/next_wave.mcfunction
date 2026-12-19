@@ -1,5 +1,6 @@
 scoreboard players add #wave lwd.data 1
-scoreboard players set #cool lwd.data 200
+scoreboard players set #phase lwd.data 2
+tag @a remove lwd.ready
 execute if score #wave lwd.data matches 1 run function lwdemo:trial/wave/1
 execute if score #wave lwd.data matches 2 run function lwdemo:trial/wave/2
 execute if score #wave lwd.data matches 3 run function lwdemo:trial/wave/3
