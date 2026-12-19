@@ -3,6 +3,13 @@
 Status values: **verified** (jar hash recorded and in-game test evidence linked), **candidate-unverified** (public or source evidence only), **rejected** (with reason).
 Machine-readable copy: `pack/manifest/mods.lock.json`. Last updated 2026-12-17.
 
+## Server pack (2026-12-19)
+The whole pack (baseline plus combat, terrain and food layers) is now resolved from `pack/mods.txt` and listed with
+exact versions, sha512, licenses, bundled jars and CI boot results in [PACK_VERSIONS.md](PACK_VERSIONS.md).
+Resolved baseline: Create 6.0.10, Create Aeronautics 1.3.3, Sable 2.0.6. Veil 4.3.2 is bundled inside Sable, and Flywheel
+and Ponder inside Create (jar-in-jar), so none is a separate download. The table below is the pre-CI
+source analysis, kept for history.
+
 ## Baseline (P0-02)
 
 | Mod | mod id | Version | Status | Evidence | License |

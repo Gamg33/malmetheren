@@ -1,0 +1,44 @@
+# Living World modded Minecraft server (NeoForge 1.21.1 + packwiz pack), for ~/minecraft-server/.
+# Every setting comes from .env next to this file. Mods are synced from PACK_URL on every start.
+services:
+  minecraft:
+    image: ${IMAGE:-itzg/minecraft-server:java21}
+    container_name: minecraft-server
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    environment:
+      - EULA=${EULA:-FALSE}
+      - TYPE=NEOFORGE
+      - VERSION=${MC_VERSION:-1.21.1}
+      - NEOFORGE_VERSION=${NEOFORGE_VERSION:-21.1.268}
+      - PACKWIZ_URL=${PACK_URL:-https://raw.githubusercontent.com/Gamg33/malmetheren/main/pack/pack.toml}
+      - MEMORY=${MEMORY:-8G}
+      - USE_AIKAR_FLAGS=true
+      - TZ=${TZ:-Etc/UTC}
+      - MOTD=${MOTD:-Living World}
+      - ONLINE_MODE=true
+      # Required: airship passengers get kicked for "flying" without it.
+      - ALLOW_FLIGHT=true
+      - ENABLE_WHITELIST=true
+      - ENFORCE_WHITELIST=true
+      - WHITELIST=${WHITELIST:-}
+      - OPS=${OPS:-}
+      - MAX_PLAYERS=${MAX_PLAYERS:-10}
+      - DIFFICULTY=${DIFFICULTY:-normal}
+      - VIEW_DISTANCE=${VIEW_DISTANCE:-10}
+      - SIMULATION_DISTANCE=${SIMULATION_DISTANCE:-8}
+      - SPAWN_PROTECTION=0
+      # Create contraptions can stall a tick during big saves; don't let the watchdog kill the server.
+      - MAX_TICK_TIME=-1
+      - LEVEL=${LEVEL:-world}
+      - LEVEL_TYPE=${LEVEL_TYPE:-minecraft:normal}
+      - GENERATOR_SETTINGS=${GENERATOR_SETTINGS:-}
+      - DATAPACKS=${DATAPACKS:-}
+    ports:
+      - "${SERVER_PORT:-25565}:25565"
+    volumes:
+      - ./data:/data
+      - ./datapacks:/datapacks:ro
+    mem_limit: ${MEM_LIMIT:-11g}
+    stop_grace_period: 2m

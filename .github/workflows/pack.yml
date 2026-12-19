@@ -1,0 +1,189 @@
+name: Server pack
+
+# Resolves pack/mods.txt into pinned packwiz metafiles, verifies every jar hash, boots a dedicated
+# NeoForge server layer by layer (0..N), then installs the pack through packwiz-installer exactly like
+# a real server would and boots that too. On feature branches the pins and reports are committed back.
+on:
+  push:
+    paths:
+      - 'pack/**'
+      - 'ops/pack/**'
+      - 'game/**'
+      - '.github/workflows/pack.yml'
+  workflow_dispatch:
+    inputs:
+      upgrade:
+        description: 'Re-resolve "latest" entries to the newest release (otherwise pins stay frozen)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pack-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEOFORGE_VERSION: '21.1.268'
+  SERVER_XMX: '6G'
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Living World mod
+        working-directory: game
+        run: |
+          ./gradlew build --no-daemon
+          mkdir -p "$RUNNER_TEMP/lw" && cp $(ls build/libs/livingworld-*.jar | grep -v -e sources -e javadoc) "$RUNNER_TEMP/lw/"
+          ls -l "$RUNNER_TEMP/lw"
+
+      - name: Resolve pins from pack/mods.txt (Modrinth)
+        id: resolve
+        continue-on-error: true
+        run: python3 ops/pack/resolve.py ${{ inputs.upgrade && '--upgrade' || '' }}
+
+      - name: Download jars, verify sha512, read jar metadata
+        run: python3 ops/pack/inspect_jars.py --cache "$RUNNER_TEMP/jars" --neoforge "$NEOFORGE_VERSION"
+
+      - name: Install NeoForge server
+        run: |
+          mkdir -p "$RUNNER_TEMP/base" && cd "$RUNNER_TEMP/base"
+          curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/${NEOFORGE_VERSION}/neoforge-${NEOFORGE_VERSION}-installer.jar"
+          java -jar installer.jar --installServer . > installer.log 2>&1 || (tail -50 installer.log; exit 1)
+          rm -f installer.jar installer.log run.bat
+          ls
+
+      - name: Boot test, layer by layer
+        id: layers
+        run: |
+          top=$(python3 ops/pack/select_jars.py pack/manifest/resolved.json --max-layer)
+          echo "{" > "$RUNNER_TEMP/boot.json"; sep=""
+          worst=pass
+          for n in $(seq 0 "$top"); do
+            echo "::group::Layers 0..$n"
+            srv="$RUNNER_TEMP/srv-L$n"; rm -rf "$srv"; cp -r "$RUNNER_TEMP/base" "$srv"
+            python3 ops/pack/select_jars.py pack/manifest/resolved.json "$RUNNER_TEMP/jars" "$n" "$RUNNER_TEMP/sel-L$n"
+            cp "$RUNNER_TEMP"/lw/*.jar "$RUNNER_TEMP/sel-L$n/"
+            ops/pack/boot_test.sh "$srv" "$RUNNER_TEMP/sel-L$n" "$RUNNER_TEMP/boot-L$n.json" "layers 0..$n" || worst=fail
+            printf '%s"%s": %s' "$sep" "$n" "$(cat "$RUNNER_TEMP/boot-L$n.json")" >> "$RUNNER_TEMP/boot.json"; sep=","
+            mkdir -p "$RUNNER_TEMP/logs/L$n"; cp "$srv"/latest-*.log "$srv"/console-*.out "$RUNNER_TEMP/logs/L$n/" 2>/dev/null || true
+            cp -r "$srv/crash-reports" "$RUNNER_TEMP/logs/L$n/" 2>/dev/null || true
+            # keep disk in check
+            rm -rf "$srv/world" "$srv/libraries"
+            echo "::endgroup::"
+            [ "$worst" = pass ] || break   # higher layers would fail for the same reason
+          done
+          echo "}" >> "$RUNNER_TEMP/boot.json"
+          cat "$RUNNER_TEMP/boot.json"
+          echo "result=$worst" >> "$GITHUB_OUTPUT"
+
+      - name: Write lock and versions table with boot results
+        if: always()
+        run: |
+          python3 ops/pack/inspect_jars.py --cache "$RUNNER_TEMP/jars" --neoforge "$NEOFORGE_VERSION" --boot-results "$RUNNER_TEMP/boot.json"
+          python3 ops/pack/build_index.py pack
+          python3 ops/validate_manifest.py pack/manifest/mods.lock.json
+
+      - name: Install the pack through packwiz like a real server, then boot it
+        id: packwiz
+        if: steps.layers.outputs.result == 'pass'
+        run: |
+          srv="$RUNNER_TEMP/srv-packwiz"; rm -rf "$srv"; cp -r "$RUNNER_TEMP/base" "$srv"
+          (cd pack && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2
+          curl -fsSL -o "$RUNNER_TEMP/pwboot.jar" https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          (cd "$srv" && java -jar "$RUNNER_TEMP/pwboot.jar" -g -s server http://localhost:8765/pack.toml)
+          expected=$(python3 -c "import json;print('\n'.join(sorted(m['filename'] for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','server'))))")
+          got=$(ls "$srv/mods" | grep '\.jar$' | sort)
+          diff <(echo "$expected") <(echo "$got") && echo "packwiz installed exactly the expected server jars"
+          cp "$RUNNER_TEMP"/lw/*.jar "$srv/mods/"
+          ops/pack/boot_test.sh "$srv" /nonexistent "$RUNNER_TEMP/boot-packwiz.json" "packwiz install"
+          mkdir -p "$RUNNER_TEMP/logs/packwiz"; cp "$srv"/latest-*.log "$RUNNER_TEMP/logs/packwiz/" || true
+
+      - name: Commit pins and reports back to the branch
+        if: always() && github.event_name != 'pull_request' && github.ref != 'refs/heads/main'
+        run: |
+          cp "$RUNNER_TEMP/boot.json" pack/manifest/boot-results.json 2>/dev/null || true
+          [ -f "$RUNNER_TEMP/boot-packwiz.json" ] && cp "$RUNNER_TEMP/boot-packwiz.json" pack/manifest/boot-packwiz.json
+          git add pack/mods pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
+          for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase origin "${GITHUB_REF_NAME}"; done
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo "## Server pack"; echo; cat docs/compatibility/PACK_VERSIONS.md 2>/dev/null | sed 1,2d
+            echo; echo "packwiz install boot: $(cat "$RUNNER_TEMP/boot-packwiz.json" 2>/dev/null || echo 'not run')"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload server logs and Living World jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-pack-logs
+          path: |
+            ${{ runner.temp }}/logs/
+            ${{ runner.temp }}/boot*.json
+            ${{ runner.temp }}/lw/
+
+      - name: Collect client jars for the client launch test
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/client-mods"
+          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
+          ls "$RUNNER_TEMP/client-mods"
+
+      - name: Upload client jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-mods
+          path: ${{ runner.temp }}/client-mods/
+          retention-days: 3
+
+      - name: Fail if any layer failed
+        if: always()
+        run: |
+          [ "${{ steps.resolve.outcome }}" = success ] || { echo "resolver reported problems"; exit 1; }
+          [ "${{ steps.layers.outputs.result }}" = pass ] || { echo "a layer failed to boot"; exit 1; }
+          [ "${{ steps.packwiz.outcome }}" = success ] || { echo "packwiz install test failed"; exit 1; }
+
+  # Launches a real NeoForge 1.21.1 CLIENT with every player-side mod under Xvfb (HeadlessMC), creates a
+  # singleplayer world and quits. Catches client-only crashes the server boot cannot see. HeadlessMC picks the
+  # NeoForge 21.1.x build itself, so this checks the mod set, not the exact loader pin.
+  client:
+    needs: pack
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: actions/download-artifact@v4
+        with:
+          name: client-mods
+          path: run/mods
+      - run: ls run/mods
+      - name: Launch client and join a singleplayer world
+        uses: headlesshq/mc-runtime-test@5.0.0
+        with:
+          mc: '1.21.1'
+          modloader: neoforge
+          regex: '.*neoforge.*'
+          mc-runtime-test: neoforge
+          java: '21'
+          xvfb: true
+          dummy-assets: true
+          cache-mc: github
