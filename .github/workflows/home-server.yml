@@ -36,8 +36,8 @@ jobs:
           if [ -f tools/demo/build_demo_pack.py ]; then python3 tools/demo/build_demo_pack.py; fi
           if [ -d pack/datapacks/livingworld_demo ]; then
             (cd pack/datapacks/livingworld_demo && zip -qr /tmp/livingworld_demo_datapack.zip .)
-            unzip -l /tmp/livingworld_demo_datapack.zip | grep -q 'function/build/world.mcfunction' \
-              || { echo "::error::demo zip has no build/world.mcfunction; the hall would not be built"; exit 1; }
+            python3 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); print(len(n),'entries'); sys.exit(0 if any(x.endswith('function/build/world.mcfunction') for x in n) else 1)" /tmp/livingworld_demo_datapack.zip \
+              || { ls -R pack/datapacks/livingworld_demo/data/lwdemo/function | head -30; echo "::error::demo zip has no build/world.mcfunction; the hall would not be built"; exit 1; }
             echo "DEMO_ARGS=--demo-zip /tmp/livingworld_demo_datapack.zip" >> "$GITHUB_ENV"
           else
             echo "::warning::demo datapack not found; demo steps will be skipped"
