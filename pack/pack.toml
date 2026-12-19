@@ -1,0 +1,13 @@
+name = "Living World"
+author = "Living World team"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "d22b1ebac03e6cda6a45a51cf5b4b5fd52ad9081d0dc8549f14331d3999baf3e"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

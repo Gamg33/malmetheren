@@ -1,0 +1,28 @@
+# Living World server pack: the one list to edit.
+#
+# One mod per line:   <layer>  <modrinth-slug>  <version>  [side]
+#   layer    0 base, 1 Create + airships, 2 combat, 3 terrain, 4 food and farming, 5+ later additions.
+#            CI boots a dedicated server with layers 0..N for every N, so a breaking mod shows up in its own layer.
+#   version  an exact Modrinth version number (e.g. 1.3.3), or "latest". "latest" is resolved ONCE and then
+#            frozen in pack/mods/<slug>.pw.toml; it never upgrades on its own. To upgrade, write a version here
+#            or run the "Server pack" workflow with "upgrade" ticked.
+#   side     optional: both | client | server. Default comes from the mod's Modrinth page.
+# Required dependencies (Sable, Veil, GeckoLib, Curios, ...) are added automatically in the parent's layer.
+# Platform: Minecraft 1.21.1, NeoForge 21.1.268 (see pack/pack.toml). Modrinth only, so no jar is redistributed.
+
+# Layer 1: Create, physics ships, mechanised mining
+1  create                       latest
+1  create-aeronautics           1.3.3
+1  create-ore-excavation        latest
+
+# Layer 2: combat and magic
+2  irons-spells-n-spellbooks    latest
+2  better-combat                latest
+2  create-big-cannons           latest
+
+# Layer 3: terrain and biomes
+3  terralith                    latest
+
+# Layer 4: food and farming
+4  farmers-delight              latest
+4  serene-seasons               latest

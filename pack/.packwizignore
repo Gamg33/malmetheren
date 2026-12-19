@@ -1,0 +1,6 @@
+# Files in pack/ that players and the server must NOT download through packwiz.
+manifest/
+mods.txt
+datapacks/
+README.md
+.gitkeep
