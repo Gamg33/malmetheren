@@ -136,9 +136,54 @@ jobs:
             ${{ runner.temp }}/boot*.json
             ${{ runner.temp }}/lw/
 
+      - name: Collect client jars for the client launch test
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/client-mods"
+          python3 -c "import json,shutil,sys; [shutil.copy2(sys.argv[1]+'/'+m['filename'], sys.argv[2]) for m in json.load(open('pack/manifest/resolved.json'))['mods'] if m['side'] in ('both','client')]" "$RUNNER_TEMP/jars" "$RUNNER_TEMP/client-mods"
+          ls "$RUNNER_TEMP/client-mods"
+
+      - name: Upload client jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-mods
+          path: ${{ runner.temp }}/client-mods/
+          retention-days: 3
+
       - name: Fail if any layer failed
         if: always()
         run: |
           [ "${{ steps.resolve.outcome }}" = success ] || { echo "resolver reported problems"; exit 1; }
           [ "${{ steps.layers.outputs.result }}" = pass ] || { echo "a layer failed to boot"; exit 1; }
           [ "${{ steps.packwiz.outcome }}" = success ] || { echo "packwiz install test failed"; exit 1; }
+
+  # Launches a real NeoForge 1.21.1 CLIENT with every player-side mod under Xvfb (HeadlessMC), creates a
+  # singleplayer world and quits. Catches client-only crashes the server boot cannot see. HeadlessMC picks the
+  # NeoForge 21.1.x build itself, so this checks the mod set, not the exact loader pin.
+  client:
+    needs: pack
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: actions/download-artifact@v4
+        with:
+          name: client-mods
+          path: run/mods
+      - run: ls run/mods
+      - name: Launch client and join a singleplayer world
+        uses: headlesshq/mc-runtime-test@5.0.0
+        with:
+          mc: '1.21.1'
+          modloader: neoforge
+          regex: '.*neoforge.*'
+          mc-runtime-test: neoforge
+          java: '21'
+          xvfb: true
+          dummy-assets: true
+          cache-mc: github

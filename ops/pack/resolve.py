@@ -175,6 +175,9 @@ def main():
         if pid in resolved:
             r = resolved[pid]
             r["layer"] = min(r["layer"], e["layer"])
+            if e.get("parentSide") == "both" and r["side"] != "both" and r["auto"]:
+                r["side"] = "both"
+                write_metafile(mods_dir, r["slug"], r["_project"], r["_version"], "both")
             if not e["auto"] and r["auto"]:
                 problems.append(f"{e['slug']}: also listed explicitly; resolve order put it after an auto dependency")
             continue
@@ -186,6 +189,10 @@ def main():
             problems.append(f"{slug}: no NeoForge {MC_VERSION} version matching '{e['want']}' (available: {avail})")
             continue
         side = e["side"] or default_side(project)
+        if e["auto"] and e.get("parentSide") == "both":
+            # NeoForge checks mods.toml dependencies on both sides, so a library required by a mod that
+            # players install must be installed by players too, even if Modrinth calls it server-only.
+            side = "both"
         f = write_metafile(mods_dir, slug, project, version, side)
         lic = project.get("license") or {}
         resolved[pid] = {
@@ -199,11 +206,12 @@ def main():
             "serverSide": project.get("server_side"),
             "page": f"https://modrinth.com/mod/{slug}",
             "dependencies": version.get("dependencies", []),
+            "_project": project, "_version": version,
         }
         for d in version.get("dependencies", []):
             if d.get("dependency_type") == "required" and d.get("project_id"):
                 queue.append({"layer": e["layer"], "slug": d["project_id"], "want": "latest", "side": None,
-                              "auto": True, "parent": slug, "line": None})
+                              "auto": True, "parent": slug, "parentSide": side, "line": None})
 
     # incompatibilities declared on Modrinth
     ids = set(resolved)
@@ -218,6 +226,8 @@ def main():
             os.remove(os.path.join(mods_dir, name))
             print(f"removed stale {name}")
 
+    for r in resolved.values():
+        r.pop("_project", None); r.pop("_version", None)
     out = {"minecraft": MC_VERSION, "loader": LOADER,
            "mods": sorted(resolved.values(), key=lambda r: (r["layer"], r["auto"], r["slug"])),
            "problems": problems}
