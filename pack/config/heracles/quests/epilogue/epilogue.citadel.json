@@ -15,7 +15,7 @@
     "groups": {
       "Epilogue: The Citadel of Dawn": {
         "position": [
-          36,
+          72,
           90
         ]
       }
@@ -29,7 +29,7 @@
     "autoClaimRewards": false
   },
   "dependencies": [
-    "epilogue.dawn",
+    "epilogue.model_citadel",
     "settlement.tier4"
   ],
   "tasks": {

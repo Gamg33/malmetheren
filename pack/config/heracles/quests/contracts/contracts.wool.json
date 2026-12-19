@@ -46,6 +46,13 @@
         "id": "numismatics:sprocket",
         "count": 1
       }
+    },
+    "r1b": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:bevel",
+        "count": 1
+      }
     }
   }
 }

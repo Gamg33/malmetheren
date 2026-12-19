@@ -91,10 +91,22 @@ tasks = ["kill minecraft:warden :: Defeat a Warden"]
 rewards = ["coins 1024"]
 
 [[q]]
+id = "model_citadel"
+title = "A Model Citadel"
+icon = "minecraft:chiseled_stone_bricks"
+deps = ["dawn"]
+text = """
+The Guild keeps a model of what a town can become: walls with bastions, a terraced ward, a keep around a glass pylon,
+a sky pier and an outer town of farms and markets. Walk it before you plan your own.
+"""
+tasks = ["discover citadel_of_dawn"]
+rewards = ["coins 256"]
+
+[[q]]
 id = "citadel"
 title = "The Citadel of Dawn"
 icon = "minecraft:gold_block"
-deps = ["dawn", "settlement.tier4"]
+deps = ["model_citadel", "settlement.tier4"]
 text = """
 Walls with bastions, a terraced ward, a keep, a sky pier. Grow your town to a Citadel: regional bosses, several siege
 victories and real investment. The atlas holds one example; build your own.

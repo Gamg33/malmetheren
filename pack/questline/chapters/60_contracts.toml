@@ -33,7 +33,7 @@ text = """
 64 wheat for the Greenwheel granary.
 """
 tasks = ["submit minecraft:wheat 64"]
-rewards = ["coins 16"]
+rewards = ["coins 32"]
 
 [[q]]
 id = "roots"
@@ -46,7 +46,7 @@ text = """
 64 potatoes or carrots, for the hall kitchens.
 """
 tasks = ["any: submit minecraft:potato 64 | submit minecraft:carrot 64 :: Deliver 64 potatoes or 64 carrots"]
-rewards = ["coins 16"]
+rewards = ["coins 32"]
 
 [[q]]
 id = "meals"
@@ -72,7 +72,7 @@ text = """
 32 white wool. Sheep are patient workers.
 """
 tasks = ["submit minecraft:white_wool 32"]
-rewards = ["coins 16"]
+rewards = ["coins 24"]
 
 # ---------------------------------------------------------------- forest and quarry
 [[q]]
@@ -86,7 +86,7 @@ text = """
 64 logs of any wood.
 """
 tasks = ["submit #minecraft:logs 64 :: Deliver 64 logs"]
-rewards = ["coins 24"]
+rewards = ["coins 32"]
 
 [[q]]
 id = "stone"

@@ -870,7 +870,7 @@ hash = "e266fe50bd332c44afc25b54bbdb5bb66a53fd54199cc3e52774bc1f7f6446a5"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.logs.json"
-hash = "f7ee028da833b54a2e3907a4612c0e3e05c7baa6ca94618ffbfea1189b132dd7"
+hash = "4ef4d1bd60e455798c1f4ef34507fc380dc2a9ac525f0e1ad0b23bad0accc273"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.meals.json"
@@ -894,7 +894,7 @@ hash = "8c24432d5232343097bcb65c2eb8cf78dbc5d38448299796d9726e14a6cdd78a"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.roots.json"
-hash = "71761f97cc1a0b784b29630e5d3c423e78a4d3722411c57ab0d96bc08cccc830"
+hash = "26f3132734f86e3972ce3368d58100efaed27b4849fb953a5611cd31b5ab6973"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.stone.json"
@@ -906,15 +906,15 @@ hash = "61769c36bca92507b8b846876c3847846e118aab629892f4052fdeb27989842b"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.wheat.json"
-hash = "4c3415788d0a48c3626b37ff93e7901bf90ed755966ab8ffe4cdc0cb1ba8c56f"
+hash = "6d4cb72b7ee41d8e035373f2ef562dbe53ec2adf49787dc45117694ae643eabf"
 
 [[files]]
 file = "config/heracles/quests/contracts/contracts.wool.json"
-hash = "7ddad10bcecca7dffe78f9ea0deb52c7f41fe0f45d5c2319549bbf1cb5be1bdc"
+hash = "7659d734abf151a8194593a584baa7a0968b748bde7b8f4542659ba775dcce91"
 
 [[files]]
 file = "config/heracles/quests/epilogue/epilogue.citadel.json"
-hash = "ed2eb6a6227aca96ec77783a8db4ca7a23f425a203db187b4f411576d6438103"
+hash = "571d68c74f5ce4e17ea3d491a9b144c1e3042b85e8e730ae9e0f446256c3028d"
 
 [[files]]
 file = "config/heracles/quests/epilogue/epilogue.dawn.json"
@@ -931,6 +931,10 @@ hash = "e535792fe717845f227461994112c8e055728b4dee9c268f08cbda53b8f91127"
 [[files]]
 file = "config/heracles/quests/epilogue/epilogue.legend.json"
 hash = "1b8ce863a85affae31432bc9be1184945c4a59b7d3981fcf4eec2bd939e53ddb"
+
+[[files]]
+file = "config/heracles/quests/epilogue/epilogue.model_citadel.json"
+hash = "7a18f0620edfcbdfeac3f62f8fe3fe03ff1809a2c6d70fb947f60139b10c850f"
 
 [[files]]
 file = "config/heracles/quests/epilogue/epilogue.stronghold_eye.json"
