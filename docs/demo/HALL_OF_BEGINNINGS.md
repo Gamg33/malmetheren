@@ -42,6 +42,8 @@ and overwrites what is there; use a throwaway world). The pack is pure vanilla, 
 | The Threshold | north end of the road (0, 65, -110) | plant the banner here to start the campaign; optional Trial of the Banner |
 
 Inside the hall players are in adventure mode (no griefing); outside they are in survival. `keepInventory` is on.
+The hall is spawn-proofed (invisible light grid plus a once-a-second hostile sweep), and players who die respawn
+inside the hall (vanilla would put them on the roof) unless they set their own bed.
 
 ### Economy (no-mining route)
 Everyone starts with **100 Marks** (scoreboard, shown in the sidebar). Faucets: quest rewards (115 total),
@@ -83,7 +85,13 @@ glowing, non-despawning item that anyone can pick up. If it is destroyed, stored
 pedestal and any stray copies are removed. Reaching the altar plants it and starts the campaign for everyone.
 
 ### Trial of the Banner (siege drill)
-Optional, started from the altar sign. A Banner Keeper appears; 3 waves (zombies, skeletons, a Warband Captain)
+Optional, started from the altar sign. A 30 s **build phase** comes before wave 1 and between waves (`#phase lwd.data` = 1;
+2 during a wave). When every participant clicks Ready (sign on the altar's north face, or `/trigger lwd.trial set 2`)
+it drops to 3 s. Six **tower pads** (markers `lwd.pad`, `lwd.pad.1`-`6`, 3x3 with 6 blocks headroom) sit two per lane at
+(-10,-114) (-10,-106) (10,-114) (10,-106) (-5,-125) (5,-125); the separate towers pack (`lwtower`, siege thread) builds
+towers on them. Wave 3 adds two fire-resistant phantoms for anti-air towers.
+
+Original notes: A Banner Keeper appears; 3 waves (zombies, skeletons, a Warband Captain)
 spawn west, east and north and scale with party size. Each foe that reaches the Keeper cracks the 20-point Ward
 (bossbar). Win = rewards; lose = no penalty, retry. If no participant is within 64 blocks for 30 s the trial is
 called off: nothing ever runs while players are away.
