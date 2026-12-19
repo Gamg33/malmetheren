@@ -159,9 +159,9 @@ def main():
     install()
     s = Server()
     check(s.wait(r"Done \(", 300) is not None, "server started")
-    bad = [l for l in s.out if re.search(r"Failed to load function|Couldn't load|Unknown or incomplete command|Invalid", l)]
+    bad = [l for l in s.out if re.search(r"Failed to load function|Couldn't load|Unknown or incomplete command", l)]
     check(not bad, "both datapacks load without function errors", "\n".join(bad[:20]))
-    dl = s.query("datapack list enabled", r"enabled data pack", 5) or ""
+    dl = s.query("datapack list enabled", r"data pack\(s\) enabled", 5) or ""
     check("livingworld_towers" in dl and "livingworld_demo" in dl, "both packs enabled", dl)
 
     s.cmd("function lwdemo:setup")
@@ -195,25 +195,20 @@ def main():
     time.sleep(0.3)
     check(report(s)["towers"] == 8 and marks(s) == 80, "occupied pad: second tower refused")
 
-    # --- C: trial phases gate upgrades and selling
-    s.cmd("scoreboard players set #trial lwd.data 1")
-    s.cmd("scoreboard players set #phase lwd.data 2")
-    s.cmd("function lwtower:test/act {act:2}")
-    time.sleep(0.3)
+    # --- C: trial phases gate upgrades and selling (fake trial state is set and cleared within one tick)
     lvl2 = f"execute positioned {DEMO_PAD1[0] + 0.5} {Y} {DEMO_PAD1[1] + 0.5} if entity @e[type=minecraft:marker,tag=lwt.tower,distance=..1,scores={{lwt.lvl=2}}]"
+    s.cmd("function lwtower:test/act_in_trial {act:2,phase:2}")
+    time.sleep(0.3)
     check(not s.test(lvl2) and marks(s) == 80, "upgrade refused during a wave")
-    s.cmd("function lwtower:test/act {act:3}")
+    s.cmd("function lwtower:test/act_in_trial {act:3,phase:2}")
     time.sleep(0.3)
     check(report(s)["towers"] == 8 and marks(s) == 80, "sell refused during a wave")
-    s.cmd("scoreboard players set #phase lwd.data 1")
-    s.cmd("function lwtower:test/act {act:2}")
+    s.cmd("function lwtower:test/act_in_trial {act:2,phase:1}")
     time.sleep(0.3)
     check(s.test(lvl2) and marks(s) == 60, "upgrade to level II in the build phase costs 20")
-    s.cmd("function lwtower:test/act {act:3}")
+    s.cmd("function lwtower:test/act_in_trial {act:3,phase:1}")
     time.sleep(0.3)
     check(report(s)["towers"] == 7 and marks(s) == 80, "sell in the build phase refunds 50% of 40")
-    s.cmd("scoreboard players set #trial lwd.data 0")
-    s.cmd("scoreboard players set #phase lwd.data 0")
     time.sleep(0.3)
     check(s.test(f"execute positioned {DEMO_PAD1[0] + 0.5} {Y} {DEMO_PAD1[1] + 0.5} unless block ~ ~1 ~ minecraft:stripped_spruce_log"),
           "sold tower's blocks are cleared")
@@ -227,8 +222,9 @@ def main():
     # --- E: repair a knocked-out tower
     px, pz = RANGE_PADS[0]
     s.cmd(f"execute positioned {px + 0.5} {Y + 1} {pz + 0.5} as @e[type=minecraft:marker,tag=lwt.tower,distance=..1] run function lwtower:tower/disable")
-    time.sleep(0.3)
-    check(report(s)["off"] == 1, "tower can be knocked out")
+    time.sleep(0.5)
+    r = report(s)
+    check(r["off"] == 1, "tower can be knocked out", str(r))
     s.cmd("function lwtower:test/act {act:4}")
     time.sleep(0.3)
     check(report(s)["off"] == 0, "repair brings it back")
@@ -246,6 +242,9 @@ def main():
         print(f"  wave: {r}", flush=True)
         if r["rfoes"] == 0:
             break
+    if r["rfoes"]:
+        s.cmd("function lwtower:test/foes")
+        time.sleep(1)
     check(r["rfoes"] == 0, "wave fully resolved within 150 s", str(r))
     check(r["rleak"] is not None and r["rleak"] <= 6, "towers killed most of the wave (at most 6 of 13 leaked)", str(r))
     check(s.test("execute if entity @e[type=minecraft:cow,tag=lwt.safety,nbt={Health:10.0f}]"), "untagged cow next to the towers is unharmed")

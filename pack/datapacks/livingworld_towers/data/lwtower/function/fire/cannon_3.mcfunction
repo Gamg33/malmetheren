@@ -2,10 +2,10 @@ tag @e[tag=lwt.aim] remove lwt.aim
 scoreboard players set #crew lwt.tmp 0
 scoreboard players set #steps lwt.tmp 52
 execute as @p[distance=..2.5,gamemode=!spectator] at @s anchored eyes positioned ^ ^ ^ run function lwtower:crew/ray
-execute if score #crew lwt.tmp matches 1 unless entity @e[tag=lwt.aim,distance=4....26] run scoreboard players set #crew lwt.tmp 0
+execute if score #crew lwt.tmp matches 1 unless entity @e[tag=lwt.aim,distance=4..26] run scoreboard players set #crew lwt.tmp 0
 execute if score #crew lwt.tmp matches 0 run tag @e[tag=lwt.aim] remove lwt.aim
-execute unless entity @e[tag=lwt.aim] run tag @e[tag=lwt.target,type=#lwtower:elite,distance=4....26,sort=nearest,limit=1] add lwt.aim
-execute unless entity @e[tag=lwt.aim] run tag @e[tag=lwt.target,type=!#lwtower:flying,distance=4....26,sort=nearest,limit=1] add lwt.aim
+execute unless entity @e[tag=lwt.aim] run tag @e[tag=lwt.target,type=#lwtower:elite,distance=4..26,sort=nearest,limit=1] add lwt.aim
+execute unless entity @e[tag=lwt.aim] run tag @e[tag=lwt.target,type=!#lwtower:flying,distance=4..26,sort=nearest,limit=1] add lwt.aim
 execute unless entity @e[tag=lwt.aim] run return run scoreboard players set @s lwt.cd 0
 function lwtower:tower/aim_head
 scoreboard players set #steps lwt.tmp 35

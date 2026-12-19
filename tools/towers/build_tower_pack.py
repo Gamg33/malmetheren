@@ -321,7 +321,7 @@ def gen_towers():
             if t["kind"] in ("single", "air"):
                 hx = t["head"][2] + 0.2
                 lines = ["tag @e[tag=lwt.aim] remove lwt.aim", "scoreboard players set #crew lwt.tmp 0"]
-                mind = "4.." if t["key"] == "cannon" else ""
+                mind = "4" if t["key"] == "cannon" else ""
                 sel = f"distance={mind}..{r}"
                 if t["crew"]:
                     lines += [f"scoreboard players set #steps lwt.tmp {r * 2}",
@@ -849,6 +849,16 @@ def gen_admin():
        "execute as @e[tag=lwt.buyer] at @s run function lwtower:act/build")
     fn("test/act", "$scoreboard players set @e[tag=lwt.buyer] lwt.act $(act)",
        "execute as @e[tag=lwt.buyer] at @s run function lwtower:act/dispatch")
+    fn("test/act_in_trial",
+       "# Runs an action as if a demo trial were in the given phase, then restores idle, all in one tick so the",
+       "# demo pack's own trial logic never sees the fake state.",
+       "scoreboard players set #trial lwd.data 1",
+       "$scoreboard players set #phase lwd.data $(phase)",
+       "$scoreboard players set @e[tag=lwt.buyer] lwt.act $(act)",
+       "execute as @e[tag=lwt.buyer] at @s run function lwtower:act/dispatch",
+       "scoreboard players set #trial lwd.data 0",
+       "scoreboard players set #phase lwd.data 0")
+    fn("test/foes", "execute as @e[tag=lwt.foe] at @s run say foe still alive here")
     fn("test/report",
        "execute store result score #rfoes lwt.data if entity @e[tag=lwt.foe]",
        "execute store result score #towers lwt.data if entity @e[type=minecraft:marker,tag=lwt.tower]",
