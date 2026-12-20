@@ -50,7 +50,7 @@
         },
         "alt3": {
           "type": "heracles:item",
-          "item": "createbigcannons:grapeshot",
+          "item": "createbigcannons:bag_of_grapeshot",
           "amount": 2,
           "collection": "AUTOMATIC"
         }

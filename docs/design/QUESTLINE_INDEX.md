@@ -399,7 +399,7 @@ experiment, never a requirement.
 | **The Cannon Builder** `builder` | barrel, mount | item createbigcannons:cannon_builder | coins 128 |
 | **Powder and Shot** `powder` | builder | item createbigcannons:powder_charge 8; item createbigcannons:solid_shot 4 | coins 128; crate munitions |
 | **Fire!** `first_shot` | powder | check :: My cannon fired | coins 256; xp 200 |
-| **High Explosive** `explosive` | first_shot | any: item createbigcannons:he_shell 2 / item createbigcannons:shrapnel_shell 2 / item createbigcannons:grapeshot 2 :: Hold explosive, shrapnel or grapeshot rounds | coins 256 |
+| **High Explosive** `explosive` | first_shot | any: item createbigcannons:he_shell 2 / item createbigcannons:shrapnel_shell 2 / item createbigcannons:bag_of_grapeshot 2 :: Hold explosive, shrapnel or grapeshot rounds | coins 256 |
 | **Automatic Loading** `autoload` | first_shot, brass.arm | check :: My cannon is loaded by machines | coins 256 |
 | **Gun Emplacement** `emplacement` | first_shot, settlement.tier3 | check :: My town has a covered gun emplacement | coins 512; crate munitions |
 | **Gunship (Experimental)** `gunship` | emplacement, skywrights.barge | check :: I tested a cannon on a ship and reported back | coins 512 |
@@ -414,7 +414,7 @@ Standing Contracts.
 | Quest | Needs | Tasks | Rewards |
 |---|---|---|---|
 | **Turn the Soil** `seeds` | prologue.meal | advancement minecraft:husbandry/plant_seed :: Plant a seed | coins 16; item minecraft:bone_meal 16 |
-| **A Cook's Knife** `knife` | seeds | any: item farmersdelight:flint_knife / item farmersdelight:iron_knife / item farmersdelight:copper_knife :: Hold a knife; item farmersdelight:cutting_board | coins 32 |
+| **A Cook's Knife** `knife` | seeds | any: item farmersdelight:flint_knife / item farmersdelight:iron_knife / item farmersdelight:golden_knife :: Hold a knife; item farmersdelight:cutting_board | coins 32 |
 | **The Cooking Pot** `pot` | knife | item farmersdelight:cooking_pot; item farmersdelight:stove | coins 64 |
 | **New Crops** `crops` | seeds | item farmersdelight:tomato 4; item farmersdelight:cabbage 4; item farmersdelight:onion 4; item farmersdelight:rice 4 | coins 64; xp 100 |
 | **Rich Soil** `soil` | crops | item farmersdelight:organic_compost 4; item farmersdelight:rich_soil 8 | coins 64 |

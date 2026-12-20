@@ -29,7 +29,7 @@ deps = ["seeds"]
 text = """
 A knife and a cutting board turn ingredients into cuts, slices and straw. Every kitchen starts here.
 """
-tasks = ["any: item farmersdelight:flint_knife | item farmersdelight:iron_knife | item farmersdelight:copper_knife :: Hold a knife", "item farmersdelight:cutting_board"]
+tasks = ["any: item farmersdelight:flint_knife | item farmersdelight:iron_knife | item farmersdelight:golden_knife :: Hold a knife", "item farmersdelight:cutting_board"]
 rewards = ["coins 32"]
 
 [[q]]

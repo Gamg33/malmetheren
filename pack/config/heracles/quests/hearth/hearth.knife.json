@@ -50,7 +50,7 @@
         },
         "alt3": {
           "type": "heracles:item",
-          "item": "farmersdelight:copper_knife",
+          "item": "farmersdelight:golden_knife",
           "amount": 1,
           "collection": "AUTOMATIC"
         }

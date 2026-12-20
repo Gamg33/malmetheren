@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -695,13 +696,15 @@ def dump_registry(jar_dir: str, out_path: str) -> None:
     reg: dict[str, set[str]] = {k: set() for k in ("item", "entity_type", "biome", "structure", "advancement", "tag/item", "tag/biome", "tag/structure", "dimension")}
     jars = sorted(p for p in os.listdir(jar_dir) if p.endswith(".jar"))
     per_jar = {}
-    for j in jars:
-        before = {k: len(v) for k, v in reg.items()}
-        try:
-            zf = zipfile.ZipFile(os.path.join(jar_dir, j))
-        except zipfile.BadZipFile:
-            continue
+    def scan(zf: zipfile.ZipFile, depth: int = 0) -> None:
         for n in zf.namelist():
+            # Jar-in-jar (NeoForge jarjar, e.g. the "bundled" Create Aeronautics jar): scan the inner jars too.
+            if n.endswith(".jar") and depth < 3:
+                try:
+                    scan(zipfile.ZipFile(io.BytesIO(zf.read(n))), depth + 1)
+                except zipfile.BadZipFile:
+                    pass
+                continue
             m = re.match(r"assets/([a-z0-9_.-]+)/models/item/([a-z0-9_./-]+)\.json$", n)
             if m:
                 reg["item"].add(f"{m[1]}:{m[2]}")
@@ -727,6 +730,13 @@ def dump_registry(jar_dir: str, out_path: str) -> None:
                     mm = re.match(r"entity\.([a-z0-9_.-]+)\.([a-z0-9_/]+)$", k)
                     if mm:
                         reg["entity_type"].add(f"{mm[1]}:{mm[2]}")
+
+    for j in jars:
+        before = {k: len(v) for k, v in reg.items()}
+        try:
+            scan(zipfile.ZipFile(os.path.join(jar_dir, j)))
+        except zipfile.BadZipFile:
+            continue
         per_jar[j] = {k: len(v) - before[k] for k, v in reg.items() if len(v) - before[k]}
     data = {"_source": f"tools/quests/build_quests.py --dump-registry over {len(jars)} jars (heuristic: item models, data files, lang keys)",
             "_jars": per_jar}

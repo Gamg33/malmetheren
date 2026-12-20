@@ -157,6 +157,25 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
 
 
+class DumpRegistryTests(unittest.TestCase):
+    def test_reads_nested_jarjar(self):
+        import io, tempfile, zipfile
+        inner = io.BytesIO()
+        with zipfile.ZipFile(inner, "w") as z:
+            z.writestr("assets/aeronautics/models/item/propeller_bearing.json", "{}")
+            z.writestr("data/aeronautics/tags/item/hulls.json", "{}")
+        with tempfile.TemporaryDirectory() as d:
+            with zipfile.ZipFile(os.path.join(d, "bundled.jar"), "w") as z:
+                z.writestr("assets/outer/items/widget.json", "{}")
+                z.writestr("META-INF/jarjar/inner.jar", inner.getvalue())
+            out = os.path.join(d, "reg.json")
+            bq.dump_registry(d, out)
+            reg = json.load(open(out))
+        self.assertIn("outer:widget", reg["item"])
+        self.assertIn("aeronautics:propeller_bearing", reg["item"])
+        self.assertIn("aeronautics:hulls", reg["tag/item"])
+
+
 class RealSourcesTest(unittest.TestCase):
     def test_repository_questline_builds_and_is_in_sync(self):
         self.assertEqual(bq.main(["--check", "--quiet"]), 0)

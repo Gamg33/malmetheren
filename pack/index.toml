@@ -442,7 +442,7 @@ hash = "8a150ead5fb0ae63d6b043431e00026f21eb984842510d61f11a28ed6a27cdd0"
 
 [[files]]
 file = "config/heracles/quests/artillery/artillery.explosive.json"
-hash = "40997b6908c2b0e4ff4d4cc6444e970fc021105f1be76f6f243cf8e57efda53f"
+hash = "5ee181d1a5f8071516a9e30dd0f260ce4e33cf9a846956704afae78d38959e34"
 
 [[files]]
 file = "config/heracles/quests/artillery/artillery.first_shot.json"
@@ -1034,7 +1034,7 @@ hash = "11189db94828a3a575dee5b0770b0b04628680516a3090d3adc2f70cf455593f"
 
 [[files]]
 file = "config/heracles/quests/hearth/hearth.knife.json"
-hash = "c85408891326d32b9cf56c90cc8e6f5ba1eeb55ac7ba8f969ba0218adeb4ba8c"
+hash = "190f9bf36a90387eb2496befbe224e1a9f519f82eb69bfdecc0a583fa89e2952"
 
 [[files]]
 file = "config/heracles/quests/hearth/hearth.master.json"
@@ -1558,8 +1558,23 @@ hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
 metafile = true
 
 [[files]]
+file = "mods/numismatics.pw.toml"
+hash = "840eb517a83c586b9f543ab9781d4c8529b6fedf2d679f411577c7a583e50fe5"
+metafile = true
+
+[[files]]
+file = "mods/odyssey-quests.pw.toml"
+hash = "df20b79b0e4023d872f0cdbc3b144648b590eac66947a110d2d6b0ad1028b9cb"
+metafile = true
+
+[[files]]
 file = "mods/playeranimator.pw.toml"
 hash = "93284ca7f2f23f0bb76d42b797cabf2aea1914ee9825bec82bf6ffe4c60dda0d"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "c0b066684294c33972d562e0cb08ea17b2d31bcf86cd1d6c63b8e968f0eac7a2"
 metafile = true
 
 [[files]]

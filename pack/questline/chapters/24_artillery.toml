@@ -97,7 +97,7 @@ deps = ["first_shot"]
 text = """
 High-explosive shells for crowds, shrapnel for fodder, grapeshot for the close fight.
 """
-tasks = ["any: item createbigcannons:he_shell 2 | item createbigcannons:shrapnel_shell 2 | item createbigcannons:grapeshot 2 :: Hold explosive, shrapnel or grapeshot rounds"]
+tasks = ["any: item createbigcannons:he_shell 2 | item createbigcannons:shrapnel_shell 2 | item createbigcannons:bag_of_grapeshot 2 :: Hold explosive, shrapnel or grapeshot rounds"]
 rewards = ["coins 256"]
 
 [[q]]
