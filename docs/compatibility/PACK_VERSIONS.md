@@ -1,6 +1,6 @@
 # Server pack versions (generated)
 
-Generated 2026-12-19 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
+Generated 2026-12-20 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
 Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layers 0..N started and stopped cleanly in CI.
 
 | Layer | Mod | Version | Side | Mod ids in jar | License | Added because | Boot |
@@ -23,13 +23,17 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 | 4 | [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | 1.21.1-1.3.4 | both | farmersdelight | MIT | listed | pass |
 | 4 | [Serene Seasons](https://modrinth.com/mod/serene-seasons) | 10.1.0.9 | both | sereneseasons | LicenseRef-All-Rights-Reserved | listed | pass |
 | 4 | [GlitchCore](https://modrinth.com/mod/glitchcore) | 2.1.0.2 | both | glitchcore | LicenseRef-All-Rights-Reserved | needed by serene-seasons | pass |
+| 5 | [Create: Numismatics](https://modrinth.com/mod/numismatics) | 1.1.0+neoforge-mc1.21.1 | both | numismatics | LGPL-3.0-only | listed | pass |
+| 5 | [Odyssey Quests](https://modrinth.com/mod/odyssey-quests) | 2.0.3 | both | heracles | MIT | listed | pass |
+| 5 | [Resourceful Lib](https://modrinth.com/mod/resourceful-lib) | 3.0.12 | both | resourcefullib | MIT | needed by odyssey-quests | pass |
 
 ## Boot results
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 15s / 12s |  |
-| 0..1 | pass | 5 | 21s / 18s |  |
-| 0..2 | pass | 14 | 24s / 18s |  |
-| 0..3 | pass | 16 | 27s / 21s |  |
-| 0..4 | pass | 19 | 27s / 21s |  |
+| 0..0 | pass | 1 | 24s / 18s |  |
+| 0..1 | pass | 5 | 33s / 24s |  |
+| 0..2 | pass | 14 | 36s / 28s |  |
+| 0..3 | pass | 16 | 39s / 30s |  |
+| 0..4 | pass | 19 | 42s / 27s |  |
+| 0..5 | pass | 22 | 43s / 30s |  |
