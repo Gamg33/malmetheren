@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:arcane_anvil",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Arcane Anvil\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Imbue a weapon with a spell, upgrade armour with school orbs. Gear that changes how you play, not just how hard you hit."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.inscription"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:arcane_anvil",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft an arcane anvil"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

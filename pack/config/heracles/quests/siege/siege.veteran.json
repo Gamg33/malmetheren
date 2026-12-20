@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond_sword",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Veteran Defenders\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Win five sieges. The covenant grows harder each time, and its rewards richer."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          252,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "siege.commander",
+    "siege.victory"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Win five sieges",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.siege.won.5",
+          "title": "Siege milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:crossbow",
+              "count": 1
+            }
+          },
+          "description": "Credited to every defender present when the wave or siege resolves."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" are veteran siege defenders.\", \"color\": \"gold\"}]"
+    }
+  }
+}

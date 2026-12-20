@@ -1,0 +1,183 @@
+[chapter]
+id = "settlement"
+title = "Town and Banner"
+icon = "minecraft:white_banner"
+order = 40
+kind = "guild"
+summary = """
+Your settlement's growth through the five charter tiers of the master plan: Outpost, Village, Town, Stronghold,
+Citadel. The Town Hall checks a few marked facilities at upgrade time and never your architecture. Cooperative,
+no offline raids, no daily chores.
+"""
+
+[[q]]
+id = "founded"
+title = "Outpost"
+icon = "minecraft:white_banner"
+deps = ["act1.town_raised"]
+notify = true
+text = """
+Tier 1. Your charter grants a claim, a notice board and basic defence. Everything else is up to you.
+"""
+tasks = ["event town.founded :: Found a settlement"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "beds"
+title = "Room for Everyone"
+icon = "minecraft:red_bed"
+deps = ["founded"]
+text = """
+Beds for every member and a couple spare for guests.
+"""
+tasks = ["item #minecraft:beds 4 :: Gather 4 beds"]
+rewards = ["coins 32", "crate builder"]
+
+[[q]]
+id = "stockpile"
+title = "The Stockpile"
+icon = "minecraft:barrel"
+deps = ["founded"]
+text = """
+A marked stockpile where members deposit materials, food and ammunition for town projects. Only what you actually
+put in counts.
+"""
+tasks = ["item minecraft:barrel 8", "check :: Our stockpile is marked"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "citizens"
+title = "Citizens"
+icon = "minecraft:player_head"
+deps = ["founded"]
+text = """
+Add companions to the charter with roles: mayor, officer, builder, quartermaster, member. Permissions are explicit.
+"""
+tasks = ["event town.members.3 :: Have three members in your settlement"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "workshop"
+title = "The Workshop"
+icon = "minecraft:smithing_table"
+deps = ["stockpile"]
+text = """
+A workshop for repair and crafting: crafting table, smithing table, anvil, and room for Create machines.
+"""
+tasks = ["item minecraft:smithing_table", "item minecraft:anvil", "check :: Our workshop is marked"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "kitchen"
+title = "The Common Kitchen"
+icon = "farmersdelight:cooking_pot"
+deps = ["stockpile"]
+text = """
+A shared kitchen with a cooking pot and stove, and a field that feeds it.
+"""
+tasks = ["item farmersdelight:cooking_pot", "check :: Our kitchen and field are marked"]
+rewards = ["coins 64", "crate larder"]
+
+[[q]]
+id = "walls"
+title = "Walls"
+icon = "minecraft:stone_brick_wall"
+deps = ["workshop"]
+text = """
+A wall with gates. In a siege, gates are the marked objectives breachers go for, so make them strong and covered.
+"""
+tasks = ["item minecraft:stone_brick_wall 64", "check :: Our walls and gates are built"]
+rewards = ["coins 128", "crate builder"]
+
+[[q]]
+id = "tier2"
+title = "Village"
+icon = "minecraft:bell"
+deps = ["beds", "citizens", "kitchen", "workshop"]
+notify = true
+text = """
+Tier 2: stable food, a workshop and materials. Unlocks smith and kitchen functions, a garrison, walls and trade
+contracts.
+"""
+tasks = ["event town.tier.2 :: Upgrade to Village"]
+rewards = ["coins 256", "crate supply_t2", "announce raised their settlement to a Village."]
+
+[[q]]
+id = "watchtower"
+title = "Watchtower"
+icon = "minecraft:spyglass"
+deps = ["tier2", "walls"]
+text = """
+A tall tower with a view of the approaches: in a siege it gives early warning and scouting information.
+"""
+tasks = ["check :: Our watchtower is marked"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "forge"
+title = "The Town Forge"
+icon = "minecraft:blast_furnace"
+deps = ["tier2"]
+text = """
+A forge for metals and repairs: blast furnace, anvil and fuel store.
+"""
+tasks = ["item minecraft:blast_furnace", "check :: Our forge is marked"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "air_dock"
+title = "Air Dock"
+icon = "minecraft:scaffolding"
+deps = ["tier2", "skywrights.dock"]
+text = """
+A registered air dock at your town. Route contracts can start and end here.
+"""
+tasks = ["event town.dock :: Register an air dock"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "tier3"
+title = "Town"
+icon = "minecraft:lectern"
+deps = ["watchtower", "forge", "air_dock"]
+notify = true
+text = """
+Tier 3: an air dock, a forge, a watchtower and a boss mark from a chapter dungeon. Unlocks crew-supported defences,
+upgrade research and the siege invitation.
+"""
+tasks = ["event town.tier.3 :: Upgrade to Town"]
+rewards = ["coins 512", "crate supply_t3", "announce raised their settlement to a Town."]
+
+[[q]]
+id = "tier4"
+title = "Stronghold"
+icon = "minecraft:iron_block"
+deps = ["tier3", "siege.victory"]
+text = """
+Tier 4: a completed covenant siege, a reinforced core and full supply readiness. Unlocks artillery emplacements,
+coordinated waves and advanced rituals.
+"""
+tasks = ["event town.tier.4 :: Upgrade to Stronghold"]
+rewards = ["coins 1024", "crate supply_t4", "announce raised their settlement to a Stronghold."]
+
+[[q]]
+id = "trade_route"
+title = "Regional Trade"
+icon = "minecraft:chest_minecart"
+deps = ["tier3", "logistics.track"]
+text = """
+Link your town to another settlement or site by rail or air, with a regular freight run.
+"""
+tasks = ["check :: Our town has a regular freight route"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "monument"
+title = "A Monument"
+icon = "minecraft:chiseled_stone_bricks"
+deps = ["tier3"]
+text = """
+Build something for no reason except pride: a statue, a bell tower, a garden. Towns are for living in.
+"""
+tasks = ["check :: We built a monument"]
+rewards = ["coins 128", "crate builder"]

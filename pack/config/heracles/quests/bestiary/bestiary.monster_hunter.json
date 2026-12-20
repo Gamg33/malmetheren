@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond_sword",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Monster Hunter\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Kill one of every hostile monster (the vanilla Monsters Hunted achievement). The Guild will frame your ledger."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.beasts",
+    "bestiary.corrupted",
+    "bestiary.creepers",
+    "bestiary.illagers_2",
+    "bestiary.undead_1",
+    "bestiary.undead_2"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/kill_all_mobs"
+      ],
+      "title": "Defeat every kind of hostile monster"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" has hunted every monster in the Realms.\", \"color\": \"gold\"}]"
+    }
+  }
+}

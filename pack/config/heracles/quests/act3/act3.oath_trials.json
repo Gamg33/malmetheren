@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:golden_sword",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Oath Trials\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Each alcove holds a trial: courage, patience, mercy. The knights wake for those who complete all three."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          72,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.barrow"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Stand the trials and best the barrow knights",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.boss.barrow_knights",
+          "title": "Defeat a named foe",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:wither_skeleton_skull",
+              "count": 1
+            }
+          },
+          "description": "Every party member within the arena gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gold_nugget",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Oath Token",
+            "italic": false,
+            "color": "yellow"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Proof that you stood the trials",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "of the Barrow of Oaths.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 300
+    }
+  }
+}

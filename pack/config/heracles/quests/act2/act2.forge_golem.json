@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Forge Golem\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Armoured, slow and furious. Its plates break under heavy blows; when it vents steam, its core is open.",
+      "Strike then, and step back when it glows."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          144,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.gear_gate"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Defeat the forge golem",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.boss.forge_golem",
+          "title": "Defeat a named foe",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:wither_skeleton_skull",
+              "count": 1
+            }
+          },
+          "description": "Every party member within the arena gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:tripwire_hook",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Foundry Gate Key",
+            "italic": false,
+            "color": "gold"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Cut from a forge golem's core.",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "Opens the supply vault of the Buried Foundry.",
+              "italic": true,
+              "color": "gray"
+            }
+          ]
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 300
+    }
+  }
+}

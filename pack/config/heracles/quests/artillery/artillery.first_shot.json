@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:tnt",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Fire!\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Fire your cannon at a target range. Mind the backblast, and never aim at a friend's build."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.powder"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "My cannon fired"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 200
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Full Purse\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Save up a cog's worth of coin (64 spurs). Coins stack, trade and sit in vendors like any item."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.no_mining"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "numismatics:cog",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Hold a cog"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    }
+  }
+}

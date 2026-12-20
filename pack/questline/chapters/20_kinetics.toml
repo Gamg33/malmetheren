@@ -1,0 +1,208 @@
+[chapter]
+id = "kinetics"
+title = "Workshop I: Kinetics"
+icon = "create:cogwheel"
+order = 20
+kind = "guild"
+summary = """
+Create's andesite age: wrench and goggles, andesite alloy, shafts and cogs, the first power source, millstones,
+presses, mixers, belts, saws, drills, fans and contraptions. Ends with a Licensed Engineer and opens the Skywrights
+and the brass workshop.
+"""
+
+[[q]]
+id = "kit"
+title = "Engineer's Kit"
+icon = "create:wrench"
+deps = ["prologue.chapters"]
+notify = true
+text = """
+Create builds machines out of rotation. A wrench turns and picks up parts; engineer's goggles show speed and stress.
+Ponder any Create item (hold W over it in your inventory) to see an animated lesson.
+"""
+tasks = ["item create:wrench", "item create:goggles"]
+rewards = ["coins 32", "crate engineer"]
+
+[[q]]
+id = "alloy"
+title = "Andesite Alloy"
+icon = "create:andesite_alloy"
+deps = ["kit"]
+text = """
+Andesite and iron nuggets (or zinc) make andesite alloy, the bones of every early machine. Sixteen will get you far.
+"""
+tasks = ["item create:andesite_alloy 16"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "shafts"
+title = "Shafts and Cogs"
+icon = "create:shaft"
+deps = ["alloy"]
+text = """
+Shafts carry rotation in a line; cogwheels pass it sideways and change speed with large cogwheels.
+"""
+tasks = ["item create:shaft 16", "item create:cogwheel 8", "item create:large_cogwheel 2"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "power"
+title = "First Power"
+icon = "create:water_wheel"
+deps = ["shafts"]
+text = """
+Every machine needs a source: a water wheel in a stream, a windmill on a bearing, or a hand crank to get started.
+"""
+tasks = ["any: item create:water_wheel | item create:windmill_bearing | item create:hand_crank | item create:large_water_wheel :: Build a rotation source"]
+rewards = ["coins 64", "xp 100"]
+
+[[q]]
+id = "stress"
+title = "Know Your Limits"
+icon = "create:goggles"
+deps = ["power"]
+text = """
+Each source supplies stress units, each machine draws them. Look at a network with goggles on; if it is
+overstressed, everything stops. A gearbox and a stressometer help.
+"""
+tasks = ["item create:gearbox", "item create:stressometer"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "millstone"
+title = "Grind It Down"
+icon = "create:millstone"
+deps = ["power"]
+text = """
+A millstone grinds wheat to flour, flowers to dye and gravel to flint. Feed it from the top.
+"""
+tasks = ["item create:millstone", "item create:wheat_flour 16"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "press"
+title = "Pressed Metal"
+icon = "create:mechanical_press"
+deps = ["power"]
+text = """
+A mechanical press over a depot or belt flattens ingots into sheets.
+"""
+tasks = ["item create:mechanical_press", "item create:iron_sheet 8"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "mixer"
+title = "Mix It Up"
+icon = "create:mechanical_mixer"
+deps = ["press"]
+text = """
+A mixer over a basin combines ingredients, and with a press makes compacted goods. Andesite alloy by the stack,
+dough, later brass.
+"""
+tasks = ["item create:mechanical_mixer", "item create:basin"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "belts"
+title = "Conveyors"
+icon = "create:belt_connector"
+deps = ["shafts"]
+text = """
+Belts move items between machines. Depots hold them in place; funnels put them in and take them out.
+"""
+tasks = ["item create:belt_connector 8", "item create:depot 2", "item create:andesite_funnel 4"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "saw"
+title = "Timber"
+icon = "create:mechanical_saw"
+deps = ["belts"]
+text = """
+A mechanical saw cuts logs into planks on a belt, or fells whole trees when it moves on a contraption.
+"""
+tasks = ["item create:mechanical_saw"]
+rewards = ["coins 64", "item minecraft:oak_log 16"]
+
+[[q]]
+id = "drill"
+title = "Mechanical Drill"
+icon = "create:mechanical_drill"
+deps = ["power"]
+text = """
+A drill on a powered shaft breaks the block in front of it. Point it at a cobblestone generator and you will never
+mine stone by hand again.
+"""
+tasks = ["item create:mechanical_drill"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "crushing"
+title = "Crushing Wheels"
+icon = "create:crushing_wheel"
+deps = ["millstone", "mixer"]
+text = """
+A pair of crushing wheels spinning toward each other turns raw ore into crushed ore and a bonus: more metal per ore
+than smelting alone.
+"""
+tasks = ["item create:crushing_wheel 2", "item create:crushed_raw_iron 8"]
+rewards = ["coins 128", "crate supply_t2"]
+
+[[q]]
+id = "fans"
+title = "Wind of Change"
+icon = "create:encased_fan"
+deps = ["belts"]
+text = """
+An encased fan blowing through water washes, through lava or fire smelts, through soul fire hauls. Bulk processing
+without a single furnace.
+"""
+tasks = ["item create:encased_fan 2"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "farm"
+title = "Machines in the Field"
+icon = "create:mechanical_harvester"
+deps = ["saw"]
+text = """
+Harvesters and ploughs on a moving contraption reap and till as they pass. Farmers and engineers, meet.
+"""
+tasks = ["item create:mechanical_harvester 2", "item create:mechanical_plough"]
+rewards = ["coins 64", "crate larder"]
+
+[[q]]
+id = "contraption"
+title = "It Moves!"
+icon = "create:mechanical_piston"
+deps = ["drill", "belts"]
+text = """
+Pistons, bearings and gantries move whole structures. Glue blocks together with super glue and set them in motion.
+Everything the Skywrights fly starts with this idea.
+"""
+tasks = ["item create:mechanical_piston", "item create:mechanical_bearing", "item create:super_glue"]
+rewards = ["coins 128", "xp 150"]
+
+[[q]]
+id = "casing"
+title = "Cased In"
+icon = "create:andesite_casing"
+deps = ["alloy"]
+text = """
+Andesite casings make encased shafts, chain drives and tidy machines. Sixteen for a proper workshop wall.
+"""
+tasks = ["item create:andesite_casing 16"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "licence"
+title = "Licensed Engineer"
+icon = "minecraft:paper"
+deps = ["contraption", "crushing", "fans", "stress", "casing"]
+notify = true
+text = """
+You understand rotation, stress, processing and motion. The Guild stamps your licence (or a second copy, if the
+Buried Foundry got there first). The brass workshop and the Skywrights' Guild are open to you.
+"""
+tasks = ["check :: Stamp my licence"]
+rewards = ["item @engineer_licence", "coins 512", "crate engineer", "announce is a Licensed Engineer."]

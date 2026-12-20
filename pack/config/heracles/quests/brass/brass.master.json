@@ -1,0 +1,110 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:brass_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Master of Brass\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "You build machines that build machines. The trains and package networks of the third workshop are next."
+    ],
+    "groups": {
+      "Workshop II: Brass and Precision": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.arm",
+    "brass.crafters",
+    "brass.deployer",
+    "brass.display",
+    "brass.schematic",
+    "brass.smart",
+    "brass.speed",
+    "brass.steam"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim the title"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Precision engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 4
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:electron_tube",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Master of Brass.\", \"color\": \"gold\"}]"
+    }
+  }
+}

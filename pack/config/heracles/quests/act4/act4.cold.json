@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:leather_boots",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Dressed for the Heights\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Powder snow swallows the unprepared. Learn to walk on it."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.frostwatch"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/walk_on_powder_snow_with_leather_boots"
+      ],
+      "title": "Walk on powder snow in leather boots"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:leather_chestplate",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:trader_llama_spawn_egg",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Wandering Merchant\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wandering traders bring rare plants and odd goods. Strike up a conversation."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.purse"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:entity_interaction",
+      "entity": "minecraft:wandering_trader",
+      "title": "Talk to a wandering trader"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

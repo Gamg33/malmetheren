@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:hopper",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Deepwheel Excavator\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "An open quarry and a drill pad where a great excavator once ate through the mountain. The rig is a husk; the Guild wants it working again, built by people who understand rotation."
+    ],
+    "groups": {
+      "Act II: The Ironspine": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act2.mine_gate"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.deepwheel_excavator",
+      "title": "Discover Deepwheel Excavator",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

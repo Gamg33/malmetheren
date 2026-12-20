@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:bank_terminal",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Open an Account\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A bank terminal holds your coin in an account that cannot be lost on death. Deposit some savings."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.purse"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "numismatics:bank_terminal",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft or find a bank terminal"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "I deposited coin in my account"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

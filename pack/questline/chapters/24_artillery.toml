@@ -1,0 +1,148 @@
+[chapter]
+id = "artillery"
+title = "Artillery Corps"
+icon = "createbigcannons:cannon_mount"
+order = 24
+kind = "guild"
+summary = """
+Create Big Cannons: cast iron and bronze, barrels, chambers and breeches built with the cannon builder, mounts,
+powder charges and shells. Stationary emplacements for town defence first; cannons on moving ships are an
+experiment, never a requirement.
+"""
+
+[[q]]
+id = "corps"
+title = "The Artillery Corps"
+icon = "createbigcannons:cannon_mount"
+deps = ["brass.brass"]
+notify = true
+text = """
+Cannons are built, not crafted: cast or bored barrel sections assembled on a mount. Heavy, loud and the answer to
+armoured siege breakers.
+"""
+tasks = ["check :: Enlist"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "cast_iron"
+title = "Cast Iron"
+icon = "createbigcannons:cast_iron_ingot"
+deps = ["corps"]
+text = """
+Cast iron is the cannon-maker's first metal.
+"""
+tasks = ["item createbigcannons:cast_iron_ingot 16"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "mount"
+title = "Cannon Mount"
+icon = "createbigcannons:cannon_mount"
+deps = ["cast_iron"]
+text = """
+The mount holds and aims the cannon. Power it with rotation to traverse and elevate.
+"""
+tasks = ["item createbigcannons:cannon_mount"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "barrel"
+title = "Barrel and Chamber"
+icon = "createbigcannons:cast_iron_cannon_barrel"
+deps = ["cast_iron"]
+text = """
+Barrels and chambers make up the cannon's length. Longer guns, more charges, more range.
+"""
+tasks = ["item createbigcannons:cast_iron_cannon_barrel 2", "item createbigcannons:cast_iron_cannon_chamber"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "builder"
+title = "The Cannon Builder"
+icon = "createbigcannons:cannon_builder"
+deps = ["barrel", "mount"]
+text = """
+The cannon builder pushes the pieces together and welds them into one gun.
+"""
+tasks = ["item createbigcannons:cannon_builder"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "powder"
+title = "Powder and Shot"
+icon = "createbigcannons:powder_charge"
+deps = ["builder"]
+text = """
+Load from the breech: powder charges first, then the shell. Solid shot punches through armour and walls.
+"""
+tasks = ["item createbigcannons:powder_charge 8", "item createbigcannons:solid_shot 4"]
+rewards = ["coins 128", "crate munitions"]
+
+[[q]]
+id = "first_shot"
+title = "Fire!"
+icon = "minecraft:tnt"
+deps = ["powder"]
+text = """
+Fire your cannon at a target range. Mind the backblast, and never aim at a friend's build.
+"""
+tasks = ["check :: My cannon fired"]
+rewards = ["coins 256", "xp 200"]
+
+[[q]]
+id = "explosive"
+title = "High Explosive"
+icon = "createbigcannons:he_shell"
+deps = ["first_shot"]
+text = """
+High-explosive shells for crowds, shrapnel for fodder, grapeshot for the close fight.
+"""
+tasks = ["any: item createbigcannons:he_shell 2 | item createbigcannons:shrapnel_shell 2 | item createbigcannons:bag_of_grapeshot 2 :: Hold explosive, shrapnel or grapeshot rounds"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "autoload"
+title = "Automatic Loading"
+icon = "create:mechanical_arm"
+deps = ["first_shot", "brass.arm"]
+text = """
+Belts, arms and deployers can load a cannon between shots. A gun crew of machines.
+"""
+tasks = ["check :: My cannon is loaded by machines"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "emplacement"
+title = "Gun Emplacement"
+icon = "minecraft:stone_brick_wall"
+deps = ["first_shot", "settlement.tier3"]
+text = """
+Build a permanent emplacement on your town wall covering an approach route. In a siege, crews here break the
+breachers before they reach the gate.
+"""
+tasks = ["check :: My town has a covered gun emplacement"]
+rewards = ["coins 512", "crate munitions"]
+
+[[q]]
+id = "gunship"
+title = "Gunship (Experimental)"
+icon = "minecraft:phantom_membrane"
+deps = ["emplacement", "skywrights.barge"]
+text = """
+Cannons aboard a moving airship are untested on this server. Try it on a throwaway ship far from anything you love,
+and tell the admins what happened. Not needed for any other quest.
+"""
+tasks = ["check :: I tested a cannon on a ship and reported back"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "master"
+title = "Master Gunner"
+icon = "createbigcannons:cannon_mount"
+deps = ["explosive", "autoload", "emplacement"]
+notify = true
+text = """
+Your guns are built, fed and placed. The War Council will want you on the wall.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "announce is a Master Gunner."]

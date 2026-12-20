@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:anvil",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Mend and Combine\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "An anvil combines enchantments and repairs gear; a grindstone strips enchantments back into experience."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arms.enchanting"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:anvil",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:grindstone",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

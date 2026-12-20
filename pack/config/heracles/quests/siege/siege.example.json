@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone_brick_wall",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Emberwatch Under Siege\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Guild keeps a model of a defended town: curtain walls, a gatehouse, tower sites, three attack lanes and a ward core. Walk it and copy what you like."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "siege.council"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.emberwatch_siege",
+      "title": "Discover Emberwatch Under Siege",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

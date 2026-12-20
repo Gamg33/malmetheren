@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:oak_log",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Timber Order\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "64 logs of any wood."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "#minecraft:logs",
+      "amount": 64,
+      "collection": "MANUAL",
+      "title": "Deliver 64 logs"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+[chapter]
+id = "act1"
+title = "Act I: The Hearthvale Frontier"
+icon = "minecraft:oak_sapling"
+order = 1
+kind = "campaign"
+summary = """
+Secure the frontier. Meet the farmers of Greenwheel, the villagers beyond, the pillagers who prey on them, and
+the Guild that offers you land of your own at Emberwatch. Ends with a founded settlement and Acts II and III open
+side by side.
+"""
+
+[[q]]
+id = "outset"
+title = "Beyond the Threshold"
+icon = "minecraft:leather_boots"
+deps = ["prologue.banner"]
+notify = true
+text = """
+Hearthvale is fertile, open and mostly friendly by day. Walk it. Every eight to twelve minutes on foot you
+should stumble on something worth a look: a shrine, a cabin, a ruin.
+"""
+tasks = ["travel walk 2 :: Walk 2 km"]
+rewards = ["coins 32", "item minecraft:cooked_beef 8"]
+
+[[q]]
+id = "greenwheel"
+title = "Greenwheel Farmstead"
+icon = "minecraft:wheat"
+deps = ["outset"]
+text = """
+Three terraces of fields, a mill race and a waterwheel: Greenwheel feeds the hall. Its farmers are glad of
+visitors and gladder of help.
+"""
+tasks = ["discover greenwheel_farmstead"]
+rewards = ["coins 64", "crate larder"]
+
+[[q]]
+id = "harvest_hands"
+title = "Hands for the Harvest"
+icon = "minecraft:hay_block"
+deps = ["greenwheel"]
+text = """
+The granary is low before the cold months. Bring Greenwheel a harvest of grain; press Submit to hand it over.
+Farming is a full road through this world: see Hearth and Harvest.
+"""
+tasks = ["submit minecraft:wheat 32 :: Deliver 32 wheat"]
+rewards = ["coins 64", "item farmersdelight:cooking_pot"]
+
+[[q]]
+id = "village"
+title = "Neighbours"
+icon = "minecraft:emerald"
+deps = ["outset"]
+text = """
+Villages still dot the frontier, stubborn and self-reliant. Find one. Their trades are a fair road to gear and
+enchanted books for anyone who would rather barter than dig.
+"""
+tasks = ["structure #minecraft:village :: Find a village"]
+rewards = ["coins 64", "xp 100"]
+
+[[q]]
+id = "barter"
+title = "A Fair Bargain"
+icon = "minecraft:emerald"
+deps = ["village"]
+text = """
+Trade with a villager. Anything at all.
+"""
+tasks = ["advancement minecraft:adventure/trade :: Trade with a villager"]
+rewards = ["coins 32", "item minecraft:emerald 4"]
+
+[[q]]
+id = "iron"
+title = "The Iron Age"
+icon = "minecraft:iron_ingot"
+deps = ["outset"]
+text = """
+Iron opens everything: tools, armour, Create machines. Three roads, as always: dig and smelt ore, buy ingots at
+the Exchange, or earn them from crates and contracts.
+"""
+tasks = ["item minecraft:iron_ingot 12 :: Carry 12 iron ingots"]
+rewards = ["coins 32", "item minecraft:bucket"]
+
+[[q]]
+id = "emberwatch"
+title = "Emberwatch Outpost"
+icon = "minecraft:campfire"
+deps = ["outset"]
+text = """
+On a rise east of the hall, the Guild has staked out Emberwatch: a palisade, four watchtowers and open plots
+waiting for settlers. It is meant to be someone's home. Perhaps yours.
+"""
+tasks = ["discover emberwatch_outpost"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "guild_offer"
+title = "The Guild's Offer"
+icon = "minecraft:paper"
+deps = ["emberwatch", "iron"]
+text = """
+The Free Town Guild will charter any party that can hold land: a Town Hall, a claim, a stockpile and beds.
+You can raise your hall at Emberwatch or on any unclaimed, approved land. Towns are cooperative; nobody can
+attack yours while you are away.
+"""
+tasks = ["check :: Accept the Guild's charter"]
+rewards = ["item @town_charter", "coins 32"]
+
+[[q]]
+id = "town_raised"
+title = "Raise the Hall"
+icon = "minecraft:white_banner"
+deps = ["guild_offer"]
+notify = true
+text = """
+Place your Town Hall, name your settlement and add your companions. Build however you like inside the claim:
+the hall only checks for a few marked facilities when you upgrade, never your architecture.
+Town and Banner follows your settlement from here.
+"""
+tasks = ["event town.founded :: Found a settlement"]
+rewards = ["coins 256", "crate builder", "announce founded a settlement on the Hearthvale frontier."]
+
+[[q]]
+id = "first_contract"
+title = "Work for Hire"
+icon = "minecraft:writable_book"
+deps = ["prologue.war_room"]
+text = """
+The contract board in the Wayfarer Hall always has work: hunts, deliveries, escorts, salvage. Pick one, finish
+it and turn it in. Contracts pay coin and Guild standing.
+"""
+tasks = ["event contract.completed :: Complete a board contract"]
+rewards = ["coins 64", "xp 100"]
+
+[[q]]
+id = "scouts"
+title = "Wanted: Pillager Scouts"
+icon = "minecraft:crossbow"
+deps = ["village"]
+text = """
+Grey-cloaked raiders have been watching the villages. The Guild pays for every scout who stops watching.
+"""
+tasks = ["kill minecraft:pillager 6 :: Defeat 6 pillagers"]
+rewards = ["coins 128", "crate munitions"]
+
+[[q]]
+id = "outpost"
+title = "Burn Their Banner"
+icon = "minecraft:ominous_bottle"
+deps = ["scouts"]
+text = """
+The raiders answer to an outpost tower. Find it, bring down their captain and break their hold on Hearthvale.
+Be warned: a captain's banner carries a curse that calls a raid on the next village you enter. Be ready to
+defend it, or drink milk first.
+"""
+tasks = ["structure minecraft:pillager_outpost :: Find a pillager outpost", "advancement minecraft:adventure/voluntary_exile :: Defeat a raid captain"]
+rewards = ["coins 256", "xp 200"]
+
+[[q]]
+id = "long_night"
+title = "The Long Night"
+icon = "minecraft:bone"
+deps = ["prologue.night"]
+text = """
+Hold a stretch of road through the dark. Torches and walls help; so do friends.
+"""
+tasks = ["kill minecraft:zombie 15 :: Defeat 15 zombies", "kill minecraft:skeleton 10 :: Defeat 10 skeletons"]
+rewards = ["coins 128", "xp 200"]
+
+[[q]]
+id = "road"
+title = "Lay the Road"
+icon = "minecraft:stone_bricks"
+deps = ["town_raised"]
+text = """
+A settlement is only as strong as the road that feeds it. Pave a path between your hall and the Wayfarer Hall,
+or to the nearest village. Lanterns every so often keep it safe at night.
+"""
+tasks = ["item minecraft:stone_bricks 64 :: Gather 64 stone bricks (or buy them)", "check :: The road is laid"]
+rewards = ["crate builder", "coins 64"]
+
+[[q]]
+id = "act_end"
+title = "The Frontier Holds"
+icon = "minecraft:golden_apple"
+deps = ["town_raised", "outpost", "harvest_hands", "first_contract", "long_night"]
+notify = true
+text = """
+Hearthvale is safer for your work: farms fed, raiders scattered, a hall raised under your own banner.
+Two roads lead on. North, the Ironspine mountains and their silent foundry. West, the Verdant March and its
+lantern-lit ruins. Take either first; both will be needed.
+"""
+tasks = ["check :: Look to the mountains and the forest"]
+rewards = ["coins 1024", "crate supply_t2", "xp 500", "announce secured the Hearthvale frontier (Act I complete)."]

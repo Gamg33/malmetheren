@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:millstone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Grind It Down\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A millstone grinds wheat to flour, flowers to dye and gravel to flint. Feed it from the top."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.power"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:millstone",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:wheat_flour",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

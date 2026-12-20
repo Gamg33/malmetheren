@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:crossbow",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"At a Distance\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Land a bow shot on something far away."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arms.kit"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/shoot_arrow"
+      ],
+      "title": "Hit something with an arrow"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:arrow",
+        "count": 32
+      }
+    }
+  }
+}

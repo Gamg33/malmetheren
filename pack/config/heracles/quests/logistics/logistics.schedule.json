@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:schedule",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"On Schedule\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A schedule tells a train where to go, how long to wait and when to leave. Automate a run."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.controls"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:schedule",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "A train runs on its own schedule"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

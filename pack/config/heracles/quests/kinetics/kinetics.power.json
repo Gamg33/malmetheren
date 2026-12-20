@@ -1,0 +1,81 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:water_wheel",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"First Power\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Every machine needs a source: a water wheel in a stream, a windmill on a bearing, or a hand crank to get started."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.shafts"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "create:water_wheel",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "create:windmill_bearing",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "create:hand_crank",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "create:large_water_wheel",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Build a rotation source"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

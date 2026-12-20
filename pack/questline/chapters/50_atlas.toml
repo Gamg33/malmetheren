@@ -1,0 +1,286 @@
+[chapter]
+id = "atlas"
+title = "Atlas of the Realms"
+icon = "minecraft:filled_map"
+order = 50
+kind = "world"
+summary = """
+Exploration for its own sake: the biomes of Terralith and vanilla, the structures of the overworld, the long roads
+and the far dimensions. Every quest is a reason to pack a bag and leave. Terralith biome ids are verified against
+the real jars in CI.
+"""
+
+[[q]]
+id = "cartographer"
+title = "The Cartographer"
+icon = "minecraft:cartography_table"
+deps = ["prologue.map"]
+text = """
+Carry an atlas of maps and add to it as you go. Each quest in this chapter is a page.
+"""
+tasks = ["item minecraft:cartography_table", "item minecraft:filled_map 4"]
+rewards = ["coins 32", "item minecraft:map 4"]
+
+[[q]]
+id = "walker"
+title = "Long Legs"
+icon = "minecraft:leather_boots"
+deps = ["cartographer"]
+text = """
+Walk 10 km. The best discoveries are between the places on the map.
+"""
+tasks = ["travel walk 10 :: Walk 10 km"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "rider"
+title = "Saddle Up"
+icon = "minecraft:saddle"
+deps = ["cartographer"]
+text = """
+Ride a horse 2 km.
+"""
+tasks = ["travel horse 2 :: Ride 2 km on horseback"]
+rewards = ["coins 64", "item minecraft:golden_carrot 8"]
+
+[[q]]
+id = "sailor"
+title = "By Boat"
+icon = "minecraft:oak_boat"
+deps = ["cartographer"]
+text = """
+Row 2 km. Rivers are the oldest roads.
+"""
+tasks = ["travel boat 2 :: Travel 2 km by boat"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "meadow"
+title = "Meadows and Groves"
+icon = "minecraft:cornflower"
+deps = ["cartographer"]
+text = """
+Find a meadow and a cherry grove.
+"""
+tasks = ["biome minecraft:meadow", "biome minecraft:cherry_grove"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "dry"
+title = "Sand and Sun"
+icon = "minecraft:sand"
+deps = ["cartographer"]
+text = """
+Cross a desert and a savanna.
+"""
+tasks = ["biome minecraft:desert", "biome #minecraft:is_savanna"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "wet"
+title = "Swamp and Jungle"
+icon = "minecraft:vine"
+deps = ["cartographer"]
+text = """
+Wade through a swamp and hack into a jungle.
+"""
+tasks = ["any: biome minecraft:swamp | biome minecraft:mangrove_swamp :: Enter a swamp", "biome #minecraft:is_jungle"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "cold"
+title = "Snow and Ice"
+icon = "minecraft:snowball"
+deps = ["cartographer"]
+text = """
+Find snowy plains and ice spikes.
+"""
+tasks = ["biome minecraft:snowy_plains", "biome minecraft:ice_spikes"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "peaks"
+title = "The High Peaks"
+icon = "minecraft:snow_block"
+deps = ["cold"]
+text = """
+Stand on frozen or jagged peaks.
+"""
+tasks = ["any: biome minecraft:jagged_peaks | biome minecraft:frozen_peaks | biome minecraft:stony_peaks :: Reach a high peak biome"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "mushroom"
+title = "The Mushroom Isle"
+icon = "minecraft:red_mushroom_block"
+deps = ["sailor"]
+text = """
+Somewhere at sea there are islands of giant mushrooms and gentle cows. Find one.
+"""
+tasks = ["biome minecraft:mushroom_fields"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "caves"
+title = "Under the World"
+icon = "minecraft:pointed_dripstone"
+deps = ["cartographer"]
+text = """
+Lush caves and dripstone caves, the two faces of the underworld.
+"""
+tasks = ["biome minecraft:lush_caves", "biome minecraft:dripstone_caves"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "terralith_1"
+title = "Strange Lands I"
+icon = "minecraft:amethyst_block"
+deps = ["meadow", "dry"]
+text = """
+Terralith shapes this world's wilder corners. Find a moonlit grove and the yellowstone springs.
+"""
+tasks = ["biome terralith:moonlight_grove", "biome terralith:yellowstone"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "terralith_2"
+title = "Strange Lands II"
+icon = "minecraft:magma_block"
+deps = ["terralith_1", "peaks"]
+text = """
+A volcano and a canyon of crystal.
+"""
+tasks = ["biome terralith:volcanic_peaks", "biome terralith:amethyst_canyon"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "terralith_3"
+title = "Strange Lands III"
+icon = "minecraft:cherry_leaves"
+deps = ["terralith_2"]
+text = """
+Sakura valleys, mirage isles and the skylands. The last of these is easier from an airship.
+"""
+tasks = ["biome terralith:sakura_valley", "biome terralith:mirage_isles", "biome #terralith:skylands :: Visit any skylands biome"]
+rewards = ["coins 512", "crate supply_t3"]
+
+[[q]]
+id = "village_types"
+title = "Five Kinds of Village"
+icon = "minecraft:bell"
+deps = ["dry", "cold"]
+text = """
+Plains, desert, savanna, snowy and taiga villages each build differently. Visit all five.
+"""
+tasks = ["structure minecraft:village_plains", "structure minecraft:village_desert", "structure minecraft:village_savanna", "structure minecraft:village_snowy", "structure minecraft:village_taiga"]
+rewards = ["coins 256", "item minecraft:emerald 8"]
+
+[[q]]
+id = "temples"
+title = "Temples"
+icon = "minecraft:chiseled_sandstone"
+deps = ["dry", "wet"]
+text = """
+A desert pyramid and a jungle temple, both trapped.
+"""
+tasks = ["structure minecraft:desert_pyramid", "structure minecraft:jungle_pyramid"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "wrecks"
+title = "Wrecks and Ruins"
+icon = "minecraft:heart_of_the_sea"
+deps = ["sailor"]
+text = """
+A shipwreck, an ocean ruin and some buried treasure.
+"""
+tasks = ["structure #minecraft:shipwreck", "structure #minecraft:ocean_ruin", "structure minecraft:buried_treasure"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "monument"
+title = "The Drowned Monument"
+icon = "minecraft:prismarine_bricks"
+deps = ["wrecks"]
+text = """
+Find an ocean monument. Its elder guardians are in the Bestiary.
+"""
+tasks = ["structure minecraft:monument"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "portals"
+title = "Broken Portals"
+icon = "minecraft:crying_obsidian"
+deps = ["cartographer"]
+text = """
+Someone tried to leave before you. Find a ruined portal.
+"""
+tasks = ["structure #minecraft:ruined_portal"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "trail"
+title = "Trail Ruins"
+icon = "minecraft:brush"
+deps = ["cartographer"]
+text = """
+Buried roads of an older people. Brush up some sherds.
+"""
+tasks = ["structure minecraft:trail_ruins", "advancement minecraft:adventure/salvage_sherd :: Brush a sherd out of suspicious ground"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "trials"
+title = "Trial Chambers"
+icon = "minecraft:trial_key"
+deps = ["caves"]
+text = """
+Copper halls full of spawners and breezes. Open a vault.
+"""
+tasks = ["structure minecraft:trial_chambers", "advancement minecraft:adventure/under_lock_and_key :: Unlock a vault with a trial key"]
+rewards = ["coins 256", "crate supply_t2"]
+
+[[q]]
+id = "igloo"
+title = "Igloo"
+icon = "minecraft:snow_block"
+deps = ["cold"]
+text = """
+Some igloos have a basement. Find an igloo.
+"""
+tasks = ["structure minecraft:igloo"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "mansion"
+title = "The Woodland Mansion"
+icon = "minecraft:dark_oak_log"
+deps = ["walker"]
+text = """
+Deep in a dark forest, a mansion full of illagers. A long trip; worth it.
+"""
+tasks = ["structure minecraft:mansion"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "bastion"
+title = "Bastion"
+icon = "minecraft:gilded_blackstone"
+deps = ["act5.nether"]
+text = """
+Find a bastion remnant in the Nether. Piglins guard their gold jealously.
+"""
+tasks = ["structure minecraft:bastion_remnant"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "explorer"
+title = "Every Corner"
+icon = "minecraft:diamond_boots"
+deps = ["terralith_3", "village_types", "temples", "monument", "mansion", "trials"]
+text = """
+Visit every vanilla biome (the vanilla Adventuring Time achievement). A grand tour for the dedicated.
+"""
+tasks = ["advancement minecraft:adventure/adventuring_time :: Visit every biome"]
+rewards = ["coins 2048", "announce has seen every corner of the world."]

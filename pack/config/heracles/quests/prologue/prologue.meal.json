@@ -1,0 +1,95 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Something Warm\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Hunger slows everything. Bake bread, cook meat or roast potatoes. The Hearth and Harvest chapter turns this into a craft: cooked meals give expedition buffs, and farms feed sieges."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.welcome"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "minecraft:bread",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "minecraft:cooked_beef",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "minecraft:cooked_porkchop",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "minecraft:baked_potato",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        },
+        "alt5": {
+          "type": "heracles:item",
+          "item": "minecraft:cooked_chicken",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        },
+        "alt6": {
+          "type": "heracles:item",
+          "item": "minecraft:cooked_mutton",
+          "amount": 6,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Carry six portions of cooked food"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wheat_seeds",
+        "count": 16
+      }
+    }
+  }
+}

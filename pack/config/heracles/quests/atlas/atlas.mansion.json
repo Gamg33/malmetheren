@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dark_oak_log",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Woodland Mansion\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Deep in a dark forest, a mansion full of illagers. A long trip; worth it."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.walker"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:mansion"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

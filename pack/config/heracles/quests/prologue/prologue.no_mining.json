@@ -1,0 +1,100 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:emerald",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"You Do Not Have to Mine\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A rule of this world: mining pays, but it is never required. Every common material has at least three roads:",
+      "dig it, build a machine that makes it, or earn it adventuring and trading.",
+      "Farm, hunt, cook, fly freight or clear ruins, then buy what you need. The Exchange and Standing Contracts chapters show how."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          108,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.coin"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Show me the other roads"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Frontier supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cobblestone",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:oak_log",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:bread",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:torch",
+            "count": 32
+          }
+        }
+      }
+    }
+  }
+}

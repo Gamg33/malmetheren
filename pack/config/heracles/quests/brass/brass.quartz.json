@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:polished_rose_quartz",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Rose Quartz\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Quartz soaked in redstone, then polished on sandpaper: polished rose quartz makes electron tubes, the brains of brass machines."
+    ],
+    "groups": {
+      "Workshop II: Brass and Precision": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.brass"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:polished_rose_quartz",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:electron_tube",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

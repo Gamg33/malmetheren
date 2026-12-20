@@ -1,0 +1,69 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_chestplate",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Iron Clad\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Helmet, chestplate, leggings, boots. Buy them, smith them or win them."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arms.kit"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_helmet",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_chestplate",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t3": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_leggings",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t4": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_boots",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

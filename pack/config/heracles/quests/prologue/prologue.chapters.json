@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Turn the Page\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "From here the book branches.",
+      "Campaign: Acts I to VI and the Epilogue, the story of the Realms.",
+      "Guilds: Callings, Arcane Studies, Arms, the Create workshops, the Skywrights, Artillery, Hearth and Harvest, Prospecting, the Exchange, Town and Banner, the War Council.",
+      "World: the Atlas, the Bestiary and Standing Contracts you can repeat for coin.",
+      "Follow whatever calls to you. The acts will wait."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          216,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.banner",
+    "prologue.no_mining"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Open the rest of the book"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 50
+    }
+  }
+}

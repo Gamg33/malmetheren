@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:scroll_forge",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Scroll Forge\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Ink, paper and a focus item turn into a scroll of the school you choose. The forge is where a caster stops relying on luck."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          144,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.inks"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:scroll_forge",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft a scroll forge"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

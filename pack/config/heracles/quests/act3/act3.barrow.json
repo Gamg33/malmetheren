@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:mossy_stone_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Barrow of Oaths\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A burial mound with broken arches and two stone knights at the door. Below, a crypt of challenge alcoves and a sword altar. The oaths sworn here still hold."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.march"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.barrow_of_oaths",
+      "title": "Discover The Barrow of Oaths",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

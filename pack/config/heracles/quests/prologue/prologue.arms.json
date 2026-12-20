@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_sword",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Arm Yourself\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Whatever your Calling, carry something sharp or something that shoots. Buy it at the Armory stall or make it."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.calling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "minecraft:stone_sword",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "minecraft:iron_sword",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "minecraft:stone_axe",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt4": {
+          "type": "heracles:item",
+          "item": "minecraft:iron_axe",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt5": {
+          "type": "heracles:item",
+          "item": "minecraft:bow",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt6": {
+          "type": "heracles:item",
+          "item": "minecraft:crossbow",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        },
+        "alt7": {
+          "type": "heracles:item",
+          "item": "minecraft:trident",
+          "amount": 1,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Carry a weapon"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:arrow",
+        "count": 16
+      }
+    }
+  }
+}

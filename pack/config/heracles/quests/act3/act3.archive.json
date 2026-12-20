@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lantern",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Lantern Archive\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Carved into the hillside under a ruined tower: a vaulted reading hall, a casting circle and a sealed corridor of stacks. The lanterns still burn; nobody knows who tends them."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.rootwoven"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.lantern_archive",
+      "title": "Discover The Lantern Archive",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:book",
+        "count": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_powder",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Fire Elementals\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Blazes hover and burn; magma cubes split and splash; ghasts shell you from across the lava.",
+      "Counter: fire resistance, snowballs for blazes, deflect the ghast's fireball."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          0,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:blaze"
+      },
+      "amount": 8
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:magma_cube"
+      },
+      "amount": 8
+    },
+    "t3": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:ghast"
+      },
+      "amount": 3
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

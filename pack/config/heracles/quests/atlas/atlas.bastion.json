@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gilded_blackstone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Bastion\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Find a bastion remnant in the Nether. Piglins guard their gold jealously."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          0,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:bastion_remnant"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

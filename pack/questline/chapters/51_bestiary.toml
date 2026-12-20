@@ -1,0 +1,205 @@
+[chapter]
+id = "bestiary"
+title = "Bestiary and Bounties"
+icon = "minecraft:zombie_head"
+order = 51
+kind = "world"
+summary = """
+The monster taxonomy of the master plan in quest form: undead, beasts, illagers, elementals, the corrupted and the
+deep, each with a readable counter and a Guild bounty. Kill counts are modest: this rewards meeting each foe, not
+grinding them.
+"""
+
+[[q]]
+id = "hunter"
+title = "The Hunter's Ledger"
+icon = "minecraft:writable_book"
+deps = ["prologue.night"]
+text = """
+The Guild pays bounties for knowledge as much as for kills. Each entry here teaches a foe's habits.
+"""
+tasks = ["advancement minecraft:adventure/kill_a_mob :: Defeat any hostile creature"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "undead_1"
+title = "Undead: The Shambling"
+icon = "minecraft:zombie_head"
+deps = ["hunter"]
+text = """
+Zombies come in hordes; husks in the desert hunger and never burn; drowned rise from rivers with tridents.
+Counter: steady blades, light, high ground.
+"""
+tasks = ["kill minecraft:zombie 20", "kill minecraft:husk 6", "kill minecraft:drowned 6"]
+rewards = ["coins 128", "crate munitions"]
+
+[[q]]
+id = "undead_2"
+title = "Undead: The Bowmen"
+icon = "minecraft:skeleton_skull"
+deps = ["hunter"]
+text = """
+Skeletons kite and shoot; strays slow you with frost arrows; bogged poison from the swamps.
+Counter: shields, cover, closing the distance.
+"""
+tasks = ["kill minecraft:skeleton 20", "kill minecraft:stray 6", "kill minecraft:bogged 4"]
+rewards = ["coins 128", "crate munitions"]
+
+[[q]]
+id = "phantoms"
+title = "Undead: Night Fliers"
+icon = "minecraft:phantom_membrane"
+deps = ["undead_2"]
+text = """
+Phantoms come for the sleepless. Counter: sleep, or a bow and a clear sky.
+"""
+tasks = ["kill minecraft:phantom 6"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "beasts"
+title = "Beasts of the Dark"
+icon = "minecraft:spider_eye"
+deps = ["hunter"]
+text = """
+Spiders climb walls and leap; cave spiders poison in narrow places; slimes split.
+Counter: open ground, fire, patience.
+"""
+tasks = ["kill minecraft:spider 15", "kill minecraft:cave_spider 6", "kill minecraft:slime 10"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "creepers"
+title = "The Silent Ones"
+icon = "minecraft:creeper_head"
+deps = ["hunter"]
+text = """
+Creepers make no noise until the hiss. Counter: awareness, a shield, a bow.
+"""
+tasks = ["kill minecraft:creeper 10"]
+rewards = ["coins 64", "item minecraft:tnt 2"]
+
+[[q]]
+id = "witches"
+title = "Hedge Witches"
+icon = "minecraft:cauldron"
+deps = ["beasts"]
+text = """
+Witches drink healing and throw poison. Counter: burst them before they drink.
+"""
+tasks = ["kill minecraft:witch 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "illagers_1"
+title = "Illagers: The Raiders"
+icon = "minecraft:crossbow"
+deps = ["hunter"]
+text = """
+Pillagers flank with crossbows; vindicators charge with axes.
+Counter: shields up, focus the axe first.
+"""
+tasks = ["kill minecraft:pillager 12", "kill minecraft:vindicator 6"]
+rewards = ["coins 256", "crate munitions"]
+
+[[q]]
+id = "illagers_2"
+title = "Illagers: The Conjurers"
+icon = "minecraft:totem_of_undying"
+deps = ["illagers_1"]
+text = """
+Evokers summon fangs and vexes and carry totems; ravagers break shields and lines.
+Counter: rush the caster, split around the beast.
+"""
+tasks = ["kill minecraft:evoker 2", "kill minecraft:ravager 1", "kill minecraft:vex 6"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "deep_ocean"
+title = "The Drowned Halls"
+icon = "minecraft:prismarine_shard"
+deps = ["undead_1"]
+text = """
+Guardians beam from afar; the elder guardian curses your mining. Counter: doors for air, the high windows, a party.
+"""
+tasks = ["kill minecraft:guardian 8", "kill minecraft:elder_guardian 1"]
+rewards = ["coins 512", "item minecraft:sponge 4"]
+
+[[q]]
+id = "breeze"
+title = "Wind Elementals"
+icon = "minecraft:breeze_rod"
+deps = ["hunter"]
+text = """
+Breezes leap and deflect arrows with wind. Counter: melee, and stay grounded.
+"""
+tasks = ["kill minecraft:breeze 4"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "fire"
+title = "Fire Elementals"
+icon = "minecraft:blaze_powder"
+deps = ["act5.nether"]
+text = """
+Blazes hover and burn; magma cubes split and splash; ghasts shell you from across the lava.
+Counter: fire resistance, snowballs for blazes, deflect the ghast's fireball.
+"""
+tasks = ["kill minecraft:blaze 8", "kill minecraft:magma_cube 8", "kill minecraft:ghast 3"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "piglins"
+title = "The Gold-Hungry"
+icon = "minecraft:gold_ingot"
+deps = ["act5.nether"]
+text = """
+Piglins trade if you wear gold and attack if you do not; brutes never trade. Counter: gold armour, or a party.
+"""
+tasks = ["kill minecraft:piglin_brute 2", "advancement minecraft:nether/distract_piglin :: Distract a piglin with gold"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "withered"
+title = "The Withered"
+icon = "minecraft:wither_skeleton_skull"
+deps = ["fire"]
+text = """
+Wither skeletons patrol the fortresses; their skulls call the Withered King.
+"""
+tasks = ["kill minecraft:wither_skeleton 10", "item minecraft:wither_skeleton_skull"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "corrupted"
+title = "The Corrupted"
+icon = "minecraft:ender_pearl"
+deps = ["hunter"]
+text = """
+Endermen take offence at a glance; silverfish pour from stone; endermites follow pearls. Counter: do not look up,
+water, a low ceiling.
+"""
+tasks = ["kill minecraft:enderman 8", "kill minecraft:silverfish 10"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "shulker"
+title = "Shell Dwellers"
+icon = "minecraft:shulker_shell"
+deps = ["epilogue.end_city"]
+text = """
+Shulkers float you into the sky. Counter: slow falling, a shield, quick feet.
+"""
+tasks = ["kill minecraft:shulker 6"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "monster_hunter"
+title = "Monster Hunter"
+icon = "minecraft:diamond_sword"
+deps = ["undead_1", "undead_2", "beasts", "illagers_2", "creepers", "corrupted"]
+text = """
+Kill one of every hostile monster (the vanilla Monsters Hunted achievement). The Guild will frame your ledger.
+"""
+tasks = ["advancement minecraft:adventure/kill_all_mobs :: Defeat every kind of hostile monster"]
+rewards = ["coins 2048", "announce has hunted every monster in the Realms."]

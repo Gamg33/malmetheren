@@ -1,0 +1,101 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:common_ink",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Five Inks\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Inks decide the rarity of the scrolls you forge: common, uncommon, rare, epic, legendary. Brew them in the alchemist's cauldron or find them. Start with the common and uncommon."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.scroll"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:common_ink",
+      "amount": 4,
+      "collection": "AUTOMATIC",
+      "title": "Hold 4 common ink"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:uncommon_ink",
+      "amount": 2,
+      "collection": "AUTOMATIC",
+      "title": "Hold 2 uncommon ink"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Arcane satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:amethyst_shard",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 8
+          }
+        }
+      }
+    }
+  }
+}

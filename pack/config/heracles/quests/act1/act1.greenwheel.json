@@ -1,0 +1,107 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wheat",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Greenwheel Farmstead\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Three terraces of fields, a mill race and a waterwheel: Greenwheel feeds the hall. Its farmers are glad of visitors and gladder of help."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.outset"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.greenwheel_farmstead",
+      "title": "Discover Greenwheel Farmstead",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Larder crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cooked_beef",
+            "count": 32
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:baked_potato",
+            "count": 48
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "farmersdelight:rice",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:honey_bottle",
+            "count": 8
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:pumpkin_pie",
+            "count": 16
+          }
+        }
+      }
+    }
+  }
+}

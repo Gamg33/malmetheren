@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:phantom_membrane",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Undead: Night Fliers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Phantoms come for the sleepless. Counter: sleep, or a bow and a clear sky."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.undead_2"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:phantom"
+      },
+      "amount": 6
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

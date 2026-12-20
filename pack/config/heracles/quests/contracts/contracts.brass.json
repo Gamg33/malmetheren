@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:brass_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Brass Order\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "32 brass ingots for the Skywrights' yards."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          360
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.brass",
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:brass_ingot",
+      "amount": 32,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

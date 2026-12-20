@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:brass_funnel",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Smart Logistics\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Brass funnels and tunnels filter and split. Sort a whole mine's output without a single hopper."
+    ],
+    "groups": {
+      "Workshop II: Brass and Precision": {
+        "position": [
+          144,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.casing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:brass_funnel",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:brass_tunnel",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

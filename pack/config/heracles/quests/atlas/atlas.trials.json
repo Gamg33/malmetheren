@@ -1,0 +1,105 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:trial_key",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Trial Chambers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Copper halls full of spawners and breezes. Open a vault."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          240
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.caves"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:trial_chambers"
+    },
+    "t2": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/under_lock_and_key"
+      ],
+      "title": "Unlock a vault with a trial key"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Expedition supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_alloy",
+            "count": 32
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:copper_ingot",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cooked_beef",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 16
+          }
+        }
+      }
+    }
+  }
+}

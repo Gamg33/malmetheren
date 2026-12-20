@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_helmet",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Kitted Out\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A full set of iron is the frontier standard. Wear a piece, then build up."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.arms"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/obtain_armor"
+      ],
+      "title": "Wear a piece of iron armour"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

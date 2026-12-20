@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Merchant Prince\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Save a crown: 512 spurs in a single coin."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.bank",
+    "exchange.stall"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "numismatics:crown",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Hold a crown"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" has saved a crown.\", \"color\": \"gold\"}]"
+    }
+  }
+}

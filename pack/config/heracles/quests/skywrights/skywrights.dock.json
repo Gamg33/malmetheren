@@ -1,0 +1,98 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:scaffolding",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Docking\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Build a dock at your settlement: a flat berth, a ramp or lift, mooring posts. Ships parked at a dock stay safe between sessions."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          180,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.landing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "My settlement has a dock"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Builder's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:stone_bricks",
+            "count": 128
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:spruce_planks",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:glass",
+            "count": 64
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lantern",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:terracotta",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

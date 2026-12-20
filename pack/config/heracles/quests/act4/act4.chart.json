@@ -1,0 +1,99 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:map",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Chart the High Winds\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The astronomers need eyes above the clouds. Take a spyglass up past the ceiling of the world's weather and help them finish the high-altitude chart."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          108,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.frostwatch"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:spyglass",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Carry a spyglass"
+    },
+    "t2": {
+      "type": "heracles:location",
+      "title": "Climb to Y 220 or higher",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:feather",
+          "count": 1
+        }
+      },
+      "description": {
+        "text": "Be at Y 220 or higher."
+      },
+      "predicate": {
+        "position": {
+          "y": {
+            "min": 220.0
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:map",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "High-Altitude Route Chart",
+            "italic": false,
+            "color": "aqua"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Frostwatch survey. Marks winds,",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "safe ceilings and the Skybreak approach.",
+              "italic": true,
+              "color": "gray"
+            }
+          ]
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:phantom_membrane",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Sky Raiders\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Later sieges bring aerial threats that go for marked towers and wards. Anti-air towers and your own ships answer them."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          216,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "siege.victory",
+    "skywrights.ceiling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Repel an aerial assault",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.siege.aerial_repelled",
+          "title": "Siege milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:crossbow",
+              "count": 1
+            }
+          },
+          "description": "Credited to every defender present when the wave or siege resolves."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

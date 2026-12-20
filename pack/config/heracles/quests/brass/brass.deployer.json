@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:deployer",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Helping Hand\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A deployer uses items like a player: places, clicks, applies. The heart of sequenced assembly."
+    ],
+    "groups": {
+      "Workshop II: Brass and Precision": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.casing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:deployer",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

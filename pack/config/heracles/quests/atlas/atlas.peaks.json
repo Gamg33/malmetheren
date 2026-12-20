@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:snow_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The High Peaks\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Stand on frozen or jagged peaks."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          180
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cold"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:biome",
+          "biomes": "minecraft:jagged_peaks"
+        },
+        "alt2": {
+          "type": "heracles:biome",
+          "biomes": "minecraft:frozen_peaks"
+        },
+        "alt3": {
+          "type": "heracles:biome",
+          "biomes": "minecraft:stony_peaks"
+        }
+      },
+      "title": "Reach a high peak biome"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

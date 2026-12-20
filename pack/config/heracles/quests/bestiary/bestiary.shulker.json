@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:shulker_shell",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Shell Dwellers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Shulkers float you into the sky. Counter: slow falling, a shield, quick feet."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          0,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.end_city"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:shulker"
+      },
+      "amount": 6
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

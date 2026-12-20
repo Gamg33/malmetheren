@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:enchanting_table",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Enchanter\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Build an enchanting table and enchant something. Bookshelves around it strengthen the offers."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arms.iron_set"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:story/enchant_item"
+      ],
+      "title": "Enchant an item"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lapis_lazuli",
+        "count": 16
+      }
+    }
+  }
+}

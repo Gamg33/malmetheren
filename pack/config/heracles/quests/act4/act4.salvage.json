@@ -1,0 +1,118 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:barrel",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Salvage the Starling\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Recover the Starling's sealed cargo and its flight log. The camp pays in parts: whatever you recover, part of it is yours."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.starling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Recover the Starling's cargo",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.expedition.starling_salvage",
+          "title": "Clear an expedition",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:iron_door",
+              "count": 1
+            }
+          },
+          "description": "Finish the expedition with your party; every member present gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Precision engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:precision_mechanism",
+            "count": 4
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:electron_tube",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        }
+      }
+    }
+  }
+}

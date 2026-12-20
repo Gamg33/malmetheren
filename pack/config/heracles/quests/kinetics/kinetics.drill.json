@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_drill",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Mechanical Drill\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A drill on a powered shaft breaks the block in front of it. Point it at a cobblestone generator and you will never mine stone by hand again."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          144,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.power"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:mechanical_drill",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

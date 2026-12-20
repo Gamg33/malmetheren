@@ -1,0 +1,169 @@
+[chapter]
+id = "act2"
+title = "Act II: The Ironspine"
+icon = "minecraft:iron_pickaxe"
+order = 2
+kind = "campaign"
+summary = """
+Wake the mountains. Reopen the Mine Gate, restart the Deepwheel Excavator, reforge Cinderforge Hall and clear the
+Buried Foundry, the first dungeon, whose forge golem guards the Engineer's Licence. Runs alongside Act III.
+"""
+
+[[q]]
+id = "road_north"
+title = "The Road North"
+icon = "minecraft:stone"
+deps = ["act1.act_end"]
+notify = true
+text = """
+The Ironspine rises north of Hearthvale: passes, ore veins and the black mouths of old mines. Climb into the
+mountains.
+"""
+tasks = ["biome #minecraft:is_mountain :: Enter a mountain biome"]
+rewards = ["coins 64", "item minecraft:torch 32"]
+
+[[q]]
+id = "mine_gate"
+title = "Ironspine Mine Gate"
+icon = "minecraft:rail"
+deps = ["road_north"]
+text = """
+A timber rail tunnel cut into a cliff, a crane yard and an ore sorting shed, all quiet. The miners who stayed
+will tell you why: something below has woken.
+"""
+tasks = ["discover ironspine_mine_gate"]
+rewards = ["coins 128", "xp 100"]
+
+[[q]]
+id = "galleries"
+title = "Clear the Lower Galleries"
+icon = "minecraft:cobweb"
+deps = ["mine_gate"]
+text = """
+Spiders have nested in the lower galleries and the dead walk the old shafts. Clear enough of them that the miners
+can go back to work.
+"""
+tasks = ["kill minecraft:cave_spider 6 :: Defeat 6 cave spiders", "kill minecraft:skeleton 10 :: Defeat 10 skeletons", "structure #minecraft:mineshaft :: Find an old mineshaft"]
+rewards = ["coins 128", "crate supply_t1"]
+
+[[q]]
+id = "deep_fire"
+title = "Deep Fire"
+icon = "minecraft:diamond"
+deps = ["galleries"]
+text = """
+Diamonds lie deep, near lava. Dig for them, drill a vein with the Prospector's tools, or buy them at the Exchange
+if your time is better spent elsewhere. All three count.
+"""
+tasks = ["item minecraft:diamond 3 :: Carry 3 diamonds"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "deepwheel"
+title = "Deepwheel Excavator"
+icon = "minecraft:hopper"
+deps = ["mine_gate"]
+text = """
+An open quarry and a drill pad where a great excavator once ate through the mountain. The rig is a husk; the
+Guild wants it working again, built by people who understand rotation.
+"""
+tasks = ["discover deepwheel_excavator"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "great_wheel"
+title = "Turn the Great Wheel"
+icon = "create:mechanical_drill"
+deps = ["deepwheel", "kinetics.drill"]
+text = """
+Build a working Create drill rig at the Deepwheel pad, or anywhere you claim a vein. A drill on a powered shaft
+mining stone into a chest is enough to call it a restart. The Prospector's Path shows the vein machines.
+"""
+tasks = ["item create:mechanical_drill :: Hold a mechanical drill", "check :: My rig is running"]
+rewards = ["coins 256", "crate engineer"]
+
+[[q]]
+id = "cinderforge"
+title = "Cinderforge Hall"
+icon = "minecraft:blast_furnace"
+deps = ["mine_gate"]
+text = """
+A ledge workshop of copper roofs and three chimneys, the smiths' hall of the Ironspine. Its forges are cold
+for want of fuel and iron.
+"""
+tasks = ["discover cinderforge_hall"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "commission"
+title = "A Smith's Commission"
+icon = "minecraft:anvil"
+deps = ["cinderforge", "act1.iron"]
+text = """
+Relight the forges: bring the smiths iron and fuel, and they will forge you a piece of your choosing.
+"""
+tasks = ["submit minecraft:iron_ingot 24 :: Deliver 24 iron ingots", "submit minecraft:coal 32 :: Deliver 32 coal (charcoal does not count)"]
+rewards = ["choice 1: item minecraft:iron_chestplate | item minecraft:shield | item minecraft:iron_sword | item minecraft:crossbow", "coins 128"]
+
+[[q]]
+id = "foundry"
+title = "The Buried Foundry"
+icon = "minecraft:iron_door"
+deps = ["mine_gate"]
+text = """
+Deep under the mountain lies the Buried Foundry: a shaft house, a puzzle gate of gears and levers, and a
+lava-ringed arena where the forge golem still hammers at nothing.
+It is the first true expedition. Bring a party of up to four, food and a plan; no magic is required.
+"""
+tasks = ["discover buried_foundry"]
+rewards = ["coins 128", "item minecraft:golden_carrot 8"]
+
+[[q]]
+id = "gear_gate"
+title = "The Gear Gate"
+icon = "minecraft:lever"
+deps = ["foundry"]
+text = """
+The foundry's gate opens only when its gear walls turn in the right order. Read the hints on the walls.
+"""
+tasks = ["event expedition.foundry_gate :: Open the gear gate"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "forge_golem"
+title = "The Forge Golem"
+icon = "minecraft:iron_block"
+deps = ["gear_gate"]
+text = """
+Armoured, slow and furious. Its plates break under heavy blows; when it vents steam, its core is open.
+Strike then, and step back when it glows.
+"""
+tasks = ["event boss.forge_golem :: Defeat the forge golem"]
+rewards = ["item @foundry_key", "coins 256", "xp 300"]
+
+[[q]]
+id = "foundry_clear"
+title = "The Supply Vault"
+icon = "minecraft:chest"
+deps = ["forge_golem"]
+notify = true
+text = """
+Behind the golem, the supply vault. Choose what to carry out: metals, precision parts or provisions. Every clear
+pays; random loot is the bonus, never the point.
+The foundry's ledger also holds something the Guild has wanted for years: an engineering licence.
+"""
+tasks = ["event expedition.buried_foundry :: Clear the Buried Foundry"]
+rewards = ["item @engineer_licence", "coins 512", "crate engineer", "crate supply_t2", "announce cleared the Buried Foundry."]
+
+[[q]]
+id = "act_end"
+title = "The Ironspine Wakes"
+icon = "minecraft:iron_block"
+deps = ["foundry_clear", "great_wheel", "commission", "deep_fire"]
+notify = true
+text = """
+Ore moves again on the Ironspine rails and the forges burn. With a licence in hand, the Skywrights at the coast
+will take you seriously.
+"""
+tasks = ["check :: The mountains are ours"]
+rewards = ["coins 1024", "crate supply_t3", "xp 500", "announce woke the Ironspine (Act II complete)."]

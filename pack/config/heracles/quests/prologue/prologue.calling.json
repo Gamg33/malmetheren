@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:nether_star",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Answer a Calling\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Twelve shrines line the hall, one for each Calling: Fighter, Wizard, Cleric, Rogue, Barbarian, Bard, Druid, Monk, Paladin, Ranger, Sorcerer and Warlock.",
+      "A Calling decides your active abilities, not what armour or tools you may touch. Your first change of heart is free; the Twelve Callings chapter follows your class from here."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.hall"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Choose a Calling at a shrine",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.class.chosen",
+          "title": "Class milestone",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:nether_star",
+              "count": 1
+            }
+          },
+          "description": "Tracked by the class system: choosing a calling, path and levels."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 50
+    }
+  }
+}

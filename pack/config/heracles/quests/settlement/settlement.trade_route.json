@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chest_minecart",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Regional Trade\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Link your town to another settlement or site by rail or air, with a regular freight run."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          216,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.track",
+    "settlement.tier3"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Our town has a regular freight route"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

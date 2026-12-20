@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:super_glue",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Assembly\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Glue hull, lift and engine into one structure and assemble it into a physics vehicle. Keep it balanced: a heavy side will roll."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.lift",
+    "skywrights.thrust"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I have assembled a vehicle"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

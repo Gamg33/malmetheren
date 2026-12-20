@@ -1,0 +1,132 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_banner",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Raise the Banner of Beginnings\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "In the middle of the hall stands the Banner of Beginnings. One of you raises it; the others guard the bearer on the road north to the Threshold. If the bearer falls, the banner drops and anyone can carry it on.",
+      "Plant it at the altar and the campaign begins for everyone who walked with you."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.meal",
+    "prologue.night",
+    "prologue.party",
+    "prologue.shelter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Plant the Banner of Beginnings at the Threshold",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.campaign.banner",
+          "title": "Raise the Banner of Beginnings",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:white_banner",
+              "count": 1
+            }
+          },
+          "description": "Carry the banner from the hall to the Threshold with your party."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Frontier supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cobblestone",
+            "count": 128
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:oak_log",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:bread",
+            "count": 16
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:torch",
+            "count": 32
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 150
+    },
+    "r4": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" raised the Banner of Beginnings. The campaign has begun!\", \"color\": \"gold\"}]"
+    }
+  }
+}

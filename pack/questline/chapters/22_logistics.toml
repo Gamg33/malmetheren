@@ -1,0 +1,159 @@
+[chapter]
+id = "logistics"
+title = "Workshop III: Trains and Packages"
+icon = "create:track"
+order = 22
+kind = "guild"
+summary = """
+Create trains (track, stations, signals, schedules) and Create 6 logistics (packagers, frogports, stock tickers,
+factory gauges, chain conveyors). Freight by land, the twin of freight by air.
+"""
+
+[[q]]
+id = "track"
+title = "Lay Track"
+icon = "create:track"
+deps = ["brass.precision"]
+notify = true
+text = """
+Train track curves, climbs and branches. Lay a line between two places that matter: a mine and a town, a farm and
+the Exchange.
+"""
+tasks = ["item create:track 64"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "station"
+title = "The Station"
+icon = "create:track_station"
+deps = ["track"]
+text = """
+A train station assembles a train from glued bogeys and casings, and is where schedules stop.
+"""
+tasks = ["item create:track_station 2", "item create:railway_casing 8"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "controls"
+title = "All Aboard"
+icon = "create:controls"
+deps = ["station"]
+text = """
+Train controls in the cab, a seat for the driver, bogeys underneath. Assemble a train and drive it.
+"""
+tasks = ["item create:controls", "check :: My train has run from one station to another"]
+rewards = ["coins 256", "xp 200"]
+
+[[q]]
+id = "signals"
+title = "Signals"
+icon = "create:track_signal"
+deps = ["controls"]
+text = """
+Signals split track into blocks so trains do not collide. Two trains on one line needs signals.
+"""
+tasks = ["item create:track_signal 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "schedule"
+title = "On Schedule"
+icon = "create:schedule"
+deps = ["controls"]
+text = """
+A schedule tells a train where to go, how long to wait and when to leave. Automate a run.
+"""
+tasks = ["item create:schedule", "check :: A train runs on its own schedule"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "observer"
+title = "Who Goes There"
+icon = "create:track_observer"
+deps = ["signals"]
+text = """
+A track observer emits redstone as trains pass. Station lamps, crossing gates, cargo triggers.
+"""
+tasks = ["item create:track_observer"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "packager"
+title = "Wrap It Up"
+icon = "create:packager"
+deps = ["brass.precision"]
+text = """
+Packagers wrap a chest's contents into cardboard packages with an address. The start of a logistics network.
+"""
+tasks = ["item create:packager 2", "item create:cardboard 16"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "frogport"
+title = "Frog Post"
+icon = "create:package_frogport"
+deps = ["packager", "chain"]
+text = """
+Frogports catch and throw packages to and from chain conveyors. A frog that delivers mail. Of course.
+"""
+tasks = ["item create:package_frogport 2"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "chain"
+title = "Chain Conveyors"
+icon = "create:chain_conveyor"
+deps = ["brass.precision"]
+text = """
+Chain conveyors carry packages across gaps between shafts, high over your town.
+"""
+tasks = ["item create:chain_conveyor 4"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "stock"
+title = "Stock Keeping"
+icon = "create:stock_ticker"
+deps = ["frogport"]
+text = """
+A stock ticker linked to your network sees everything in it and orders what you ask for. A town storeroom that
+answers questions.
+"""
+tasks = ["item create:stock_ticker", "item create:stock_link 2"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "gauge"
+title = "Factory Gauges"
+icon = "create:factory_gauge"
+deps = ["stock"]
+text = """
+Factory gauges keep a stock level topped up by requesting ingredients and crafting on demand. Point one at your
+siege arrows.
+"""
+tasks = ["item create:factory_gauge 4"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "freight"
+title = "Freight by Rail"
+icon = "minecraft:chest_minecart"
+deps = ["schedule", "stock"]
+text = """
+Deliver a full load by train from one settlement or site to another. The contract board pays well for regular
+freight.
+"""
+tasks = ["event contract.freight_rail :: Complete a rail freight contract"]
+rewards = ["coins 512", "crate supply_t3"]
+
+[[q]]
+id = "master"
+title = "The Iron Roads"
+icon = "create:railway_casing"
+deps = ["freight", "gauge", "observer"]
+notify = true
+text = """
+Rails and packages, schedules and stock. Your settlement runs itself while you go adventuring.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 1024", "announce built the Iron Roads."]

@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:hay_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Hands for the Harvest\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The granary is low before the cold months. Bring Greenwheel a harvest of grain; press Submit to hand it over.",
+      "Farming is a full road through this world: see Hearth and Harvest."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.greenwheel"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:wheat",
+      "amount": 32,
+      "collection": "MANUAL",
+      "title": "Deliver 32 wheat"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:cooking_pot",
+        "count": 1
+      }
+    }
+  }
+}

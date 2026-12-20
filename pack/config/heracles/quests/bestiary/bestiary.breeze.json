@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:breeze_rod",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wind Elementals\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Breezes leap and deflect arrows with wind. Counter: melee, and stay grounded."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          36,
+          150
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.hunter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:breeze"
+      },
+      "amount": 4
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

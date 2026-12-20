@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wither_skeleton_skull",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Withered\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wither skeletons patrol the fortresses; their skulls call the Withered King."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          36,
+          180
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.fire"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:wither_skeleton"
+      },
+      "amount": 10
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:wither_skeleton_skull",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

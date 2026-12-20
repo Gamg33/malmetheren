@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:stone_brick_stairs",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Stonebridge Exchange\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A market town on an arched bridge over the river: an inn, stalls, a freight depot. Merchants from all over the Realms meet here, and everything has a price."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.march"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.stonebridge_exchange",
+      "title": "Discover Stonebridge Exchange",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

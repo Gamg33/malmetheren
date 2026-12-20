@@ -17,6 +17,7 @@ Before merge, replace `main` with the branch name to test it.
 | 2 | Combat and magic | Iron's Spells 'n Spellbooks, Better Combat, Create Big Cannons |
 | 3 | Terrain and biomes | Terralith |
 | 4 | Food and farming | Farmer's Delight, Serene Seasons |
+| 5 | Quest book and economy | Odyssey Quests (quest book, generated from `pack/questline/`), Create: Numismatics (coins) |
 
 CI (`.github/workflows/pack.yml`) boots a dedicated server with layers 0..0, 0..1, ... and restarts each once,
 so a mod that breaks the server is caught in its own layer.
@@ -64,6 +65,12 @@ java -jar packwiz-installer-bootstrap.jar -g -s server https://raw.githubusercon
 call run.bat --nogui
 ```
 Add `allow-flight=true` to `server.properties` yourself.
+
+### Quest book
+The quest book syncs to everyone through packwiz (`pack/config/heracles/`). For landmark discovery quests, also run the
+setup with `--quest-datapack` (copies `pack/datapacks/livingworld_quests` into the world), then, after building each
+landmark in the world, stand at its centre as an op and run `/function lwq:site/<id>/arm`. Authoring guide:
+`pack/questline/README.md`; design: `docs/design/QUESTLINE.md`.
 
 ### Hall of Beginnings demo on the modded server
 Once the demo-map pull request is merged (it adds `pack/datapacks/livingworld_demo`), run the setup with `--demo`.

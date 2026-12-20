@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:compass",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The First Route\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Take a route contract at Saltwind: sealed cargo from one dock to another. Fly it, deliver it, claim it once.",
+      "Flying is faster than walking, but a full hold, the weather and the cliffs are your problem now."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.charter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Deliver a route contract by air",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.route.delivered",
+          "title": "Fly a route contract",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:compass",
+              "count": 1
+            }
+          },
+          "description": "Deliver sealed cargo between docks by air."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 300
+    }
+  }
+}

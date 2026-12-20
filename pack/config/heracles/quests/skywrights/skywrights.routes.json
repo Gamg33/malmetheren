@@ -1,0 +1,119 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Route Contracts\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Licensed captains fly sealed cargo between docks for the Guild. Deliver three."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          252,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act4.charter",
+    "skywrights.barge"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Deliver three route contracts",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.route.delivered.3",
+          "title": "Fly a route contract",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:compass",
+              "count": 1
+            }
+          },
+          "description": "Deliver sealed cargo between docks by air."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Veteran supply crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:chest",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:gold_ingot",
+            "count": 16
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:brass_ingot",
+            "count": 16
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:diamond",
+            "count": 2
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 64
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:golden_carrot",
+            "count": 24
+          }
+        }
+      }
+    }
+  }
+}

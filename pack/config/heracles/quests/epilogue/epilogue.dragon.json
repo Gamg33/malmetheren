@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:dragon_head",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Old Wyrm\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The dragon has circled that island since before anyone wrote anything down. End it."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.the_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:ender_dragon"
+      },
+      "amount": 1,
+      "title": "Defeat the Ender Dragon"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" slew the Old Wyrm.\", \"color\": \"gold\"}]"
+    }
+  }
+}

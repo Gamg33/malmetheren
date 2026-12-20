@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cauldron",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Swamp Witch\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Herbalists say a witch in the swamp hut poisons the river. Find her hut and end her brewing."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.march"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:swamp_hut",
+      "title": "Find a swamp hut"
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:witch"
+      },
+      "amount": 1,
+      "title": "Defeat a witch"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:glass_bottle",
+        "count": 8
+      }
+    }
+  }
+}

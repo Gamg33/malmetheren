@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:scaffolding",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Saltwind Skyport\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "On the cliffs of the Saltwind Coast: three raised berths, a quay, a warehouse and a repair cradle. The Skywrights' Guild runs the port and every licensed route in the Realms."
+    ],
+    "groups": {
+      "Act IV: Sky Routes": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.act_end"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.saltwind_skyport",
+      "title": "Discover Saltwind Skyport",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

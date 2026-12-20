@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:amethyst_block",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Strange Lands I\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Terralith shapes this world's wilder corners. Find a moonlit grove and the yellowstone springs."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          72,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.dry",
+    "atlas.meadow"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "terralith:moonlight_grove"
+    },
+    "t2": {
+      "type": "heracles:biome",
+      "biomes": "terralith:yellowstone"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

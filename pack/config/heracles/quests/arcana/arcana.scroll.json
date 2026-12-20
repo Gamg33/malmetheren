@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:scroll",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Ink and Parchment\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Spells come on scrolls: from loot, from master trainers, from the scroll forge. Find or forge one and inscribe it."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.inscription"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:scroll",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Hold a spell scroll"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

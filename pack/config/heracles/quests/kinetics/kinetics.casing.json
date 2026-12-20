@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:andesite_casing",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cased In\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Andesite casings make encased shafts, chain drives and tidy machines. Sixteen for a proper workshop wall."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          72,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.alloy"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:andesite_casing",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

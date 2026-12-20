@@ -1,0 +1,169 @@
+[chapter]
+id = "act6"
+title = "Act VI: Into the Hollow"
+icon = "minecraft:soul_lantern"
+order = 6
+kind = "campaign"
+reveal = "unlocked"
+summary = """
+Master the rift. Join the Veil Wardens at the Wound of Night, wake their ward engine, learn silence in the deep dark,
+then cross into the Hollow: ring down the Bell Beneath the Mire, cross the Lanternless Crossing and unmake the
+power in the Cathedral of the Rift.
+"""
+
+[[q]]
+id = "wound"
+title = "The Wound of Night"
+icon = "minecraft:crying_obsidian"
+deps = ["act5.act_end"]
+notify = true
+text = """
+At the edge of corrupted wilderness: an expedition lodge, a brass ward engine, a supply cache and a ring of soul
+lanterns around a bluff. On the bluff, a spired gate onto somewhere else.
+"""
+tasks = ["discover wound_of_night"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "wardens"
+title = "The Veil Wardens"
+icon = "minecraft:soul_torch"
+deps = ["wound"]
+text = """
+The Wardens have held the Wound for a generation with too few hands. Earn their trust with a few of their contracts
+and they will give you a lantern that pushes back dread.
+"""
+tasks = ["event faction.veil_wardens.1 :: Reach friendly standing with the Veil Wardens"]
+rewards = ["item @veil_lantern", "coins 128"]
+
+[[q]]
+id = "ward_engine"
+title = "Wake the Ward Engine"
+icon = "create:precision_mechanism"
+deps = ["wound", "brass.precision"]
+text = """
+The brass ward engine stabilises the gate. It needs precision parts, crystal and soul light, which is where
+engineers, miners and alchemists earn their place in the endgame.
+"""
+tasks = ["submit create:precision_mechanism 4 :: Deliver 4 precision mechanisms", "submit minecraft:amethyst_shard 16 :: Deliver 16 amethyst shards", "submit minecraft:soul_lantern 4 :: Deliver 4 soul lanterns"]
+rewards = ["coins 512", "crate engineer_t2"]
+
+[[q]]
+id = "deep_dark"
+title = "Where Sound Hunts"
+icon = "minecraft:sculk"
+deps = ["wardens"]
+text = """
+The Hollow punishes noise. The Wardens train recruits in the deep dark, where a sound hunter of this world already
+lives. Find an ancient city and listen.
+"""
+tasks = ["biome minecraft:deep_dark :: Enter the deep dark", "structure minecraft:ancient_city :: Find an ancient city"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "silence"
+title = "Silence"
+icon = "minecraft:sculk_sensor"
+deps = ["deep_dark"]
+text = """
+Sneak past a sensor or shrieker without setting it off. In the Hollow, this is how you live.
+"""
+tasks = ["advancement minecraft:adventure/avoid_vibration :: Sneak near a sculk sensor without triggering it"]
+rewards = ["coins 128", "item minecraft:echo_shard 2"]
+
+[[q]]
+id = "cross_veil"
+title = "Cross the Veil"
+icon = "minecraft:end_portal_frame"
+deps = ["ward_engine", "silence"]
+notify = true
+text = """
+Step through the gate. In the Hollow, dread rises in corrupted places; light, wards, company and rituals bring it
+down. There is always a way back: the gate, or a flare if you are stranded. Reduced-effects options are in the
+Wardens' lodge.
+"""
+tasks = ["event hollow.entered :: Enter the Hollow"]
+rewards = ["coins 512", "xp 400"]
+
+[[q]]
+id = "bell"
+title = "The Bell Beneath the Mire"
+icon = "minecraft:bell"
+deps = ["cross_veil"]
+text = """
+A drowned gallery around a great bell that should not ring. Something in the foyer hunts by sound.
+"""
+tasks = ["discover bell_beneath_the_mire"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "anchors"
+title = "Three Ward Anchors"
+icon = "minecraft:lodestone"
+deps = ["bell"]
+text = """
+Set three ward anchors around the bell and hold them while the Wardens ring it down. Then extract with the luminous
+relics before the mire takes them back.
+"""
+tasks = ["event expedition.bell_beneath_the_mire :: Ring down the bell and extract"]
+rewards = ["coins 1024", "crate arcane_t2", "announce rang down the Bell Beneath the Mire."]
+
+[[q]]
+id = "crossing"
+title = "The Lanternless Crossing"
+icon = "minecraft:chain"
+deps = ["cross_veil"]
+text = """
+A broken causeway over a void, where the lanterns went out long ago. Cross it, light what you can, and come back.
+"""
+tasks = ["discover lanternless_crossing"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "out_alive"
+title = "Out Alive"
+icon = "minecraft:ender_eye"
+deps = ["crossing"]
+text = """
+Make a full extraction from the Hollow with cursed relics in hand: in, out, and the relics delivered to the Wardens.
+"""
+tasks = ["event hollow.extracted :: Extract from the Hollow with relics"]
+rewards = ["coins 512", "crate supply_t3"]
+
+[[q]]
+id = "cathedral"
+title = "Cathedral of the Rift"
+icon = "minecraft:purpur_pillar"
+deps = ["anchors", "out_alive"]
+notify = true
+text = """
+At the heart of the Hollow stands a cathedral built around the rift itself. Everything you have learned leads here:
+light, silence, wards, a party that trusts each other.
+"""
+tasks = ["discover cathedral_of_the_rift"]
+rewards = ["coins 512"]
+
+[[q]]
+id = "rift"
+title = "The Rift Unmade"
+icon = "minecraft:dragon_breath"
+deps = ["cathedral"]
+notify = true
+text = """
+Face what waits in the cathedral and close the rift. Phases change as the wards fall; counter windows follow every
+pattern. Scaled to your party, from two players to a full company.
+"""
+tasks = ["event boss.rift_sovereign :: Defeat the power in the Cathedral of the Rift"]
+rewards = ["coins 4096", "crate supply_t4", "xp 2000", "announce closed the Rift. The Veil holds!"]
+
+[[q]]
+id = "act_end"
+title = "The Veil Holds"
+icon = "minecraft:nether_star"
+deps = ["rift"]
+text = """
+The Wound of Night is scarring over. The Wardens will watch it still, but the worst is done. What remains is to
+build something worthy of the peace you bought.
+"""
+tasks = ["check :: Go home"]
+rewards = ["coins 1024", "xp 800", "announce has seen the Hollow and returned (Act VI complete)."]

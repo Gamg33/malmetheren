@@ -1,0 +1,120 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:amethyst_shard",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Four Empty Sockets\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The keepers' notes name four offerings, one for each socket: crystal from the deep, comb from the hive, light from the caves, and living stone."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.rootwoven"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:amethyst_shard",
+      "amount": 8,
+      "collection": "MANUAL",
+      "title": "Crystal: 8 amethyst shards"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:honeycomb",
+      "amount": 4,
+      "collection": "MANUAL",
+      "title": "Comb: 4 honeycomb"
+    },
+    "t3": {
+      "type": "heracles:item",
+      "item": "minecraft:glow_berries",
+      "amount": 8,
+      "collection": "MANUAL",
+      "title": "Light: 8 glow berries"
+    },
+    "t4": {
+      "type": "heracles:item",
+      "item": "minecraft:moss_block",
+      "amount": 8,
+      "collection": "MANUAL",
+      "title": "Living stone: 8 moss blocks"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:selectable",
+      "title": "Arcane satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 8
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:lapis_lazuli",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:amethyst_shard",
+            "count": 16
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 8
+          }
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 200
+    }
+  }
+}

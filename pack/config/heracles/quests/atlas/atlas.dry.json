@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:sand",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Sand and Sun\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Cross a desert and a savanna."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          120
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:desert"
+    },
+    "t2": {
+      "type": "heracles:biome",
+      "biomes": "#minecraft:is_savanna"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

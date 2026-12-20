@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"A Loyal Friend\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Tame an animal: a wolf for the road, a cat for the granary, a horse for the long trip to the Ironspine."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          72,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.breed"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:husbandry/tame_an_animal"
+      ],
+      "title": "Tame an animal"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

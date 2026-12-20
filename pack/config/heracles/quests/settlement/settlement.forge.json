@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blast_furnace",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Town Forge\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A forge for metals and repairs: blast furnace, anvil and fuel store."
+    ],
+    "groups": {
+      "Town and Banner": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "settlement.tier2"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:blast_furnace",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "Our forge is marked"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

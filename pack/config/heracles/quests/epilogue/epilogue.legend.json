@@ -1,0 +1,89 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:totem_of_undying",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Legend of the Realms\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Few will ever finish this book. You did. The Guild has a banner made for people like you."
+    ],
+    "groups": {
+      "Epilogue: The Citadel of Dawn": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "epilogue.citadel",
+    "epilogue.dragon",
+    "epilogue.wither"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Claim your legend"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_banner",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Banner of the Dawn",
+            "italic": false,
+            "color": "gold"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Carried by those who closed the Rift",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "and held their home through the siege.",
+              "italic": true,
+              "color": "gray"
+            }
+          ],
+          "minecraft:enchantment_glint_override": true,
+          "minecraft:rarity": "epic"
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sun",
+        "count": 1
+      }
+    },
+    "r3": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 3000
+    },
+    "r4": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" is a Legend of the Realms!\", \"color\": \"gold\"}]"
+    }
+  }
+}

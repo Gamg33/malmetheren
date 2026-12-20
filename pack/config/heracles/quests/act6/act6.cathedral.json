@@ -1,0 +1,60 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:purpur_pillar",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cathedral of the Rift\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "At the heart of the Hollow stands a cathedral built around the rift itself. Everything you have learned leads here:",
+      "light, silence, wards, a party that trusts each other."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          252,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.anchors",
+    "act6.out_alive"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.cathedral_of_the_rift",
+      "title": "Discover Cathedral of the Rift",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

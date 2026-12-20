@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:oak_boat",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"By Boat\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Row 2 km. Rivers are the oldest roads."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:stat",
+      "stat": "minecraft:boat_one_cm",
+      "target": 200000,
+      "title": "Travel 2 km by boat"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:gunpowder",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Black Powder\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "16 gunpowder for the Artillery Corps."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          240
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:gunpowder",
+      "amount": 16,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

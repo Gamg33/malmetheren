@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:package_frogport",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Frog Post\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Frogports catch and throw packages to and from chain conveyors. A frog that delivers mail. Of course."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "logistics.chain",
+    "logistics.packager"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:package_frogport",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

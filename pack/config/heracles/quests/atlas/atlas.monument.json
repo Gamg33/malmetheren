@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:prismarine_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Drowned Monument\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Find an ocean monument. Its elder guardians are in the Bestiary."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          108,
+          210
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.wrecks"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:monument"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ancient_debris",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Ancient Debris\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The rarest ore of all, deep in the Nether, and blast-proof."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          144,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether",
+    "prospecting.deep"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:nether/obtain_ancient_debris"
+      ],
+      "title": "Obtain ancient debris"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

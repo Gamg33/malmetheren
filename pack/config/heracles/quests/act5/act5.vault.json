@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:polished_blackstone_bricks",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Sovereign Vault\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A broken road, encounter ruins, an outer gate and a guard court, then a grand stair to a glowing sealed door.",
+      "Whoever built this wanted the Ember kept in, or everyone else kept out."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.ashen"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:dummy",
+      "value": "lw.discover.sovereign_vault",
+      "title": "Discover The Sovereign Vault",
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:filled_map",
+          "count": 1
+        }
+      },
+      "description": "Walk into the landmark. If you visited before this quest opened, simply go back."
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

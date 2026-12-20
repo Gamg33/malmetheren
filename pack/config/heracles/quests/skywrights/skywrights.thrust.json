@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:propeller",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Thrust\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Propellers on powered bearings push you along. More RPM, more thrust, more stress on your engine."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.guild"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:propeller",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:check",
+      "title": "I have a powered propeller"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

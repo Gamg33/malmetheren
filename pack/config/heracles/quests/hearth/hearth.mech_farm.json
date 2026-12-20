@@ -1,0 +1,99 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_harvester",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Mechanical Harvest\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Harvesters on a moving contraption and a belt to the granary: a farm that needs you only to plan it."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          108,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.soil",
+    "kinetics.farm"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I built an automatic Create farm"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Engineer's crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_alloy",
+            "count": 48
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:cogwheel",
+            "count": 32
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:shaft",
+            "count": 64
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "create:andesite_casing",
+            "count": 24
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:iron_ingot",
+            "count": 24
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:sculk_sensor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Silence\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Sneak past a sensor or shrieker without setting it off. In the Hollow, this is how you live."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.deep_dark"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/avoid_vibration"
+      ],
+      "title": "Sneak near a sculk sensor without triggering it"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:echo_shard",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:end_portal_frame",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cross the Veil\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Step through the gate. In the Hollow, dread rises in corrupted places; light, wards, company and rituals bring it down. There is always a way back: the gate, or a flare if you are stranded. Reduced-effects options are in the Wardens' lodge."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          144,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.silence",
+    "act6.ward_engine"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Enter the Hollow",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.hollow.entered",
+          "title": "Hollow expedition",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:soul_lantern",
+              "count": 1
+            }
+          },
+          "description": "Enter, survive and extract from the Hollow."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 400
+    }
+  }
+}

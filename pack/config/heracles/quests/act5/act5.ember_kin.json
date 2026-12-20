@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:blaze_rod",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Ember-Kin\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Blazes carry a spark of the same fire. Their rods will be needed to face the Warden."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.fortress"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:blaze"
+      },
+      "amount": 6,
+      "title": "Defeat 6 blazes"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "minecraft:blaze_rod",
+      "amount": 6,
+      "collection": "AUTOMATIC",
+      "title": "Carry 6 blaze rods"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:magma_cream",
+        "count": 4
+      }
+    }
+  }
+}

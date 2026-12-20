@@ -1,6 +1,6 @@
 {
 "0": {"label": "layers 0..0", "status": "pass", "firstBoot": "pass", "restart": "pass",
- "doneIn": "15s / 12s", "modCount": 1, "errorLines": 0,
+ "doneIn": "18s / 12s", "modCount": 1, "errorLines": 0,
  "livingworldLogLines": 10, "note": ""},"1": {"label": "layers 0..1", "status": "pass", "firstBoot": "pass", "restart": "pass",
  "doneIn": "21s / 18s", "modCount": 5, "errorLines": 0,
  "livingworldLogLines": 10, "note": ""},"2": {"label": "layers 0..2", "status": "pass", "firstBoot": "pass", "restart": "pass",
@@ -8,5 +8,7 @@
  "livingworldLogLines": 10, "note": ""},"3": {"label": "layers 0..3", "status": "pass", "firstBoot": "pass", "restart": "pass",
  "doneIn": "27s / 21s", "modCount": 16, "errorLines": 0,
  "livingworldLogLines": 10, "note": ""},"4": {"label": "layers 0..4", "status": "pass", "firstBoot": "pass", "restart": "pass",
- "doneIn": "27s / 21s", "modCount": 19, "errorLines": 0,
+ "doneIn": "30s / 21s", "modCount": 19, "errorLines": 0,
+ "livingworldLogLines": 10, "note": ""},"5": {"label": "layers 0..5", "status": "pass", "firstBoot": "pass", "restart": "pass",
+ "doneIn": "30s / 21s", "modCount": 22, "errorLines": 0,
  "livingworldLogLines": 10, "note": ""}}

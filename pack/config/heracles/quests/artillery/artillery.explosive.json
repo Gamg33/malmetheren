@@ -1,0 +1,70 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:he_shell",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"High Explosive\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "High-explosive shells for crowds, shrapnel for fodder, grapeshot for the close fight."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          216,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.first_shot"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "createbigcannons:he_shell",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "createbigcannons:shrapnel_shell",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        },
+        "alt3": {
+          "type": "heracles:item",
+          "item": "createbigcannons:bag_of_grapeshot",
+          "amount": 2,
+          "collection": "AUTOMATIC"
+        }
+      },
+      "title": "Hold explosive, shrapnel or grapeshot rounds"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

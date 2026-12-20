@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:fishing_rod",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Gone Fishing\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A quiet road to food and the odd treasure. Catch twenty fish."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.seeds"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:stat",
+      "stat": "minecraft:fish_caught",
+      "target": 20,
+      "title": "Catch 20 fish"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:cod",
+        "count": 8
+      }
+    }
+  }
+}

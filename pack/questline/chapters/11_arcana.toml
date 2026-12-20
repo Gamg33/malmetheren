@@ -1,0 +1,170 @@
+[chapter]
+id = "arcana"
+title = "Arcane Studies"
+icon = "irons_spellbooks:arcane_essence"
+order = 11
+kind = "guild"
+summary = """
+Spellcraft on Iron's Spells 'n Spellbooks, the one and only mana engine. Essence, inscription, scrolls and inks,
+spellbooks by tier, the arcane anvil and the alchemist's cauldron. Which spells you may cast is your Calling's
+business; anyone may learn the crafts.
+"""
+
+[[q]]
+id = "essence"
+title = "Essence of the Arcane"
+icon = "irons_spellbooks:arcane_essence"
+deps = ["prologue.calling"]
+text = """
+Arcane essence is the raw stuff of spellcraft. It drops from magical foes, comes out of disenchanting at the
+cauldron, and the Lantern Archive trades it.
+"""
+tasks = ["item irons_spellbooks:arcane_essence 4 :: Gather 4 arcane essence"]
+rewards = ["coins 32", "crate arcane_t1"]
+
+[[q]]
+id = "inscription"
+title = "The Inscription Table"
+icon = "irons_spellbooks:inscription_table"
+deps = ["essence"]
+text = """
+At the inscription table you write scrolls into a spellbook's slots. Build one for your workshop.
+"""
+tasks = ["item irons_spellbooks:inscription_table :: Craft an inscription table"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "first_book"
+title = "A Spellbook of Your Own"
+icon = "irons_spellbooks:copper_spell_book"
+deps = ["essence"]
+text = """
+A spellbook holds the spells you have inscribed; carry it in your spellbook slot and cast from the spell wheel.
+Mana regenerates; cheap spells are for often, strong ones are for when it counts.
+"""
+tasks = ["any: item irons_spellbooks:copper_spell_book | item irons_spellbooks:iron_spell_book | item irons_spellbooks:gold_spell_book :: Hold a spellbook"]
+rewards = ["coins 64", "xp 100"]
+
+[[q]]
+id = "scroll"
+title = "Ink and Parchment"
+icon = "irons_spellbooks:scroll"
+deps = ["inscription"]
+text = """
+Spells come on scrolls: from loot, from master trainers, from the scroll forge. Find or forge one and inscribe it.
+"""
+tasks = ["item irons_spellbooks:scroll :: Hold a spell scroll"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "inks"
+title = "The Five Inks"
+icon = "irons_spellbooks:common_ink"
+deps = ["scroll"]
+text = """
+Inks decide the rarity of the scrolls you forge: common, uncommon, rare, epic, legendary. Brew them in the
+alchemist's cauldron or find them. Start with the common and uncommon.
+"""
+tasks = ["item irons_spellbooks:common_ink 4 :: Hold 4 common ink", "item irons_spellbooks:uncommon_ink 2 :: Hold 2 uncommon ink"]
+rewards = ["coins 128", "crate arcane_t1"]
+
+[[q]]
+id = "scroll_forge"
+title = "The Scroll Forge"
+icon = "irons_spellbooks:scroll_forge"
+deps = ["inks"]
+text = """
+Ink, paper and a focus item turn into a scroll of the school you choose. The forge is where a caster stops relying
+on luck.
+"""
+tasks = ["item irons_spellbooks:scroll_forge :: Craft a scroll forge"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "cauldron"
+title = "The Alchemist's Cauldron"
+icon = "irons_spellbooks:alchemist_cauldron"
+deps = ["essence"]
+text = """
+Brew inks and potions, and break unwanted scrolls back down into ink and essence.
+"""
+tasks = ["item irons_spellbooks:alchemist_cauldron :: Craft an alchemist's cauldron"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "anvil"
+title = "The Arcane Anvil"
+icon = "irons_spellbooks:arcane_anvil"
+deps = ["inscription"]
+text = """
+Imbue a weapon with a spell, upgrade armour with school orbs. Gear that changes how you play, not just how hard
+you hit.
+"""
+tasks = ["item irons_spellbooks:arcane_anvil :: Craft an arcane anvil"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "rare_ink"
+title = "Rare Ink"
+icon = "irons_spellbooks:rare_ink"
+deps = ["scroll_forge", "cauldron"]
+text = """
+Rare ink makes rare scrolls. Brew it from lesser inks and a pinch of something precious.
+"""
+tasks = ["item irons_spellbooks:rare_ink 2 :: Hold 2 rare ink"]
+rewards = ["coins 256", "crate arcane_t2"]
+
+[[q]]
+id = "better_book"
+title = "A Heavier Book"
+icon = "irons_spellbooks:diamond_spell_book"
+deps = ["first_book", "rare_ink"]
+text = """
+Better books hold more spells and carry stronger bonuses. Upgrade to a gold or diamond spellbook.
+"""
+tasks = ["any: item irons_spellbooks:gold_spell_book | item irons_spellbooks:diamond_spell_book | item irons_spellbooks:netherite_spell_book :: Hold a gold, diamond or netherite spellbook"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "robes"
+title = "Robes of the School"
+icon = "irons_spellbooks:wandering_magician_helmet"
+deps = ["anvil"]
+text = """
+Casters' armour trades protection for mana and spell power. Wear a piece of any school's set.
+"""
+tasks = ["any: item irons_spellbooks:wandering_magician_helmet | item irons_spellbooks:pyromancer_helmet | item irons_spellbooks:electromancer_helmet | item irons_spellbooks:cryomancer_helmet | item irons_spellbooks:archevoker_helmet | item irons_spellbooks:priest_helmet :: Hold a caster's helmet"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "epic_ink"
+title = "Epic Ink"
+icon = "irons_spellbooks:epic_ink"
+deps = ["rare_ink"]
+text = """
+Epic scrolls change fights. The ink for them is a project.
+"""
+tasks = ["item irons_spellbooks:epic_ink :: Hold an epic ink"]
+rewards = ["coins 512", "crate arcane_t2"]
+
+[[q]]
+id = "legendary_ink"
+title = "Legendary Ink"
+icon = "irons_spellbooks:legendary_ink"
+deps = ["epic_ink", "act3.stacks"]
+text = """
+The archivists of the Lantern Archive know the last recipe. A legendary scroll is a story in itself.
+"""
+tasks = ["item irons_spellbooks:legendary_ink :: Hold a legendary ink"]
+rewards = ["coins 1024", "announce brewed legendary ink."]
+
+[[q]]
+id = "master"
+title = "Master of the Arts"
+icon = "minecraft:enchanting_table"
+deps = ["better_book", "robes", "legendary_ink"]
+text = """
+Book, robes, forge and the rarest ink: you are a master of the arcane crafts, whatever your Calling.
+"""
+tasks = ["check :: Claim the title"]
+rewards = ["coins 512", "crate supply_t4"]

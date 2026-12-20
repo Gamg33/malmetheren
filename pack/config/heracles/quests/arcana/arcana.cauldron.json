@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "irons_spellbooks:alchemist_cauldron",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Alchemist's Cauldron\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Brew inks and potions, and break unwanted scrolls back down into ink and essence."
+    ],
+    "groups": {
+      "Arcane Studies": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "arcana.essence"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "irons_spellbooks:alchemist_cauldron",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Craft an alchemist's cauldron"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

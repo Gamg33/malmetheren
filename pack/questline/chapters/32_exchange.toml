@@ -1,0 +1,156 @@
+[chapter]
+id = "exchange"
+title = "The Exchange"
+icon = "numismatics:crown"
+order = 32
+kind = "guild"
+summary = """
+Coin, banking and trade on Create: Numismatics. The no-mining road made concrete: earn coin by any profession, buy
+materials at the Wayfarer Hall vendors and Stonebridge, run your own vendor, bank your savings. One tradable
+currency, no real-money economy.
+"""
+
+[[q]]
+id = "purse"
+title = "A Full Purse"
+icon = "numismatics:cog"
+deps = ["prologue.no_mining"]
+text = """
+Save up a cog's worth of coin (64 spurs). Coins stack, trade and sit in vendors like any item.
+"""
+tasks = ["item numismatics:cog :: Hold a cog"]
+rewards = ["coins 16"]
+
+[[q]]
+id = "buy"
+title = "Buy, Don't Dig"
+icon = "minecraft:iron_ingot"
+deps = ["purse"]
+text = """
+The Exchange vendors in the Wayfarer Hall sell stone, logs, coal, iron, copper, zinc, gold, redstone, lapis and
+diamonds at Guild prices. Buy something you would otherwise have mined, and spend the time doing what you enjoy.
+"""
+tasks = ["check :: I bought materials at a vendor"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "sell"
+title = "Honest Work"
+icon = "minecraft:wheat"
+deps = ["purse"]
+text = """
+The Standing Contracts chapter buys farm goods, mob drops and crafted parts for coin, as often as you like. Fill one.
+"""
+tasks = ["check :: I turned in a Standing Contract"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "bank"
+title = "Open an Account"
+icon = "numismatics:bank_terminal"
+deps = ["purse"]
+text = """
+A bank terminal holds your coin in an account that cannot be lost on death. Deposit some savings.
+"""
+tasks = ["item numismatics:bank_terminal :: Craft or find a bank terminal", "check :: I deposited coin in my account"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "card"
+title = "Card Carrying"
+icon = "numismatics:white_card"
+deps = ["bank"]
+text = """
+A bank card pays from your account at vendors and depositors without carrying a sack of spurs.
+"""
+tasks = ["any: item numismatics:white_card | item numismatics:black_card | item numismatics:blue_card | item numismatics:red_card | item numismatics:green_card | item numismatics:yellow_card :: Hold a bank card"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "stall"
+title = "Open a Stall"
+icon = "numismatics:vendor"
+deps = ["sell"]
+text = """
+A vendor sells your goods while you are away, at your price. Set one up at your settlement or the Stonebridge
+market: bread, ore, ship parts, spell scrolls, whatever you make best.
+"""
+tasks = ["item numismatics:vendor", "check :: My vendor is stocked and priced"]
+rewards = ["coins 128", "xp 100"]
+
+[[q]]
+id = "depositor"
+title = "Pay to Pass"
+icon = "numismatics:andesite_depositor"
+deps = ["stall"]
+text = """
+A depositor emits redstone when paid. Toll gates, paid doors, a coin-operated train station.
+"""
+tasks = ["any: item numismatics:andesite_depositor | item numismatics:brass_depositor :: Hold a depositor"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "stonebridge"
+title = "Market Day"
+icon = "minecraft:stone_brick_stairs"
+deps = ["stall"]
+text = """
+Stonebridge is where the Realms come to trade. Visit the market.
+"""
+tasks = ["discover stonebridge_exchange"]
+rewards = ["coins 64"]
+
+[[q]]
+id = "wanderer"
+title = "The Wandering Merchant"
+icon = "minecraft:trader_llama_spawn_egg"
+deps = ["purse"]
+text = """
+Wandering traders bring rare plants and odd goods. Strike up a conversation.
+"""
+tasks = ["talk minecraft:wandering_trader :: Talk to a wandering trader"]
+rewards = ["coins 32"]
+
+[[q]]
+id = "villager_trade"
+title = "The Trading Hall"
+icon = "minecraft:emerald_block"
+deps = ["purse", "act1.barter"]
+text = """
+Villagers trade emeralds for crops and goods and back for books and gear. Build a few trade stalls at your town.
+"""
+tasks = ["item minecraft:emerald 32"]
+rewards = ["coins 128"]
+
+[[q]]
+id = "crown"
+title = "Merchant Prince"
+icon = "numismatics:crown"
+deps = ["stall", "bank"]
+text = """
+Save a crown: 512 spurs in a single coin.
+"""
+tasks = ["item numismatics:crown :: Hold a crown"]
+rewards = ["coins 128", "announce has saved a crown."]
+
+[[q]]
+id = "banker"
+title = "Town Treasury"
+icon = "numismatics:blaze_banker"
+deps = ["crown", "settlement.tier2"]
+text = """
+A blaze banker gives your settlement a shared account: fund defences, pay builders, stock the siege larder.
+"""
+tasks = ["item numismatics:blaze_banker"]
+rewards = ["coins 256"]
+
+[[q]]
+id = "sun"
+title = "A Sun in Your Pocket"
+icon = "numismatics:sun"
+deps = ["banker"]
+text = """
+4096 spurs. Very few will ever hold one.
+"""
+tasks = ["item numismatics:sun :: Hold a sun"]
+rewards = ["crate supply_t4", "announce holds a sun. Somebody check their vendors."]

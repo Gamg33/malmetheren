@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:chain_conveyor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Chain Conveyors\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Chain conveyors carry packages across gaps between shafts, high over your town."
+    ],
+    "groups": {
+      "Workshop III: Trains and Packages": {
+        "position": [
+          0,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "brass.precision"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:chain_conveyor",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

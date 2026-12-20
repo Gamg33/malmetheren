@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:potato",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Roots and Tubers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "64 potatoes or carrots, for the hall kitchens."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:item",
+          "item": "minecraft:potato",
+          "amount": 64,
+          "collection": "MANUAL"
+        },
+        "alt2": {
+          "type": "heracles:item",
+          "item": "minecraft:carrot",
+          "amount": 64,
+          "collection": "MANUAL"
+        }
+      },
+      "title": "Deliver 64 potatoes or 64 carrots"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

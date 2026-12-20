@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Iron Age\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Iron opens everything: tools, armour, Create machines. Three roads, as always: dig and smelt ore, buy ingots at the Exchange, or earn them from crates and contracts."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          36,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.outset"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:iron_ingot",
+      "amount": 12,
+      "collection": "AUTOMATIC",
+      "title": "Carry 12 iron ingots"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    },
+    "r2": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bucket",
+        "count": 1
+      }
+    }
+  }
+}

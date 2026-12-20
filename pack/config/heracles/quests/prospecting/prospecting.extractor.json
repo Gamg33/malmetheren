@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createoreexcavation:extractor",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Deep Fluids\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Some veins hold fluids rather than ore. The extractor pumps them up."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          180,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prospecting.drilling"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createoreexcavation:extractor",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:white_wool",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wool for the Weavers\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "32 white wool. Sheep are patient workers."
+    ],
+    "groups": {
+      "Standing Contracts": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": true,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "contracts.board"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:white_wool",
+      "amount": 32,
+      "collection": "MANUAL"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r1b": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:bevel",
+        "count": 1
+      }
+    }
+  }
+}

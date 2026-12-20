@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:leather_boots",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Long Legs\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Walk 10 km. The best discoveries are between the places on the map."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:stat",
+      "stat": "minecraft:walk_one_cm",
+      "target": 1000000,
+      "title": "Walk 10 km"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ender_pearl",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Corrupted\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Endermen take offence at a glance; silverfish pour from stone; endermites follow pearls. Counter: do not look up, water, a low ceiling."
+    ],
+    "groups": {
+      "Bestiary and Bounties": {
+        "position": [
+          36,
+          210
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "bestiary.hunter"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:enderman"
+      },
+      "amount": 8
+    },
+    "t2": {
+      "type": "heracles:kill_entity",
+      "entity": {
+        "type": "minecraft:silverfish"
+      },
+      "amount": 10
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

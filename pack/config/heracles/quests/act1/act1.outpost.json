@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:ominous_bottle",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Burn Their Banner\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The raiders answer to an outpost tower. Find it, bring down their captain and break their hold on Hearthvale.",
+      "Be warned: a captain's banner carries a curse that calls a raid on the next village you enter. Be ready to defend it, or drink milk first."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act1.scouts"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:structure",
+      "structures": "minecraft:pillager_outpost",
+      "title": "Find a pillager outpost"
+    },
+    "t2": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/voluntary_exile"
+      ],
+      "title": "Defeat a raid captain"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 200
+    }
+  }
+}

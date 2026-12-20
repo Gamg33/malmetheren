@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:pointed_dripstone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Under the World\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Lush caves and dripstone caves, the two faces of the underworld."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          210
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:lush_caves"
+    },
+    "t2": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:dripstone_caves"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

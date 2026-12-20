@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:carved_pumpkin",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Iron Guard\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Iron golems patrol and fight for you. Build one inside the walls."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          36,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "siege.council"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/summon_iron_golem"
+      ],
+      "title": "Build an iron golem"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:mechanical_harvester",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Machines in the Field\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Harvesters and ploughs on a moving contraption reap and till as they pass. Farmers and engineers, meet."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          180,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.saw"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:mechanical_harvester",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:mechanical_plough",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Larder crate (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:barrel",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:cooked_beef",
+            "count": 32
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:baked_potato",
+            "count": 48
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "farmersdelight:rice",
+            "count": 32
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:honey_bottle",
+            "count": 8
+          }
+        },
+        "o5": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:pumpkin_pie",
+            "count": 16
+          }
+        }
+      }
+    }
+  }
+}

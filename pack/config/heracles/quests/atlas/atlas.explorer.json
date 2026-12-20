@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:diamond_boots",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Every Corner\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Visit every vanilla biome (the vanilla Adventuring Time achievement). A grand tour for the dedicated."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.mansion",
+    "atlas.monument",
+    "atlas.temples",
+    "atlas.terralith_3",
+    "atlas.trials",
+    "atlas.village_types"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:advancement",
+      "advancements": [
+        "minecraft:adventure/adventuring_time"
+      ],
+      "title": "Visit every biome"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 4
+      }
+    },
+    "r2": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" has seen every corner of the world.\", \"color\": \"gold\"}]"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "farmersdelight:tomato",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"New Crops\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wild crops grow across the land: tomatoes, cabbages, onions, rice by the water. Find them, plant them, never run out."
+    ],
+    "groups": {
+      "Hearth and Harvest": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "hearth.seeds"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "farmersdelight:tomato",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "farmersdelight:cabbage",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t3": {
+      "type": "heracles:item",
+      "item": "farmersdelight:onion",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    },
+    "t4": {
+      "type": "heracles:item",
+      "item": "farmersdelight:rice",
+      "amount": 4,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}

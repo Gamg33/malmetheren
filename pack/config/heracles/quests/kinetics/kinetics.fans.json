@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:encased_fan",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Wind of Change\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "An encased fan blowing through water washes, through lava or fire smelts, through soul fire hauls. Bulk processing without a single furnace."
+    ],
+    "groups": {
+      "Workshop I: Kinetics": {
+        "position": [
+          144,
+          150
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.belts"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:encased_fan",
+      "amount": 2,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

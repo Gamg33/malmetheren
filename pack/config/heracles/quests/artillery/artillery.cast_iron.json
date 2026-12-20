@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cast_iron_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Cast Iron\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Cast iron is the cannon-maker's first metal."
+    ],
+    "groups": {
+      "Artillery Corps": {
+        "position": [
+          36,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.corps"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "createbigcannons:cast_iron_ingot",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:wrench",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Field Repairs\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Ships take damage: collisions, storms, sky raiders. Carry spare parts and a wrench, and patch a hull in the air."
+    ],
+    "groups": {
+      "The Skywrights' Guild": {
+        "position": [
+          180,
+          60
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "skywrights.landing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I repaired my ship away from home"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

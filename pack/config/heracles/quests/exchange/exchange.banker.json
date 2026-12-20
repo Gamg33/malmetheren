@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:blaze_banker",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Town Treasury\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "A blaze banker gives your settlement a shared account: fund defences, pay builders, stock the siege larder."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          144,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.crown",
+    "settlement.tier2"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "numismatics:blaze_banker",
+      "amount": 1,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

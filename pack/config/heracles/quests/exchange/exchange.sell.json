@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:wheat",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Honest Work\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Standing Contracts chapter buys farm goods, mob drops and crafted parts for coin, as often as you like. Fill one."
+    ],
+    "groups": {
+      "The Exchange": {
+        "position": [
+          36,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "exchange.purse"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I turned in a Standing Contract"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 2
+      }
+    }
+  }
+}

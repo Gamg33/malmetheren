@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "createbigcannons:cannon_mount",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Guns on the Wall\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Crewed artillery breaks the breachers that ignore arrows. Man the emplacement during a wave."
+    ],
+    "groups": {
+      "The War Council": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "artillery.emplacement",
+    "siege.first_tower"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "Our gun emplacement covers an approach lane"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

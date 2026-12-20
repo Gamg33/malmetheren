@@ -1,0 +1,116 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:chiseled_bookshelf",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Sealed Stacks\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Something lives in the sealed corridor and it does not like readers. Clear the stacks and bring back what the archivists ask for. Casters shine here, but a steady blade works too."
+    ],
+    "groups": {
+      "Act III: The Verdant March": {
+        "position": [
+          108,
+          90
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act3.archive"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Clear the Sealed Stacks",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.expedition.lantern_archive",
+          "title": "Clear an expedition",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:iron_door",
+              "count": 1
+            }
+          },
+          "description": "Finish the expedition with your party; every member present gets credit."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:selectable",
+      "title": "Archivist's satchel (pick one)",
+      "amount": 1,
+      "icon": {
+        "type": "heracles:item",
+        "item": {
+          "id": "minecraft:bundle",
+          "count": 1
+        }
+      },
+      "rewards": {
+        "o1": {
+          "type": "heracles:item",
+          "item": {
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 24
+          }
+        },
+        "o2": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:experience_bottle",
+            "count": 24
+          }
+        },
+        "o3": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:ender_pearl",
+            "count": 8
+          }
+        },
+        "o4": {
+          "type": "heracles:item",
+          "item": {
+            "id": "minecraft:blaze_rod",
+            "count": 8
+          }
+        }
+      }
+    },
+    "r3": {
+      "type": "heracles:command",
+      "title": "Announced to the realm",
+      "command": "tellraw @a [{\"text\":\"✦ \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\": \" cleared the Sealed Stacks of the Lantern Archive.\", \"color\": \"gold\"}]"
+    }
+  }
+}

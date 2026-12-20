@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Welcome, Wayfarer\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Realms broke long ago. What is left is frontier: wild land, ruined wonders and a hall full of people who need hands like yours.",
+      "This book is your guide. Quests unlock one another; the lines show the way. Nothing here expires and nothing punishes you for taking your time.",
+      "Tick the box, then claim your reward with the button below."
+    ],
+    "groups": {
+      "Prologue: The Hall of Beginnings": {
+        "position": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": true,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I am ready to begin"
+    }
+  },
+  "rewards": {
+    "r1": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:written_book",
+        "count": 1,
+        "components": {
+          "minecraft:custom_name": {
+            "text": "Wayfarer's Primer",
+            "italic": false,
+            "color": "gold"
+          },
+          "minecraft:lore": [
+            {
+              "text": "Read me at the start of your journey.",
+              "italic": true,
+              "color": "gray"
+            },
+            {
+              "text": "Your quest book holds the rest.",
+              "italic": true,
+              "color": "gray"
+            }
+          ]
+        }
+      }
+    },
+    "r2a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:sprocket",
+        "count": 1
+      }
+    },
+    "r3": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:bread",
+        "count": 8
+      }
+    }
+  }
+}

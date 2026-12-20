@@ -1,0 +1,50 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:lodestone",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"The Weight of the Ember\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Ember is power, and power draws attention. Placed in your town's ward pedestal, it binds your settlement to a covenant: periodic sieges, announced well in advance and fought only when your people agree they are ready, in return for pact boons, recipes and a siege reward track.",
+      "You do not have to. Keep adventuring and the Ember stays a trophy. This is your town's choice, never the game's."
+    ],
+    "groups": {
+      "Act V: The Sovereign Ember": {
+        "position": [
+          180,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.ember_warden"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:check",
+      "title": "I understand the covenant"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:netherite_ingot",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Netherite\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Ancient debris, gold, an upgrade template. The toughest gear in the world."
+    ],
+    "groups": {
+      "Arms and Armour": {
+        "position": [
+          144,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act5.nether",
+    "arms.smithing"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "minecraft:netherite_ingot",
+      "amount": 1,
+      "collection": "AUTOMATIC",
+      "title": "Hold a netherite ingot"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:crown",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "platform": {
     "minecraft": "1.21.1",
     "loader": "neoforge",
@@ -1108,6 +1108,172 @@
           "modId": "neoforge",
           "type": "required",
           "range": "[21.1,)",
+          "side": "BOTH"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "numismatics",
+      "name": "Create: Numismatics",
+      "modId": "numismatics",
+      "modIds": [
+        "numismatics"
+      ],
+      "version": "1.1.0+neoforge-mc1.21.1",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "layer": 5,
+      "autoDependencyOf": null,
+      "status": "candidate-unverified",
+      "bootTested": true,
+      "license": "LGPL-3.0-only (Modrinth); jar says: LGPL. Distributed by Modrinth URL only, never re-hosted.",
+      "sha512": "f0a8e65828f4a36c500f4f2cad99dce89f4899711f3ebe4b8a691bf26a8be9ac8f83386507f87aaead712ab8c5f8a847cd06befb1927cb1f81de95f6cb6b7754",
+      "source": {
+        "project": "https://modrinth.com/mod/numismatics",
+        "modrinthProjectId": "Jdbbtt0i",
+        "modrinthVersionId": "kVi3TESX",
+        "downloadUrl": "https://cdn.modrinth.com/data/Jdbbtt0i/versions/kVi3TESX/CreateNumismatics-1.1.0%2Bneoforge-mc1.21.1.jar",
+        "filename": "CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar"
+      },
+      "evidence": "Modrinth version 1.1.0+neoforge-mc1.21.1 (release, 2026-08-27) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "bundledJars": [
+        "io.github.llamalad7:mixinextras-neoforge 0.5.3"
+      ],
+      "declaredDependencies": [
+        {
+          "owner": "numismatics",
+          "modId": "neoforge",
+          "type": "required",
+          "range": "[21.1.228,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "numismatics",
+          "modId": "minecraft",
+          "type": "required",
+          "range": "1.21.1",
+          "side": "BOTH"
+        },
+        {
+          "owner": "numismatics",
+          "modId": "create",
+          "type": "required",
+          "range": "[6.0.10,6.1.0)",
+          "side": "BOTH"
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "create",
+          "modId": "create",
+          "range": "[6.0.10,6.1.0)"
+        }
+      ]
+    },
+    {
+      "id": "odyssey-quests",
+      "name": "Odyssey Quests",
+      "modId": "heracles",
+      "modIds": [
+        "heracles"
+      ],
+      "version": "2.0.3",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "layer": 5,
+      "autoDependencyOf": null,
+      "status": "candidate-unverified",
+      "bootTested": true,
+      "license": "MIT (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
+      "sha512": "169520d794a26ed2b6cde03bcb50de0c20bb5a3464ae5c3ac36ca789edea65e26ec1e923cbfffaad9ebe4657a85ae876a3297d882b4376da3b42d212d32aff6d",
+      "source": {
+        "project": "https://modrinth.com/mod/odyssey-quests",
+        "modrinthProjectId": "lo90fZoB",
+        "modrinthVersionId": "DYaRmc9w",
+        "downloadUrl": "https://cdn.modrinth.com/data/lo90fZoB/versions/DYaRmc9w/heracles-neoforge-1.21.1-2.0.3.jar",
+        "filename": "heracles-neoforge-1.21.1-2.0.3.jar"
+      },
+      "evidence": "Modrinth version 2.0.3 (beta, 2026-10-18) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "bundledJars": [
+        "earth.terrarium.hermes:hermes-neoforge-1.21.1 2.0.5",
+        "earth.terrarium.olympus:olympus-neoforge-1.21 1.0.19"
+      ],
+      "declaredDependencies": [
+        {
+          "owner": "heracles",
+          "modId": "neoforge",
+          "type": "required",
+          "range": "[21,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "heracles",
+          "modId": "minecraft",
+          "type": "required",
+          "range": "[1.21.1,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "heracles",
+          "modId": "resourcefullib",
+          "type": "required",
+          "range": "[2.1.17,)",
+          "side": "BOTH"
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "resourceful-lib",
+          "modId": "resourcefullib",
+          "range": "[2.1.17,)"
+        }
+      ]
+    },
+    {
+      "id": "resourceful-lib",
+      "name": "Resourceful Lib",
+      "modId": "resourcefullib",
+      "modIds": [
+        "resourcefullib"
+      ],
+      "version": "3.0.12",
+      "loader": "neoforge",
+      "side": "both",
+      "required": true,
+      "layer": 5,
+      "autoDependencyOf": "odyssey-quests",
+      "status": "candidate-unverified",
+      "bootTested": true,
+      "license": "MIT (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
+      "sha512": "a9d20e345faa9bcb297bd95ac9524205834804d1bb13518397dd4f7f62b352b08c3339ee7f7870d3669078ceeb33d5c31ea527aecce4b31d62ec1ff7d8b562c8",
+      "source": {
+        "project": "https://modrinth.com/mod/resourceful-lib",
+        "modrinthProjectId": "G1hIVOrD",
+        "modrinthVersionId": "x99nCLTm",
+        "downloadUrl": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
+        "filename": "resourcefullib-neoforge-1.21-3.0.12.jar"
+      },
+      "evidence": "Modrinth version 3.0.12 (release, 2024-12-08) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
+      "bundledJars": [
+        "com.teamresourceful:yabn 1.0.3",
+        "com.teamresourceful:bytecodecs 1.1.2"
+      ],
+      "declaredDependencies": [
+        {
+          "owner": "resourcefullib",
+          "modId": "neoforge",
+          "type": "required",
+          "range": "[21.0.0-beta,)",
+          "side": "BOTH"
+        },
+        {
+          "owner": "resourcefullib",
+          "modId": "minecraft",
+          "type": "required",
+          "range": "[1.21,)",
           "side": "BOTH"
         }
       ],

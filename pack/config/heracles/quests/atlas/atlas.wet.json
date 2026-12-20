@@ -1,0 +1,64 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:vine",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Swamp and Jungle\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Wade through a swamp and hack into a jungle."
+    ],
+    "groups": {
+      "Atlas of the Realms": {
+        "position": [
+          36,
+          150
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "atlas.cartographer"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "tasks": {
+        "alt1": {
+          "type": "heracles:biome",
+          "biomes": "minecraft:swamp"
+        },
+        "alt2": {
+          "type": "heracles:biome",
+          "biomes": "minecraft:mangrove_swamp"
+        }
+      },
+      "title": "Enter a swamp"
+    },
+    "t2": {
+      "type": "heracles:biome",
+      "biomes": "#minecraft:is_jungle"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    }
+  }
+}

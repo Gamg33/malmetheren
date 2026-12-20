@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:sculk",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Where Sound Hunts\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The Hollow punishes noise. The Wardens train recruits in the deep dark, where a sound hunter of this world already lives. Find an ancient city and listen."
+    ],
+    "groups": {
+      "Act VI: Into the Hollow": {
+        "position": [
+          72,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "IN_PROGRESS",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "act6.wardens"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:biome",
+      "biomes": "minecraft:deep_dark",
+      "title": "Enter the deep dark"
+    },
+    "t2": {
+      "type": "heracles:structure",
+      "structures": "minecraft:ancient_city",
+      "title": "Find an ancient city"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "create:crushed_raw_iron",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"More From Less\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "Crush raw ore before smelting and wash the crushed ore with a fan: more ingots and useful byproducts from every ore you dig."
+    ],
+    "groups": {
+      "The Prospector's Path": {
+        "position": [
+          108,
+          0
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "kinetics.crushing",
+    "prospecting.iron_gold"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:item",
+      "item": "create:crushed_raw_iron",
+      "amount": 16,
+      "collection": "AUTOMATIC"
+    },
+    "t2": {
+      "type": "heracles:item",
+      "item": "create:crushed_raw_gold",
+      "amount": 8,
+      "collection": "AUTOMATIC"
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 2
+      }
+    }
+  }
+}

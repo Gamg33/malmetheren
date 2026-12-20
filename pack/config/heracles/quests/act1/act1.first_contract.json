@@ -1,0 +1,74 @@
+{
+  "display": {
+    "icon": {
+      "type": "heracles:item",
+      "item": {
+        "id": "minecraft:writable_book",
+        "count": 1
+      }
+    },
+    "title": "{\"text\": \"Work for Hire\"}",
+    "subtitle": "{\"text\": \"\"}",
+    "description": [
+      "The contract board in the Wayfarer Hall always has work: hunts, deliveries, escorts, salvage. Pick one, finish it and turn it in. Contracts pay coin and Guild standing."
+    ],
+    "groups": {
+      "Act I: The Hearthvale Frontier": {
+        "position": [
+          0,
+          30
+        ]
+      }
+    }
+  },
+  "settings": {
+    "hidden": "LOCKED",
+    "unlockNotification": false,
+    "showDependencyArrow": true,
+    "repeatable": false,
+    "autoClaimRewards": false
+  },
+  "dependencies": [
+    "prologue.war_room"
+  ],
+  "tasks": {
+    "t1": {
+      "type": "heracles:composite",
+      "amount": 1,
+      "title": "Complete a board contract",
+      "tasks": {
+        "event": {
+          "type": "heracles:dummy",
+          "value": "lw.contract.completed",
+          "title": "Complete a contract",
+          "icon": {
+            "type": "heracles:item",
+            "item": {
+              "id": "minecraft:writable_book",
+              "count": 1
+            }
+          },
+          "description": "Take a contract from the board in the Wayfarer Hall and turn it in."
+        },
+        "honour": {
+          "type": "heracles:check",
+          "title": "I did this (tick when done)"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "r1a": {
+      "type": "heracles:item",
+      "item": {
+        "id": "numismatics:cog",
+        "count": 1
+      }
+    },
+    "r2": {
+      "type": "heracles:xp",
+      "xptype": "POINTS",
+      "amount": 100
+    }
+  }
+}
