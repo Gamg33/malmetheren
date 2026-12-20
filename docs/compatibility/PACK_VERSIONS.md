@@ -31,9 +31,9 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 24s / 18s |  |
-| 0..1 | pass | 5 | 33s / 24s |  |
-| 0..2 | pass | 14 | 36s / 28s |  |
-| 0..3 | pass | 16 | 39s / 30s |  |
-| 0..4 | pass | 19 | 42s / 27s |  |
-| 0..5 | pass | 22 | 43s / 30s |  |
+| 0..0 | pass | 1 | 18s / 12s |  |
+| 0..1 | pass | 5 | 21s / 18s |  |
+| 0..2 | pass | 14 | 24s / 18s |  |
+| 0..3 | pass | 16 | 27s / 21s |  |
+| 0..4 | pass | 19 | 30s / 21s |  |
+| 0..5 | pass | 22 | 30s / 21s |  |

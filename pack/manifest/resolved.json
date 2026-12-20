@@ -254,7 +254,7 @@
         },
         {
           "version_id": null,
-          "project_id": "gedNE4y2",
+          "project_id": "8BmcQJ2H",
           "file_name": null,
           "dependency_type": "required"
         },
@@ -266,7 +266,7 @@
         },
         {
           "version_id": null,
-          "project_id": "8BmcQJ2H",
+          "project_id": "gedNE4y2",
           "file_name": null,
           "dependency_type": "required"
         }
@@ -565,7 +565,7 @@
       "versionNumber": "1.1.0+neoforge-mc1.21.1",
       "versionType": "release",
       "datePublished": "2026-08-27T09:37:54.534466Z",
-      "how": "newest release",
+      "how": "kept existing pin",
       "layer": 5,
       "side": "both",
       "auto": false,
@@ -596,7 +596,7 @@
       "versionNumber": "2.0.3",
       "versionType": "beta",
       "datePublished": "2026-10-18T22:49:05.290656Z",
-      "how": "newest (no stable release exists)",
+      "how": "kept existing pin",
       "layer": 5,
       "side": "both",
       "auto": false,
@@ -627,7 +627,7 @@
       "versionNumber": "3.0.12",
       "versionType": "release",
       "datePublished": "2024-12-08T04:44:13.631452Z",
-      "how": "newest release",
+      "how": "kept existing pin",
       "layer": 5,
       "side": "both",
       "auto": true,
