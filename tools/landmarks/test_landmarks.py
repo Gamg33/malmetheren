@@ -90,8 +90,7 @@ class CinemaTests(unittest.TestCase):
     def test_projector_matches_screen(self):
         import re
         mod, s = built("starlight_cinema")
-        fn = os.path.join(HERE, "..", "..", "pack", "datapacks", "livingworld_landmarks", "data", "livingworld",
-                          "function", "theater", "projector.mcfunction")
+        fn = os.path.join(HERE, "functions", "theater", "projector.mcfunction")
         with open(fn) as fh:
             cmd = [ln for ln in fh.read().splitlines() if ln.startswith("setblock")][0]
         m = re.match(r"setblock ~(\d+) ~(\d+) ~(\d+) waterframes:projector\[facing=north,attached_face=up\]\{(.*)\} replace$",

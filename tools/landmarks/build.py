@@ -29,6 +29,15 @@ def write_pack_meta():
         f.write("\n")
 
 
+def copy_functions():
+    """Hand-written functions that go with the templates (tools/landmarks/functions -> livingworld:...)."""
+    import shutil
+    src = os.path.join(HERE, "functions")
+    dst = os.path.join(DATAPACK, "data", "livingworld", "function")
+    if os.path.isdir(src):
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+
+
 def auto_scale(s):
     """Keep big sites readable without huge images: ~8 px/block for small builds, down to 3."""
     return max(3, min(8, round(600 / max(s.sx, s.sz))))
@@ -42,6 +51,7 @@ def main():
     ap.add_argument("--no-nbt", action="store_true")
     a = ap.parse_args()
     write_pack_meta()
+    copy_functions()
     out_dir = os.path.join(DATAPACK, "data", "livingworld", "structure")
     os.makedirs(out_dir, exist_ok=True)
     report = {}

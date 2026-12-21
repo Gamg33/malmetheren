@@ -17,6 +17,7 @@ In game (creative test world with the datapack): `/place template livingworld:<i
   fields, palisades, waterwheels.
 - `lwbuild/render.py` — textured isometric preview with a depth buffer (approximate).
 - `sites/<id>.py` — one script per landmark, with `META` and `build()`.
+- `functions/` — hand-written functions copied into the datapack as `livingworld:<path>` (e.g. `livingworld:theater/place`).
 
 Reference data and textures are downloaded on demand into `~/.cache/livingworld/mcmeta` (never committed).
 Conventions: x east, y up, z south; fronts face south; `G` is ground level with a soil skirt below it.
