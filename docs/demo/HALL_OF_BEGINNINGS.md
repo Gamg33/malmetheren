@@ -25,6 +25,14 @@ add the datapack under *Data Packs*, create, then run `/function lwdemo:setup` a
 `/reload`, then as an op run `/function lwdemo:setup` in a flat world (it builds around x=0, z=0..-130 at y=64
 and overwrites what is there; use a throwaway world). The pack is pure vanilla, so it also loads in the NeoForge pack.
 
+**Settlement mode (real terrain, e.g. the ATM10 Aeronautics server):** on a fresh normal world, run
+`/function lwdemo:setup_settlement`. It carves a level plateau over x -48..47, z -144..47 (floor y=64, everything above
+removed, one chunk row every 5 ticks), then builds the same hall, road, fields and Threshold, and sets the world spawn
+in the hall. World-wide gamerules (keepInventory, traders, patrols, insomnia) are left as the server has them.
+Players start in the hall and walk out past the Threshold into the world. The home-server kit for ATM10A
+(project files `living-world/home-server/atm10a/`) runs this once on the first start.
+CI builds it on three vanilla normal-terrain seeds and runs the self-test (job `settlement`).
+
 **Local server with friends:** `ops/demo/build_demo_world.sh /tmp/demo` gives you a ready server in `/tmp/demo/server`
 (`online-mode=false` for the bot test; set it to `true` before letting real players in).
 
