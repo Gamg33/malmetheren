@@ -51,9 +51,8 @@ fi
 mkdir -p "$DIR/extras"
 cat > "$DIR/extras/cf-mods.txt" <<'MODS'
 # One CurseForge mod per line: slug, slug:fileId or slug@part-of-the-file-name.
-# Starlight Cinema (YouTube on an in-game screen): WATERFrAMES + its libraries.
-waterframes@2.1.23
-creativecore@v2.13.59
+# Starlight Cinema: WATERFrAMES 3 alpha (YouTube needs WATERMeDIA 3; 2.1.x dropped YouTube). Clients: same versions + WATERMeDIA: Binaries.
+waterframes@3.0.0-alpha.2
 watermedia@3.0.4
 MODS
 

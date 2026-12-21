@@ -17,9 +17,13 @@ Machine-readable copy: `pack/manifest/mods.lock.json`. Last updated 2026-12-17.
 
 | Mod | mod id | Version | Status | Evidence | License |
 |---|---|---|---|---|---|
-| WATERFrAMES | `waterframes` | 2.1.23 (NeoForge 1.21.1) | candidate-unverified | Modrinth NEOFORGE-mc1.21.1-v2.1.23 (2026-05-08, adds Sable support); source SrRapero720/waterframes 1.21.1 @ c5269aa: needs `creativecore [2.13.13,2.14)` both sides, `watermedia [3.0.0.17,3.1)` client | All Rights Reserved, modpack use allowed |
-| CreativeCore | `creativecore` | 2.13.59 (CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar) | candidate-unverified | required by WATERFrAMES; ATM10A server boot with it passed (CI run 50847068091) | check |
-| WATERMeDIA | `watermedia` | 3.0.4 | candidate-unverified | Modrinth lists 1.21.1 NeoForge, YouTube support, FFmpeg via WATERMeDIA: Binaries on clients | Defensive Public Source Non-Commercial 1.0.1 |
+| WATERFrAMES | `waterframes` | 3.0.0-alpha.2 (NeoForge 1.21.1) | candidate-unverified | Source tag 1.21.1-3.0.0-alpha.2 (66134dc): needs `watermedia [3.0.2,3.1)` both sides, WaterUI bundled. A client joined with it on the live server on 2026-12-21. | All Rights Reserved, modpack use allowed |
+| WATERMeDIA | `watermedia` | 3.0.4 | candidate-unverified | YouTube support only in 3.x (2.1.37 removed it); clients add WATERMeDIA: Binaries (FFmpeg) | Defensive Public Source Non-Commercial 1.0.1 |
+
+### Rejected
+| Mod | mod id | Version | Status | Evidence | License |
+|---|---|---|---|---|---|
+| WATERFrAMES 2.1.23 | `waterframes` | 2.1.23 | rejected | The published jar needs WATERMeDIA [2.1.34,2.2) on the client, and that line has no YouTube support. First live join failed. | |
 
 ## How an entry becomes verified
 1. Download the exact file from Modrinth or CurseForge; record URL, file id, sha512.
