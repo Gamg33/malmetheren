@@ -75,6 +75,14 @@ wait_for 'setup: build complete' 180 || { echo "setup did not complete"; }
 sleep 2
 echo "function lwdemo:test/selftest" >&3
 sleep 2
+if [ "$TERRAIN" = normal ]; then
+  # Safe zone: a zombie summoned on the grounds must be swept away within a few seconds.
+  echo 'summon minecraft:zombie 30 66 -60 {Tags:["lwd.sweeptest"],PersistenceRequired:1b}' >&3
+  sleep 4
+  echo 'execute unless entity @e[tag=lwd.sweeptest] run say [lwdemo-selftest] SWEEP PASS zombie removed from the grounds' >&3
+  echo 'execute if entity @e[tag=lwd.sweeptest] run say [lwdemo-selftest] SWEEP FAIL zombie still on the grounds' >&3
+  sleep 2
+fi
 if [ "${KEEP_RUNNING:-0}" = "1" ]; then
   echo "server left running (pid $PID); console fifo fd 3 held by this shell"
   echo $PID > "$WORK/server.pid"
@@ -95,6 +103,10 @@ grep -E "Failed to load function|Couldn't load|Unknown or incomplete|Couldn't pa
 grep -q "SETUP FAILED" "$WORK/stdout.log" && FAIL=1
 grep -q "\[lwdemo-selftest\] ALL PASS" "$WORK/stdout.log" || { echo "self-test did not pass"; FAIL=1; }
 grep -q "file/livingworld_demo" "$WORK/stdout.log" || { echo "datapack not listed as enabled"; FAIL=1; }
+if [ "$TERRAIN" = normal ]; then
+  grep -q "safe zone on" "$WORK/stdout.log" || { echo "safe zone was not switched on"; FAIL=1; }
+  grep -q "SWEEP PASS" "$WORK/stdout.log" || { echo "safe zone sweep did not remove the test zombie"; FAIL=1; }
+fi
 
 # 5. Package the world for single-player (no player data, no server config).
 cd "$SERVER"

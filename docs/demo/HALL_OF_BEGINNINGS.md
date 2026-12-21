@@ -32,6 +32,11 @@ in the hall. World-wide gamerules (keepInventory, traders, patrols, insomnia) ar
 Players start in the hall and walk out past the Threshold into the world. The home-server kit for ATM10A
 (project files `living-world/home-server/atm10a/`) runs this once on the first start.
 CI builds it on three vanilla normal-terrain seeds and runs the self-test (job `settlement`).
+Settlement mode also makes the plateau a **safe zone**: an invisible light block every 10 blocks keeps hostile mobs
+from spawning on the grounds, and every second hostile mobs (vanilla list in `tags/entity_type/hostile.json`) that walk
+onto the plateau are removed, except the ones our trial, flag ambush and towers summon. On a world built before this,
+run `/function lwdemo:admin/safezone_on`; `/function lwdemo:admin/safezone_off` stops the sweep. Modded hostile mobs
+are not in the tag, so they are only kept out by the lighting.
 
 **Local server with friends:** `ops/demo/build_demo_world.sh /tmp/demo` gives you a ready server in `/tmp/demo/server`
 (`online-mode=false` for the bot test; set it to `true` before letting real players in).

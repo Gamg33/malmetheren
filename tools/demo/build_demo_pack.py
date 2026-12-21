@@ -1173,7 +1173,33 @@ def gen_build():
 def gen_sweep():
     fn("map/sweep",
        "# Belt and braces on top of the lighting: no hostile mob may stand in or on the hall. Removed without loot.",
-       "execute as @e[type=#lwdemo:hostile,x=-19,y=-64,z=-34,dx=38,dy=400,dz=67] at @s run tp @s ~ -200 ~")
+       "execute as @e[type=#lwdemo:hostile,x=-19,y=-64,z=-34,dx=38,dy=400,dz=67] at @s run tp @s ~ -200 ~",
+       "# Settlement safe zone (#safe 1): the whole plateau, except mobs our own trials, ambushes and towers summon.",
+       "execute if score #safe lwd.data matches 1 as @e[type=#lwdemo:hostile,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192,"
+       "tag=!lwd.siege,tag=!lwd.ambusher,tag=!lwt.foe] at @s run tp @s ~ -200 ~")
+    # Spawn-proofing for the open grounds: hostile mobs only spawn at block light 0. An invisible light
+    # block (level 15) every 10 blocks keeps every spot of the plateau at light 1 or more.
+    lights = [f"execute if block {x} {Y + 1} {z} minecraft:air run setblock {x} {Y + 1} {z} minecraft:light[level=15]"
+              for x in range(-44, 48, 10) for z in range(-140, 48, 10)]
+    fn("map/safezone",
+       "# Makes the settlement plateau (x -48..47, z -144..47) a safe zone: lights the open ground so nothing",
+       "# hostile spawns there, and turns on the sweep that removes hostile mobs walking in. Idempotent.",
+       "# The area must be loaded: setup_settlement calls it while it is; on a live world use lwdemo:admin/safezone_on.",
+       "# Turn the sweep off again with lwdemo:admin/safezone_off (the lights stay).",
+       *lights,
+       "scoreboard players set #safe lwd.data 1",
+       "say [lwdemo] safe zone on: settlement grounds lit, hostile mobs removed every second")
+    fn("admin/safezone_on",
+       "# Live world: loads the settlement area, waits 3 s, then runs lwdemo:map/safezone.",
+       "forceload add -48 -144 47 47",
+       "schedule function lwdemo:admin/safezone_2 60t replace",
+       "say [lwdemo] safe zone: loading the settlement area")
+    fn("admin/safezone_2",
+       "function lwdemo:map/safezone",
+       "forceload remove -48 -144 47 47",
+       "forceload add -16 -128 15 15")
+    fn("admin/safezone_off", "scoreboard players set #safe lwd.data 0",
+       "say [lwdemo] safe zone sweep off (the invisible lights stay)")
 
 
 def gen_setup_admin():
@@ -1240,6 +1266,7 @@ def gen_setup_admin():
     fn("setup_build",
        "kill @e[type=minecraft:item,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192]",
        "execute as @e[type=#lwdemo:hostile,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192] run tp @s ~ -200 ~",
+       "execute if score #terrain lwd.data matches 1 run scoreboard players set #settle lwd.tmp 1",
        "scoreboard players set #terrain lwd.data 0",
        "scoreboard players set #built lwd.data 0",
        "function lwdemo:map/world",
@@ -1247,6 +1274,8 @@ def gen_setup_admin():
        "execute unless score #built lwd.data matches 1 run return fail",
        "function lwdemo:flag/reset",
        "time set day",
+       "execute if score #settle lwd.tmp matches 1 run function lwdemo:map/safezone",
+       "scoreboard players set #settle lwd.tmp 0",
        "forceload remove -48 -144 47 47",
        "forceload add -16 -128 15 15",
        "say [lwdemo] setup: build complete")
