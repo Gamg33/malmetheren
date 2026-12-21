@@ -120,7 +120,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
-          for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase origin "${GITHUB_REF_NAME}"; done
+          for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"; done
+          # -X theirs: when a run on an earlier commit pushed its reports first, this (newer) run's reports win.
 
       - name: Summary
         if: always()
