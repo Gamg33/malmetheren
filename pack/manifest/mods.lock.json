@@ -23,7 +23,7 @@
       "layer": 1,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-Create-Mod-License (Modrinth); jar says: Read attached LICENSE.md. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
       "source": {
@@ -33,7 +33,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
         "filename": "create-1.21.1-6.0.10.jar"
       },
-      "evidence": "Modrinth version 6.0.10+mc1.21.1 (release, 2026-04-21) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 6.0.10+mc1.21.1 (release, 2026-04-21) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [
         "com.tterrag.registrate:Registrate MC1.21-1.3.0+67",
         "dev.engine-room.flywheel:flywheel-neoforge-1.21.1 1.0.6",
@@ -127,7 +127,7 @@
       "layer": 1,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-Simulated-Project-License (Modrinth); jar says: Read attached LICENSE.md. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8",
       "source": {
@@ -137,7 +137,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
         "filename": "create-aeronautics-bundled-1.21.1-1.3.3.jar"
       },
-      "evidence": "Modrinth version 1.3.3+mc1.21.1 (release, 2026-11-20) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.3.3+mc1.21.1 (release, 2026-11-20) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [
         "dev.eriksonn.aeronautics:aeronautics-neoforge-1.21.1 1.3.3",
         "dev.ryanhcode.offroad:offroad-neoforge-1.21.1 1.3.3",
@@ -175,7 +175,7 @@
       "layer": 1,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT License. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "844ae32ff0d22f4d3c83db3bae2f6edc0f74cd1a530f900bf18829838d5a354b1e439e52688416130d9fd9a52c3310458bbdbc7458f4c1c1d8ffb088ae802d32",
       "source": {
@@ -185,7 +185,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/ResbpANg/versions/tivxiPTo/createoreexcavation-1.21-1.6.8.jar",
         "filename": "createoreexcavation-1.21-1.6.8.jar"
       },
-      "evidence": "Modrinth version 1.21.1-1.6.8 (release, 2025-11-08) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.21.1-1.6.8 (release, 2025-11-08) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -246,7 +246,7 @@
       "layer": 1,
       "autoDependencyOf": "create-aeronautics",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-PolyForm-Shield-License-1.0.0 (Modrinth); jar says: PolyForm Shield License 1.0.0. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "76d293ce751a01cb9c095a3659b0a41e03e005480bc9d76dfdc73ec7c2eabf7923740c7b077921d42616673c496cd5143569f2085ddcebe174fd91d81e2a04b8",
       "source": {
@@ -256,7 +256,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar",
         "filename": "sable-neoforge-1.21.1-2.0.6.jar"
       },
-      "evidence": "Modrinth version 2.0.6+mc1.21.1 (release, 2026-10-03) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.0.6+mc1.21.1 (release, 2026-10-03) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [
         "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1 1.6.0",
         "dev.ryanhcode.sable:sable_rapier 2.0.6",
@@ -329,7 +329,7 @@
       "layer": 2,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: All Rights Reserved. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "db24730a42ae7e2dd546ee031d2f5e0dd6f9896418417a529fa21a44121761ebb29c8b8299db8f20500f7497f7b60a7d793b66c93abf37a8ea0aa3edafd80eb6",
       "source": {
@@ -339,7 +339,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
         "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar"
       },
-      "evidence": "Modrinth version 2.4.0+1.21.1-neoforge (release, 2026-07-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.4.0+1.21.1-neoforge (release, 2026-07-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [
         "maven.modrinth:tiny-config 3.1.0-neoforge"
       ],
@@ -400,7 +400,7 @@
       "layer": 2,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-Create-Big-Cannons-License (Modrinth); jar says: MIT and CC BY-NC-SA (see github for details). Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "24f414dfbb973a0f4d9c9b2aa059edc7bed4d23b4f39eb1f7d23a1d6b437e3b5d64cca6e4b85ff7eb2815743fa711d54ad652bffe96d1eb1234544716006440d",
       "source": {
@@ -410,7 +410,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
         "filename": "createbigcannons-5.11.7+mc.1.21.1.jar"
       },
-      "evidence": "Modrinth version 5.11.7 (release, 2026-06-22) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 5.11.7 (release, 2026-06-22) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -518,7 +518,7 @@
       "layer": 2,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: All Rights Reserved. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "fc8eb198ee072765719ad520a45324ebc35df22b6323d689ae814a033953dd7ed378da713605fc698ac2962cead56f58f3bf5d0e1f0e86604c6fa429fdb7ffec",
       "source": {
@@ -528,7 +528,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/ZRR0xe46/irons_spellbooks-1.21.1-3.16.5.jar",
         "filename": "irons_spellbooks-1.21.1-3.16.5.jar"
       },
-      "evidence": "Modrinth version 1.21.1-3.16.5 (release, 2026-12-19) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.21.1-3.16.5 (release, 2026-12-19) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -611,7 +611,7 @@
       "layer": 2,
       "autoDependencyOf": "better-combat",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LGPL-3.0-only (Modrinth); jar says: GNU LGPLv3. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb7d9a6ecde28e688164fac9d4e61296f1fc1df28ac80576337392e1ac",
       "source": {
@@ -621,7 +621,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar",
         "filename": "cloth-config-15.0.166-neoforge.jar"
       },
-      "evidence": "Modrinth version 15.0.166+neoforge (release, 2026-12-13) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 15.0.166+neoforge (release, 2026-12-13) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -648,7 +648,7 @@
       "layer": 2,
       "autoDependencyOf": "irons-spells-n-spellbooks",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LGPL-3.0-or-later (Modrinth); jar says: LGPL-3.0-or-later. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0",
       "source": {
@@ -658,7 +658,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
         "filename": "curios-neoforge-9.6.1+1.21.1.jar"
       },
-      "evidence": "Modrinth version 9.6.1+1.21.1 (release, 2026-11-25) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 9.6.1+1.21.1 (release, 2026-11-25) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -692,7 +692,7 @@
       "layer": 2,
       "autoDependencyOf": "irons-spells-n-spellbooks",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33",
       "source": {
@@ -702,7 +702,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
         "filename": "geckolib-neoforge-1.21.1-4.9.6.jar"
       },
-      "evidence": "Modrinth version 4.9.6 (release, 2026-11-30) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 4.9.6 (release, 2026-11-30) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -743,7 +743,7 @@
       "layer": 2,
       "autoDependencyOf": "irons-spells-n-spellbooks",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: All Rights Reserved. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "38a3ca43d4056e5d80be54893049bef6d3418af4b6027e94833e2a3cecbae841dcfe77597e99047b9dd334c9b6c5a3898b561466e4e598fb59a83dc7d34ba3ee",
       "source": {
@@ -753,7 +753,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/9nfaJPtX/versions/UhUo5Pkj/irons_lib-1.21.1-2.5.0.jar",
         "filename": "irons_lib-1.21.1-2.5.0.jar"
       },
-      "evidence": "Modrinth version 1.21.1-2.5.0 (release, 2026-12-16) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.21.1-2.5.0 (release, 2026-12-16) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -807,7 +807,7 @@
       "layer": 2,
       "autoDependencyOf": "irons-spells-n-spellbooks",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "fc00450fb6c95ec1779021bdc726122dacb5915c6baddaacc981cd221b01b8db35f2a0dfde5d6fa6766d877266dc82f58854f571ea53cc5c4d468b80e1548a5f",
       "source": {
@@ -817,7 +817,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
         "filename": "player-animation-lib-forge-2.0.4+1.21.1.jar"
       },
-      "evidence": "Modrinth version 2.0.4+1.21.1-forge (beta, 2025-12-28) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.0.4+1.21.1-forge (beta, 2025-12-28) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -844,7 +844,7 @@
       "layer": 2,
       "autoDependencyOf": "create-big-cannons",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT License. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330",
       "source": {
@@ -854,7 +854,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/B3pb093D/versions/hZ6B2Z0x/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar",
         "filename": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar"
       },
-      "evidence": "Modrinth version 2.1.2 (release, 2026-02-07) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.1.2 (release, 2026-02-07) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -888,7 +888,7 @@
       "layer": 3,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-Stardust-Labs-License (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "35298f1682567f63dc16658b04cee5498b30819f1c05f9712b4480d7f5eb17059db3b13ab14f81a05fe257149d11ced2cce2030d3727c1747edd8657c53e2a85",
       "source": {
@@ -898,7 +898,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar",
         "filename": "Terralith_1.21.1_v2.6.2_Neoforge.jar"
       },
-      "evidence": "Modrinth version 2.6.2 (release, 2026-06-09) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.6.2 (release, 2026-06-09) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -943,7 +943,7 @@
       "layer": 3,
       "autoDependencyOf": "terralith",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57",
       "source": {
@@ -953,7 +953,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
         "filename": "lithostitched-1.8.1-neoforge-21.1.jar"
       },
-      "evidence": "Modrinth version 1.8.1-neoforge-21.1 (release, 2026-10-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.8.1-neoforge-21.1 (release, 2026-10-14) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [
         "maven.modrinth:apollib 1.2.0-neoforge-21.1"
       ],
@@ -989,7 +989,7 @@
       "layer": 4,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "MIT (Modrinth); jar says: MIT License. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90",
       "source": {
@@ -999,7 +999,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
         "filename": "FarmersDelight-1.21.1-1.3.4.jar"
       },
-      "evidence": "Modrinth version 1.21.1-1.3.4 (release, 2026-08-29) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 1.21.1-1.3.4 (release, 2026-08-29) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -1040,7 +1040,7 @@
       "layer": 4,
       "autoDependencyOf": null,
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: All Rights Reserved. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "a85209de65af7999b29af850e05ad3a045c208a005ec3a7e4e66a58f1c9d90fda501ba80a6245209a4aad856ee053c21c4f679efe8c02981746e907915e31fe1",
       "source": {
@@ -1050,7 +1050,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
         "filename": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar"
       },
-      "evidence": "Modrinth version 10.1.0.9 (beta, 2026-09-05) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 10.1.0.9 (beta, 2026-09-05) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
@@ -1090,7 +1090,7 @@
       "layer": 4,
       "autoDependencyOf": "serene-seasons",
       "status": "candidate-unverified",
-      "bootTested": false,
+      "bootTested": true,
       "license": "LicenseRef-All-Rights-Reserved (Modrinth); jar says: All Rights Reserved. Distributed by Modrinth URL only, never re-hosted.",
       "sha512": "7a009ed163d03536fdfaee7b37cb1ec3073204dffcb06a683369aa88da8dbc3780b0ac69d466bb32a3ad9394c97b698d0fda676e1b4dd4edfc50ac5aa2283c32",
       "source": {
@@ -1100,7 +1100,7 @@
         "downloadUrl": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
         "filename": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar"
       },
-      "evidence": "Modrinth version 2.1.0.2 (beta, 2026-05-18) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Boot not yet confirmed.",
+      "evidence": "Modrinth version 2.1.0.2 (beta, 2026-05-18) for NeoForge 1.21.1; sha512 checked on download; jar metadata read from the file. Dedicated server boot passed for its layer.",
       "bundledJars": [],
       "declaredDependencies": [
         {
