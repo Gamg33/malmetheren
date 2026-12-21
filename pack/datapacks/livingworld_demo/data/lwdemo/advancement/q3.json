@@ -1,0 +1,18 @@
+{
+  "parent": "lwdemo:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": "Honest Work",
+    "description": "Sell goods at the Exchange (wheat from the Common Field works).",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

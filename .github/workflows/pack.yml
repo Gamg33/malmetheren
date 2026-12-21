@@ -116,9 +116,12 @@ jobs:
           [ -f "$RUNNER_TEMP/boot-packwiz.json" ] && cp "$RUNNER_TEMP/boot-packwiz.json" pack/manifest/boot-packwiz.json
           git add pack/mods pack/index.toml pack/pack.toml pack/manifest docs/compatibility/PACK_VERSIONS.md
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
-          for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase origin "${GITHUB_REF_NAME}"; done
+          # Identity in repo config, not -c: the pull --rebase below (branch moved during the run) commits too.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Server pack: pin versions and record boot results (CI run ${{ github.run_id }})"
+          for i in 1 2 3; do git push origin "HEAD:${GITHUB_REF_NAME}" && break; git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"; done
+          # -X theirs: when a run on an earlier commit pushed its reports first, this (newer) run's reports win.
 
       - name: Summary
         if: always()

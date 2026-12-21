@@ -1,0 +1,87 @@
+name: Demo map
+
+on:
+  push:
+    paths:
+      - 'tools/demo/**'
+      - 'pack/datapacks/livingworld_demo/**'
+      - 'ops/demo/**'
+      - 'tests/demo/**'
+      - '.github/workflows/demo.yml'
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generated datapack is in sync with its generator
+        run: |
+          python3 tools/demo/build_demo_pack.py
+          git diff --exit-code -- pack/datapacks/livingworld_demo
+          test -z "$(git status --porcelain -- pack/datapacks/livingworld_demo)"
+          # every generated file must be tracked (catches .gitignore rules such as build/)
+          untracked=$(cd pack/datapacks/livingworld_demo && find . -type f | sed 's|^./||' | while read -r f; do git ls-files --error-unmatch "$f" >/dev/null 2>&1 || echo "$f"; done)
+          if [ -n "$untracked" ]; then echo "Generated but not committed:"; echo "$untracked"; exit 1; fi
+      - name: Build demo world on vanilla 1.21.1 server and self-test
+        run: ops/demo/build_demo_world.sh demo-work
+      - name: Upload demo world
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livingworld-demo-world
+          path: |
+            demo-work/livingworld-demo-world.zip
+            pack/datapacks/livingworld_demo/
+      - name: Two-client gameplay test (mineflayer bots)
+        working-directory: tests/demo
+        run: |
+          npm ci --ignore-scripts
+          node bot_test.mjs ../../demo-work/server 2>&1 | tee ../../demo-work/bot-test.log
+          exit ${PIPESTATUS[0]}
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-logs
+          path: |
+            demo-work/stdout.log
+            demo-work/bot-test.log
+            demo-work/server/logs/
+
+  # Settlement mode: the same hall on real terrain (how the ATM10 Aeronautics server uses it).
+  # Three seeds so a mountain, a forest or water at spawn all get a chance to show up.
+  settlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['livingworld', '12345', '-8913412349']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build the settlement on normal terrain and self-test
+        env:
+          TERRAIN: normal
+          SEED: ${{ matrix.seed }}
+        run: ops/demo/build_demo_world.sh settle-work
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: settlement-logs-${{ strategy.job-index }}
+          path: |
+            settle-work/stdout.log
+            settle-work/livingworld-demo-world.zip

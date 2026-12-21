@@ -53,3 +53,7 @@ eula.txt
 secrets/
 *.pem
 *.key
+
+### Demo test tooling ###
+node_modules/
+/demo-work/
