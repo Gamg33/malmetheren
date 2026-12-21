@@ -1,6 +1,6 @@
 # Server pack versions (generated)
 
-Generated 2026-12-19 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
+Generated 2026-12-21 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
 Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layers 0..N started and stopped cleanly in CI.
 
 | Layer | Mod | Version | Side | Mod ids in jar | License | Added because | Boot |
@@ -28,8 +28,8 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 15s / 12s |  |
-| 0..1 | pass | 5 | 21s / 18s |  |
-| 0..2 | pass | 14 | 24s / 18s |  |
-| 0..3 | pass | 16 | 27s / 21s |  |
-| 0..4 | pass | 19 | 27s / 21s |  |
+| 0..0 | pass | 1 | 18s / 15s |  |
+| 0..1 | pass | 5 | 24s / 21s |  |
+| 0..2 | pass | 14 | 27s / 21s |  |
+| 0..3 | pass | 16 | 33s / 24s |  |
+| 0..4 | pass | 19 | 33s / 25s |  |
