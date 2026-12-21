@@ -1176,7 +1176,12 @@ def gen_sweep():
        "execute as @e[type=#lwdemo:hostile,x=-19,y=-64,z=-34,dx=38,dy=400,dz=67] at @s run tp @s ~ -200 ~",
        "# Settlement safe zone (#safe 1): the whole plateau, except mobs our own trials, ambushes and towers summon.",
        "execute if score #safe lwd.data matches 1 as @e[type=#lwdemo:hostile,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192,"
-       "tag=!lwd.siege,tag=!lwd.ambusher,tag=!lwt.foe] at @s run tp @s ~ -200 ~")
+       "tag=!lwd.siege,tag=!lwd.ambusher,tag=!lwt.foe] at @s run function lwdemo:map/void")
+    fn("map/void",
+       "# Moves the mob below the world and removes it there: no loot or XP on the grounds, and gone at once even",
+       "# in a chunk that is not ticking (where void damage would never happen).",
+       "tp @s ~ -200 ~",
+       "kill @s")
     # Spawn-proofing for the open grounds: hostile mobs only spawn at block light 0. An invisible light
     # block (level 15) every 10 blocks keeps every spot of the plateau at light 1 or more.
     lights = [f"execute if block {x} {Y + 1} {z} minecraft:air run setblock {x} {Y + 1} {z} minecraft:light[level=15]"
