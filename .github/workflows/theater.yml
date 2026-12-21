@@ -79,7 +79,7 @@ jobs:
           echo "mods: $(wc -l < "$RUNNER_TEMP/mods.txt")"
           grep -iE 'waterframes|creativecore|watermedia' "$RUNNER_TEMP/mods.txt" | tee "$RUNNER_TEMP/extra.txt"
           grep -qi waterframes "$RUNNER_TEMP/extra.txt"
-          grep -qi creativecore "$RUNNER_TEMP/extra.txt"
+          grep -qi watermedia "$RUNNER_TEMP/extra.txt"
           # which pack version itzg installed
           docker logs atm10a-server 2>&1 | grep -iE 'modpack|ATM10|curseforge' | head -20 | tee "$RUNNER_TEMP/pack.txt"
           sudo find "$SRV/data" -maxdepth 2 -iname '*manifest*' -print -exec sh -c 'head -c 600 "$1"; echo' _ {} \; | tee -a "$RUNNER_TEMP/pack.txt"
