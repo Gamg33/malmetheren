@@ -1,6 +1,6 @@
 # Server pack versions (generated)
 
-Generated 2026-12-19 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
+Generated 2026-12-20 by `ops/pack/inspect_jars.py`. Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
 Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layers 0..N started and stopped cleanly in CI.
 
 | Layer | Mod | Version | Side | Mod ids in jar | License | Added because | Boot |
@@ -23,13 +23,24 @@ Edit `pack/mods.txt`, not this file. Boot column = a dedicated server with layer
 | 4 | [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | 1.21.1-1.3.4 | both | farmersdelight | MIT | listed | pass |
 | 4 | [Serene Seasons](https://modrinth.com/mod/serene-seasons) | 10.1.0.9 | both | sereneseasons | LicenseRef-All-Rights-Reserved | listed | pass |
 | 4 | [GlitchCore](https://modrinth.com/mod/glitchcore) | 2.1.0.2 | both | glitchcore | LicenseRef-All-Rights-Reserved | needed by serene-seasons | pass |
+| 5 | [Ars 'n Spells](https://modrinth.com/mod/ars-n-spells) | 3.3.5 | both | ars_n_spells | LicenseRef-All-Rights-Reserved | listed | pass |
+| 5 | [Ars Nouveau](https://modrinth.com/mod/ars-nouveau) | 5.14.0 | both | ars_nouveau | LicenseRef-All-Rights-Reserved | listed | pass |
+| 5 | [Ars Sable](https://modrinth.com/mod/ars-sable) | 1.3.1 | both | ars_sable | LicenseRef-All-Rights-Reserved | listed | pass |
+| 5 | [Occultism](https://modrinth.com/mod/occultism) | 1.21.1-neoforge-1.228.0 | both | occultism | MIT | listed | pass |
+| 5 | [Modonomicon](https://modrinth.com/mod/modonomicon) | 1.21.1-1.123.4 | both | modonomicon | MIT AND CC-BY-4.0 | needed by occultism | pass |
+| 5 | [SmartBrainLib](https://modrinth.com/mod/smartbrainlib) | 1.16.11 | both | smartbrainlib | MPL-2.0 | needed by occultism | pass |
 
 ## Boot results
 
 | Layers | Result | Mods loaded | Time to Done | Notes |
 |---|---|---|---|---|
-| 0..0 | pass | 1 | 15s / 12s |  |
-| 0..1 | pass | 5 | 21s / 18s |  |
-| 0..2 | pass | 14 | 24s / 18s |  |
-| 0..3 | pass | 16 | 27s / 21s |  |
-| 0..4 | pass | 19 | 27s / 21s |  |
+| 0..0 | pass | 1 | 21s / 15s |  |
+| 0..1 | pass | 5 | 30s / 24s |  |
+| 0..2 | pass | 14 | 33s / 27s |  |
+| 0..3 | pass | 16 | 39s / 27s |  |
+| 0..4 | pass | 19 | 39s / 27s |  |
+| 0..5 | pass | 25 | 39s / 30s |  |
+
+## Resolver problems
+
+- cC0JkO8i: no such Modrinth project (suggestions: none)

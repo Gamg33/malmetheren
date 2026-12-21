@@ -1,6 +1,21 @@
 hash-format = "sha256"
 
 [[files]]
+file = "mods/ars-n-spells.pw.toml"
+hash = "bdc153a6636772ab81ff78a63e7c41a9de4f821a63e02b2ed3317e5dbe377f83"
+metafile = true
+
+[[files]]
+file = "mods/ars-nouveau.pw.toml"
+hash = "ae1b6453c7398ee704bb11888de157b612fb1d3e79eb1f18c9b6d79b7e48e0a9"
+metafile = true
+
+[[files]]
+file = "mods/ars-sable.pw.toml"
+hash = "2175c73b1d107c353dd3af6ade8faa75bec7a351d4363fe4086ef04ff9855b6c"
+metafile = true
+
+[[files]]
 file = "mods/better-combat.pw.toml"
 hash = "438170e7e704a1b8ed67bf0521dc5d77cdeeaabf6f729dba9f8dfdad75330acf"
 metafile = true
@@ -66,6 +81,16 @@ hash = "c0611d8448bc043f372a008a435e14aa238ba8fca52fd1d79634424576ea9e12"
 metafile = true
 
 [[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "6f44c162ccc69ff1ed1af3097f876369c13781434837a9d29d02a33dbf9920ee"
+metafile = true
+
+[[files]]
+file = "mods/occultism.pw.toml"
+hash = "8c23e63e94bb05069e27518d72d9671782892fe284f19a250b825e7bafb9d37f"
+metafile = true
+
+[[files]]
 file = "mods/playeranimator.pw.toml"
 hash = "93284ca7f2f23f0bb76d42b797cabf2aea1914ee9825bec82bf6ffe4c60dda0d"
 metafile = true
@@ -83,6 +108,11 @@ metafile = true
 [[files]]
 file = "mods/serene-seasons.pw.toml"
 hash = "bcaac076ac981463ee57b7469430e5fb7ff99f8e2387681e7ac737ca5d22596b"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "6e7ce9c2aee5bb72d2698eb89035c9b2458d20daa0782e1a03cfba7a6647621e"
 metafile = true
 
 [[files]]
