@@ -84,5 +84,40 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(nbt.dumps(mod.build().to_nbt()), nbt.dumps(mod.build().to_nbt()))
 
 
+class CinemaTests(unittest.TestCase):
+    """The projector command must match the cinema template it is placed into."""
+
+    def test_projector_matches_screen(self):
+        import re
+        mod, s = built("starlight_cinema")
+        fn = os.path.join(HERE, "..", "..", "pack", "datapacks", "livingworld_landmarks", "data", "livingworld",
+                          "function", "theater", "projector.mcfunction")
+        with open(fn) as fh:
+            cmd = [ln for ln in fh.read().splitlines() if ln.startswith("setblock")][0]
+        m = re.match(r"setblock ~(\d+) ~(\d+) ~(\d+) waterframes:projector\[facing=north,attached_face=up\]\{(.*)\} replace$",
+                     cmd)
+        self.assertIsNotNone(m, cmd)
+        pos = tuple(int(v) for v in m.groups()[:3])
+        self.assertEqual(pos, mod.PROJECTOR)
+        tag = dict(re.findall(r"(\w+):(-?[\d.]+)f", m.group(4)))
+        dist = float(tag["projection_distance"])
+        self.assertAlmostEqual(dist, mod.PROJECTION_DISTANCE, places=3)
+        # the projector cell is left empty and stands on the gallery floor
+        self.assertIn(s.name_at(*pos), (None, "air"))
+        self.assertEqual(s.name_at(pos[0], pos[1] - 1, pos[2]), "dark_oak_planks")
+        # picture (centred on the block, WaterFrames DisplayData) covers exactly the white screen blocks
+        x0, x1 = pos[0] + float(tag["min_x"]), pos[0] + float(tag["max_x"])
+        y0, y1 = pos[1] + float(tag["min_y"]), pos[1] + float(tag["max_y"])
+        self.assertEqual((x0, x1 - 1), mod.SCREEN_X)
+        self.assertEqual((y0, y1 - 1), mod.SCREEN_Y)
+        for x in range(mod.SCREEN_X[0], mod.SCREEN_X[1] + 1):
+            for y in range(mod.SCREEN_Y[0], mod.SCREEN_Y[1] + 1):
+                self.assertEqual(s.name_at(x, y, 1), "white_concrete")
+                self.assertIn(s.name_at(x, y, 2), (None, "air"))
+        # image plane sits just in front of the screen face (z=2)
+        plane = pos[2] + 1 - dist
+        self.assertTrue(2.0 < plane < 2.2, plane)
+
+
 if __name__ == "__main__":
     unittest.main()
