@@ -1,9 +1,4 @@
-scoreboard players set #built lwd.data 0
-function lwdemo:map/world
-execute unless score #built lwd.data matches 1 run say [lwdemo] SETUP FAILED: lwdemo:map/world did not run. The datapack is incomplete; rebuild it with tools/demo/build_demo_pack.py.
-execute unless score #built lwd.data matches 1 run return fail
-function lwdemo:flag/reset
-time set day
-forceload remove -48 -144 47 47
-forceload add -16 -128 15 15
-say [lwdemo] setup: build complete
+# Settlement mode carves the plateau first and continues in setup_build; flat worlds build right away.
+execute if score #terrain lwd.data matches 1 run say [lwdemo] setup: carving the settlement plateau
+execute if score #terrain lwd.data matches 1 run return run function lwdemo:map/terrain/row_0
+function lwdemo:setup_build

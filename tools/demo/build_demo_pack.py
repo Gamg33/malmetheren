@@ -1188,6 +1188,7 @@ def gen_setup_admin():
        "difficulty normal",
        "forceload add -48 -144 47 47",
        f"setworldspawn {SPAWN[0]} {SPAWN[1]} {SPAWN[2]} 180",
+       "scoreboard players set #terrain lwd.data 0",
        "scoreboard players set #tries lwd.tmp 0",
        "schedule function lwdemo:setup_wait 20t replace",
        "say [lwdemo] setup: waiting for the build area to load")
@@ -1204,7 +1205,42 @@ def gen_setup_admin():
        "execute if score #tries lwd.tmp matches 120.. run say [lwdemo] SETUP FAILED: build area still not loaded after 120 s",
        "execute if score #tries lwd.tmp matches 120.. run return fail",
        "schedule function lwdemo:setup_wait 20t replace")
+    # Settlement mode: the same hall on real (modded) terrain, e.g. the ATM10 Aeronautics server.
+    # Leaves world-wide gamerules (keepInventory, traders, patrols, insomnia) as the server has them.
+    fn("setup_settlement",
+       "# One-time setup on a normal (non-flat) world: carves a level plateau at x -48..47, z -144..47,",
+       f"# floor at y={FLOOR}, then builds the hall on it. Players spawn in the hall and walk out into the world.",
+       "# Destructive for that area only: everything above the floor there is removed. Run once on a fresh world.",
+       "gamerule commandModificationBlockLimit 100000",
+       "gamerule spawnRadius 0",
+       "forceload add -48 -144 47 47",
+       f"setworldspawn {SPAWN[0]} {SPAWN[1]} {SPAWN[2]} 180",
+       "scoreboard players set #terrain lwd.data 1",
+       "scoreboard players set #tries lwd.tmp 0",
+       "schedule function lwdemo:setup_wait 20t replace",
+       "say [lwdemo] setup: settlement mode, waiting for the build area to load")
+    # The plateau is carved one 16-block row of chunks per call, 5 ticks apart, so no single tick
+    # changes millions of blocks. Each fill stays under commandModificationBlockLimit (16*16*255 = 65280).
+    rows = list(range(-144, 48, 16))
+    for i, z in enumerate(rows):
+        lines = [f"# Plateau row {i + 1}/{len(rows)} (z {z}..{z + 15})."]
+        for x in range(-48, 48, 16):
+            lines += [f"fill {x} {Y} {z} {x + 15} 319 {z + 15} minecraft:air",
+                      f"fill {x} {FLOOR - 8} {z} {x + 15} {FLOOR - 4} {z + 15} minecraft:stone",
+                      f"fill {x} {FLOOR - 3} {z} {x + 15} {FLOOR - 1} {z + 15} minecraft:dirt",
+                      f"fill {x} {FLOOR} {z} {x + 15} {FLOOR} {z + 15} minecraft:grass_block"]
+        nxt = f"schedule function lwdemo:map/terrain/row_{i + 1} 5t replace" if i + 1 < len(rows) else \
+            "schedule function lwdemo:setup_build 5t replace"
+        fn(f"map/terrain/row_{i}", *lines, nxt)
     fn("setup_2",
+       "# Settlement mode carves the plateau first and continues in setup_build; flat worlds build right away.",
+       "execute if score #terrain lwd.data matches 1 run say [lwdemo] setup: carving the settlement plateau",
+       "execute if score #terrain lwd.data matches 1 run return run function lwdemo:map/terrain/row_0",
+       "function lwdemo:setup_build")
+    fn("setup_build",
+       "kill @e[type=minecraft:item,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192]",
+       "execute as @e[type=#lwdemo:hostile,x=-48,y=-64,z=-144,dx=96,dy=400,dz=192] run tp @s ~ -200 ~",
+       "scoreboard players set #terrain lwd.data 0",
        "scoreboard players set #built lwd.data 0",
        "function lwdemo:map/world",
        "execute unless score #built lwd.data matches 1 run say [lwdemo] SETUP FAILED: lwdemo:map/world did not run. The datapack is incomplete; rebuild it with tools/demo/build_demo_pack.py.",
@@ -1263,6 +1299,8 @@ def gen_setup_admin():
         (f"block 0 {HALL['top'] + 18} 0 minecraft:deepslate_tile_slab", "roof ridge"),
         ("score #version lwd.data matches 1..", "data version record"),
         ("score #built lwd.data matches 1", "built flag"),
+        ("block -40 200 -140 minecraft:air", "open sky over the settlement"),
+        (f"block 40 {FLOOR - 2} 40 minecraft:dirt", "solid ground under the settlement"),
     ]
     lines = ["scoreboard players set #fail lwd.tmp 0"]
     for cond, label in checks:

@@ -8,6 +8,7 @@ gamerule doTraderSpawning false
 difficulty normal
 forceload add -48 -144 47 47
 setworldspawn 0 65 26 180
+scoreboard players set #terrain lwd.data 0
 scoreboard players set #tries lwd.tmp 0
 schedule function lwdemo:setup_wait 20t replace
 say [lwdemo] setup: waiting for the build area to load

@@ -2,6 +2,8 @@
 # Build the Hall of Beginnings demo world on a real vanilla 1.21.1 dedicated server and self-test it.
 #
 #   ops/demo/build_demo_world.sh <workdir>
+#   TERRAIN=normal SEED=<seed> ops/demo/build_demo_world.sh <workdir>   settlement mode: normal terrain, the hall is
+#        built on a carved plateau with lwdemo:setup_settlement (how the ATM10 Aeronautics server uses it)
 #
 # Needs: java 21, python3, curl, network access to piston-meta.mojang.com / piston-data.mojang.com.
 # You accept the Minecraft EULA (https://aka.ms/MinecraftEULA) by running this script.
@@ -31,11 +33,21 @@ mkdir -p "$SERVER/world/datapacks/livingworld_demo"
 git -C "$REPO" archive HEAD pack/datapacks/livingworld_demo | tar -x -C "$WORK" 
 cp -r "$WORK/pack/datapacks/livingworld_demo/." "$SERVER/world/datapacks/livingworld_demo/"
 echo "eula=true" > "$SERVER/eula.txt"
+TERRAIN="${TERRAIN:-flat}"
+if [ "$TERRAIN" = normal ]; then
+  SETUP=setup_settlement
+  rm -rf "$SERVER/world/region" "$SERVER/world/level.dat"   # fresh terrain for every seed
+  printf 'level-name=world\nlevel-type=minecraft\\:normal\nlevel-seed=%s\ngenerate-structures=true\n' "${SEED:-}" > "$SERVER/server.properties"
+else
+  SETUP=setup
 cat > "$SERVER/server.properties" <<'PROPS'
 level-name=world
 level-type=minecraft\:flat
 generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:stone","height"\:124},{"block"\:"minecraft\:dirt","height"\:3},{"block"\:"minecraft\:grass_block","height"\:1}],"biome"\:"minecraft\:plains"}
 generate-structures=false
+PROPS
+fi
+cat >> "$SERVER/server.properties" <<'PROPS'
 difficulty=normal
 gamemode=survival
 online-mode=false
@@ -58,8 +70,8 @@ wait_for() { # pattern timeout
   for _ in $(seq 1 "$2"); do grep -q "$1" "$WORK/stdout.log" 2>/dev/null && return 0; kill -0 $PID 2>/dev/null || return 1; sleep 1; done; return 1; }
 wait_for 'Done (' 240 || { cat "$WORK/stdout.log"; echo "server did not start"; exit 1; }
 echo "datapack list" >&3
-echo "function lwdemo:setup" >&3
-wait_for 'setup: build complete' 60 || { echo "setup did not complete"; }
+echo "function lwdemo:$SETUP" >&3
+wait_for 'setup: build complete' 180 || { echo "setup did not complete"; }
 sleep 2
 echo "function lwdemo:test/selftest" >&3
 sleep 2

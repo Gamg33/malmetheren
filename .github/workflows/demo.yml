@@ -56,3 +56,32 @@ jobs:
             demo-work/stdout.log
             demo-work/bot-test.log
             demo-work/server/logs/
+
+  # Settlement mode: the same hall on real terrain (how the ATM10 Aeronautics server uses it).
+  # Three seeds so a mountain, a forest or water at spawn all get a chance to show up.
+  settlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['livingworld', '12345', '-8913412349']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Build the settlement on normal terrain and self-test
+        env:
+          TERRAIN: normal
+          SEED: ${{ matrix.seed }}
+        run: ops/demo/build_demo_world.sh settle-work
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: settlement-logs-${{ strategy.job-index }}
+          path: |
+            settle-work/stdout.log
+            settle-work/livingworld-demo-world.zip

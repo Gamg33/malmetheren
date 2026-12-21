@@ -47,6 +47,12 @@ execute unless score #version lwd.data matches 1.. run scoreboard players add #f
 execute if score #built lwd.data matches 1 run say [lwdemo-selftest] PASS built flag
 execute unless score #built lwd.data matches 1 run say [lwdemo-selftest] FAIL built flag
 execute unless score #built lwd.data matches 1 run scoreboard players add #fail lwd.tmp 1
+execute if block -40 200 -140 minecraft:air run say [lwdemo-selftest] PASS open sky over the settlement
+execute unless block -40 200 -140 minecraft:air run say [lwdemo-selftest] FAIL open sky over the settlement
+execute unless block -40 200 -140 minecraft:air run scoreboard players add #fail lwd.tmp 1
+execute if block 40 62 40 minecraft:dirt run say [lwdemo-selftest] PASS solid ground under the settlement
+execute unless block 40 62 40 minecraft:dirt run say [lwdemo-selftest] FAIL solid ground under the settlement
+execute unless block 40 62 40 minecraft:dirt run scoreboard players add #fail lwd.tmp 1
 execute store result score #n lwd.tmp if entity @e[type=minecraft:armor_stand,tag=lwd.deco]
 execute if score #n lwd.tmp matches 12 run say [lwdemo-selftest] PASS 12 class stands
 execute unless score #n lwd.tmp matches 12 run say [lwdemo-selftest] FAIL expected 12 class stands
