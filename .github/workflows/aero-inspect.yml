@@ -23,7 +23,7 @@ jobs:
           import json,sys
           d=json.load(open(sys.argv[1]))
           for k,v in d.items():
-              if any(s in k for s in ['physics_assembler','propeller','levitite','symmetric_sail','portable_engine','throttle','steering_wheel','honey_glue','envelope.tooltip','swivel','burner']) and ('tooltip' in k or k.startswith('block.') or k.startswith('item.')):
+              if any(s in k for s in ['assembler','propeller','levitite','symmetric_sail','portable_engine','throttle','steering','honey','glue','swivel']) and not k.startswith(('block.','item.')):
                   print(k,'=',v[:300])
           PY
           done
