@@ -88,6 +88,12 @@
       "dependencies": [
         {
           "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
           "project_id": "LNytGWDc",
           "file_name": null,
           "dependency_type": "required"
@@ -95,12 +101,6 @@
         {
           "version_id": null,
           "project_id": "gu7yAYhd",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
-          "project_id": "u6dRKJwZ",
           "file_name": null,
           "dependency_type": "optional"
         }
@@ -137,13 +137,13 @@
         },
         {
           "version_id": null,
-          "project_id": "LNytGWDc",
+          "project_id": "qy8EtCnG",
           "file_name": null,
           "dependency_type": "optional"
         },
         {
           "version_id": null,
-          "project_id": "qy8EtCnG",
+          "project_id": "LNytGWDc",
           "file_name": null,
           "dependency_type": "optional"
         }
@@ -174,13 +174,13 @@
       "dependencies": [
         {
           "version_id": null,
-          "project_id": "gedNE4y2",
+          "project_id": "9s6osm5g",
           "file_name": null,
           "dependency_type": "required"
         },
         {
           "version_id": null,
-          "project_id": "9s6osm5g",
+          "project_id": "gedNE4y2",
           "file_name": null,
           "dependency_type": "required"
         }
@@ -556,229 +556,7 @@
       "serverSide": "required",
       "page": "https://modrinth.com/mod/glitchcore",
       "dependencies": []
-    },
-    {
-      "slug": "ars-n-spells",
-      "title": "Ars 'n Spells",
-      "projectId": "NlMT8pQt",
-      "versionId": "5OeZngO7",
-      "versionNumber": "3.3.5",
-      "versionType": "release",
-      "datePublished": "2026-10-02T04:01:58.881953Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": false,
-      "requiredBy": null,
-      "filename": "ars_n_spells-3.3.5.jar",
-      "url": "https://cdn.modrinth.com/data/NlMT8pQt/versions/5OeZngO7/ars_n_spells-3.3.5.jar",
-      "sha512": "21f27911378853800129de4123b406a1b7dff2993a986f3c944761f059becac55509925f77b8f8ce49502dfc6747b397407454c85b9a339f6c003891d13400e2",
-      "size": 2325760,
-      "license": "LicenseRef-All-Rights-Reserved",
-      "licenseUrl": null,
-      "clientSide": "required",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/ars-n-spells",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "s4OWxYQQ",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
-          "project_id": "TKB6INcv",
-          "file_name": null,
-          "dependency_type": "optional"
-        }
-      ]
-    },
-    {
-      "slug": "ars-nouveau",
-      "title": "Ars Nouveau",
-      "projectId": "TKB6INcv",
-      "versionId": "QdnXYimH",
-      "versionNumber": "5.14.0",
-      "versionType": "release",
-      "datePublished": "2026-11-30T02:07:28.637811Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": false,
-      "requiredBy": null,
-      "filename": "ars_nouveau-1.21.1-5.14.0.jar",
-      "url": "https://cdn.modrinth.com/data/TKB6INcv/versions/QdnXYimH/ars_nouveau-1.21.1-5.14.0.jar",
-      "sha512": "b0b378a1178cd339f0278cce2352a950300738510efb3070b9c91cd3df420948fd35f7c6a0dfec5937cb1f39680bf744b1936928054e130cb99ec670c73bf62a",
-      "size": 19964709,
-      "license": "LicenseRef-All-Rights-Reserved",
-      "licenseUrl": null,
-      "clientSide": "required",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/ars-nouveau",
-      "dependencies": []
-    },
-    {
-      "slug": "ars-sable",
-      "title": "Ars Sable",
-      "projectId": "gmQUWgeV",
-      "versionId": "gkI8tyW1",
-      "versionNumber": "1.3.1",
-      "versionType": "release",
-      "datePublished": "2026-12-01T04:56:59.749692Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": false,
-      "requiredBy": null,
-      "filename": "ars_sable-1.21.1-1.3.1.jar",
-      "url": "https://cdn.modrinth.com/data/gmQUWgeV/versions/gkI8tyW1/ars_sable-1.21.1-1.3.1.jar",
-      "sha512": "833fb737882ecfbb7ea3d5e9ce785ddd4112f22390eb9b9827f7ef225741057dcfd0f8aeb2673a121e4b44d03b4bc4c58e0898afe83f3663317f2b0cc22922f2",
-      "size": 205072,
-      "license": "LicenseRef-All-Rights-Reserved",
-      "licenseUrl": null,
-      "clientSide": "required",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/ars-sable",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "T9PomCSv",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "cC0JkO8i",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "slug": "occultism",
-      "title": "Occultism",
-      "projectId": "sbJh4AZw",
-      "versionId": "fIdAPPpW",
-      "versionNumber": "1.21.1-neoforge-1.228.0",
-      "versionType": "release",
-      "datePublished": "2026-12-06T08:37:07.751223Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": false,
-      "requiredBy": null,
-      "filename": "occultism-1.21.1-neoforge-1.228.0.jar",
-      "url": "https://cdn.modrinth.com/data/sbJh4AZw/versions/fIdAPPpW/occultism-1.21.1-neoforge-1.228.0.jar",
-      "sha512": "6ac69af2ba5d2cb4699d0127eeb10199aa7479c3c2ecc30057c0d0ff10a44f40c4a82faac6606a4423aa6d67ed1960b15d13ad04d7a83053215239b53b91fc48",
-      "size": 6963111,
-      "license": "MIT",
-      "licenseUrl": "https://github.com/klikli-dev/occultism#licensing",
-      "clientSide": "required",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/occultism",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "uOVMgoil",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
-          "project_id": "PuyPazRT",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "u6dRKJwZ",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
-          "project_id": "8BmcQJ2H",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "fRiHVvU7",
-          "file_name": null,
-          "dependency_type": "optional"
-        },
-        {
-          "version_id": null,
-          "project_id": "vvuO3ImH",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "692GClaE",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ]
-    },
-    {
-      "slug": "modonomicon",
-      "title": "Modonomicon",
-      "projectId": "692GClaE",
-      "versionId": "gzucPsJw",
-      "versionNumber": "1.21.1-1.123.4",
-      "versionType": "release",
-      "datePublished": "2026-12-18T14:29:02.053731Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": true,
-      "requiredBy": "occultism",
-      "filename": "modonomicon-1.21.1-neoforge-1.123.4.jar",
-      "url": "https://cdn.modrinth.com/data/692GClaE/versions/gzucPsJw/modonomicon-1.21.1-neoforge-1.123.4.jar",
-      "sha512": "f86aad0ff27726b0f38087ab28236b720ce4b64cba037ac886330aa1760af07b4b7941a73576a26a1bcadbd4453c13d6da8dc301146e1788def615329a2d9fb3",
-      "size": 2434121,
-      "license": "MIT AND CC-BY-4.0",
-      "licenseUrl": "https://github.com/klikli-dev/modonomicon#licensing",
-      "clientSide": "required",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/modonomicon",
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "u6dRKJwZ",
-          "file_name": null,
-          "dependency_type": "optional"
-        }
-      ]
-    },
-    {
-      "slug": "smartbrainlib",
-      "title": "SmartBrainLib",
-      "projectId": "PuyPazRT",
-      "versionId": "O5EpeqI3",
-      "versionNumber": "1.16.11",
-      "versionType": "release",
-      "datePublished": "2025-10-01T20:24:22.902691Z",
-      "how": "newest release",
-      "layer": 5,
-      "side": "both",
-      "auto": true,
-      "requiredBy": "occultism",
-      "filename": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
-      "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/O5EpeqI3/SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
-      "sha512": "bfc76f6fd8c388d01b80601ad1b826f6b3f5ec5ea915e5725af129561e6bc4a10890975e6f6d2a0348d842c13042dcf1a9d0a1574fba76bce60119bee76e2dc2",
-      "size": 391053,
-      "license": "MPL-2.0",
-      "licenseUrl": null,
-      "clientSide": "unsupported",
-      "serverSide": "required",
-      "page": "https://modrinth.com/mod/smartbrainlib",
-      "dependencies": []
     }
   ],
-  "problems": [
-    "cC0JkO8i: no such Modrinth project (suggestions: none)"
-  ]
+  "problems": []
 }
