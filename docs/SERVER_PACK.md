@@ -17,7 +17,6 @@ Before merge, replace `main` with the branch name to test it.
 | 2 | Combat and magic | Iron's Spells 'n Spellbooks, Better Combat, Create Big Cannons |
 | 3 | Terrain and biomes | Terralith |
 | 4 | Food and farming | Farmer's Delight, Serene Seasons |
-| 5 | Magic path (resources without machines) | Ars Nouveau, Ars Sable (Ars on airships), Ars 'n Spells (one shared mana pool with Iron's), Occultism (spirit miners and storage) |
 
 CI (`.github/workflows/pack.yml`) boots a dedicated server with layers 0..0, 0..1, ... and restarts each once,
 so a mod that breaks the server is caught in its own layer.

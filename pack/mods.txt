@@ -26,14 +26,3 @@
 # Layer 4: food and farming
 4  farmers-delight              latest
 4  serene-seasons               latest
-
-# Layer 5: magic path (gather, build and travel without machines)
-#   Ars Nouveau: Starbuncle item logistics, source-powered farms and rituals, magical crafting.
-#   Ars Sable: makes Ars Nouveau work on Aeronautics/Sable ships (Starbuncles, source relays, warp scrolls).
-#   Ars 'n Spells: bridges Ars into Iron's spell wheel; its mana unification setting keeps ONE mana pool
-#     (CLAUDE.md: no second mana authority). Setting still to be verified and set in pack/config.
-#   Occultism: summoned spirits mine ores in a Dimensional Mineshaft, craft and sort storage. No mana bar.
-5  ars-nouveau                  latest
-5  ars-sable                    latest
-5  ars-n-spells                 latest
-5  occultism                    latest
