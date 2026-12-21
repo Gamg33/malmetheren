@@ -13,6 +13,14 @@ Machine-readable copy: `pack/manifest/mods.lock.json`. Last updated 2026-12-17.
 | Veil | `veil` | 4.3.2? | open question | Aeronautics compiles against Veil 4.3.2 and excludes it from Sable's transitive deps. Unknown whether players must install it separately or Sable bundles it. | unknown |
 | Flywheel / Ponder | | 1.0.6 / 1.0.81 | open question | Normally bundled inside Create 6; confirm from the Create jar | |
 
+## ATM10A additions (Starlight Cinema, see docs/THEATER.md)
+
+| Mod | mod id | Version | Status | Evidence | License |
+|---|---|---|---|---|---|
+| WATERFrAMES | `waterframes` | 2.1.23 (NeoForge 1.21.1) | candidate-unverified | Modrinth NEOFORGE-mc1.21.1-v2.1.23 (2026-05-08, adds Sable support); source SrRapero720/waterframes 1.21.1 @ c5269aa: needs `creativecore [2.13.13,2.14)` both sides, `watermedia [3.0.0.17,3.1)` client | All Rights Reserved, modpack use allowed |
+| CreativeCore | `creativecore` | 2.13.59 (CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar) | candidate-unverified | required by WATERFrAMES; ATM10A server boot with it passed (CI run 50847068091) | check |
+| WATERMeDIA | `watermedia` | 3.0.4 | candidate-unverified | Modrinth lists 1.21.1 NeoForge, YouTube support, FFmpeg via WATERMeDIA: Binaries on clients | Defensive Public Source Non-Commercial 1.0.1 |
+
 ## How an entry becomes verified
 1. Download the exact file from Modrinth or CurseForge; record URL, file id, sha512.
 2. Open the jar: read `META-INF/neoforge.mods.toml` and `META-INF/jarjar/metadata.json`; record declared dependency ranges and bundled jars.

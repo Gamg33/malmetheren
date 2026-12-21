@@ -9,7 +9,7 @@ from the server, so everyone in the room sees the same moment of the video.
 | Mod | CurseForge | Version | Side | Why |
 |---|---|---|---|---|
 | WATERFrAMES: Multimedia Displays | `waterframes` | 2.1.23 (NeoForge 1.21.1) | server + client | Projector, TV and frame blocks that play video and image links. 2.1.23 adds Sable (Create Aeronautics) support, so screens also work on airships. |
-| CreativeCore | `creativecore` | see the pin below | server + client | WATERFrAMES' GUI and network library |
+| CreativeCore | `creativecore` | 2.13.59 | server + client | WATERFrAMES' GUI and network library |
 | WATERMeDIA: Multimedia API | `watermedia` | 3.0.4 | client (optional on the server) | Video decoding and YouTube link handling |
 | WATERMeDIA: Binaries | `watermedia-binaries` (check the exact name in the app) | newest | client only | Bundles FFmpeg, which decodes the video on the player's PC |
 

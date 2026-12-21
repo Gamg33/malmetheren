@@ -80,7 +80,10 @@ jobs:
           grep -iE 'waterframes|creativecore|watermedia' "$RUNNER_TEMP/mods.txt" | tee "$RUNNER_TEMP/extra.txt"
           grep -qi waterframes "$RUNNER_TEMP/extra.txt"
           grep -qi creativecore "$RUNNER_TEMP/extra.txt"
-          { echo "### Extra mods"; sed 's/^/- /' "$RUNNER_TEMP/extra.txt"; echo; echo "ATM10A: $(docker logs atm10a-server 2>&1 | grep -oiE 'ATM10AERO[^ ]*|all-the-mods-10-aeronautics[^ ]*' | sort -u | head -3 | tr '\n' ' ')"; } >> "$GITHUB_STEP_SUMMARY"
+          # which pack version itzg installed
+          docker logs atm10a-server 2>&1 | grep -iE 'modpack|ATM10|curseforge' | head -20 | tee "$RUNNER_TEMP/pack.txt"
+          sudo find "$SRV/data" -maxdepth 2 -iname '*manifest*' -print -exec sh -c 'head -c 600 "$1"; echo' _ {} \; | tee -a "$RUNNER_TEMP/pack.txt"
+          { echo "### Extra mods"; sed 's/^/- /' "$RUNNER_TEMP/extra.txt"; echo; echo '```'; cat "$RUNNER_TEMP/pack.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Place the cinema and its projector
         run: |
           rc() { docker exec atm10a-server rcon-cli "$@"; }
