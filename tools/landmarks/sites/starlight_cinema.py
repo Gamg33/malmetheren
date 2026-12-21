@@ -33,9 +33,12 @@ BOOTH_Y = 7              # floor block of the projection gallery (players stand 
 BOOTH_Z = 27             # front edge of the gallery, above the lobby
 
 # Where livingworld:theater/projector puts the WaterFrames projector, relative to the origin.
-# It projects north; a 17 x 9 picture centred on the block lands on the screen face at z=2.
+# It projects north; a 17 x 9 picture centred on the block lands just in front of the screen face (z=2).
+# WaterFrames 3 (DisplayCaps.PROJECTOR growSize) draws a north-facing projection 0.999 further than its box:
+# picture plane z = PROJECTOR.z + 1 - distance - 0.999. Aim for 2.1.
 PROJECTOR = (12, BOOTH_Y + 1, BOOTH_Z)
-PROJECTION_DISTANCE = PROJECTOR[2] - 1 - 0.1  # image plane at z = PROJECTOR.z + 1 - distance = 2.1
+PROJECTOR_GROW = 0.999
+PROJECTION_DISTANCE = round(PROJECTOR[2] + 1 - 2.1 - PROJECTOR_GROW, 1)  # 24.9
 
 
 def row_floor(r):

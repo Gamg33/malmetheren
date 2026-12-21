@@ -114,8 +114,8 @@ class CinemaTests(unittest.TestCase):
                 self.assertEqual(s.name_at(x, y, 1), "white_concrete")
                 self.assertIn(s.name_at(x, y, 2), (None, "air"))
         # image plane sits just in front of the screen face (z=2)
-        plane = pos[2] + 1 - dist
-        self.assertTrue(2.0 < plane < 2.2, plane)
+        plane = pos[2] + 1 - dist - mod.PROJECTOR_GROW
+        self.assertTrue(2.05 < plane < 2.2, plane)
 
 
 if __name__ == "__main__":
