@@ -1,0 +1,1 @@
+$summon minecraft:phantom $(x) 79 $(z) {Tags:["lwd.siege"],PersistenceRequired:1b,ArmorDropChances:[0f,0f,0f,0f],HandDropChances:[0f,0f],Size:0,active_effects:[{id:"minecraft:fire_resistance",amplifier:0b,duration:-1,show_particles:0b}]}

@@ -1,0 +1,7 @@
+tellraw @s ["",{"text":"\n=== Hall of Beginnings ===","color":"gold","bold":true}]
+tellraw @s ["",{"text":"1. ","color":"gray"},"Pick a class at a shrine along the walls (click its sign). Free; your first change is free too."]
+tellraw @s ["",{"text":"2. ","color":"gray"},"You start with 100 Marks. Spend them at the Armory (north-west)."]
+tellraw @s ["",{"text":"3. ","color":"gray"},"No need to mine for everything: sell crops, logs and mob drops at the Exchange (north-east) and buy coal, iron or diamonds."]
+tellraw @s ["",{"text":"4. ","color":"gray"},"When the party is ready, one of you raises the Banner in the centre and carries it north to the Threshold altar. That starts the campaign."]
+tellraw @s ["",{"text":"Class ability: ","color":"gray"},"right-click your Sigil (works in your off hand)."]
+tellraw @s ["",{"text":"[Journal] ","color":"green","clickEvent":{"action":"run_command","value":"/trigger lwd.menu set 2"}},{"text":"[Marks] ","color":"gold","clickEvent":{"action":"run_command","value":"/trigger lwd.menu set 3"}},{"text":"[Classes]","color":"aqua","clickEvent":{"action":"run_command","value":"/trigger lwd.menu set 5"}}]

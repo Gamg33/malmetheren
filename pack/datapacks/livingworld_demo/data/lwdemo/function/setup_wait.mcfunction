@@ -1,0 +1,79 @@
+scoreboard players set #unloaded lwd.tmp 0
+execute unless loaded -48 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -48 65 32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -32 65 32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded -16 65 32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 0 65 32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 16 65 32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -144 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -128 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -112 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -96 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -80 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -64 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -48 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -32 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 -16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 0 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 16 run scoreboard players add #unloaded lwd.tmp 1
+execute unless loaded 32 65 32 run scoreboard players add #unloaded lwd.tmp 1
+scoreboard players add #tries lwd.tmp 1
+execute if score #unloaded lwd.tmp matches 0 run function lwdemo:setup_2
+execute if score #unloaded lwd.tmp matches 0 run return 0
+execute if score #tries lwd.tmp matches 120.. run say [lwdemo] SETUP FAILED: build area still not loaded after 120 s
+execute if score #tries lwd.tmp matches 120.. run return fail
+schedule function lwdemo:setup_wait 20t replace

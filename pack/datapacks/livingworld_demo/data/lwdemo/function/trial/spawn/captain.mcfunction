@@ -1,0 +1,1 @@
+$summon minecraft:vindicator $(x) 65 $(z) {Tags:["lwd.siege"],PersistenceRequired:1b,ArmorDropChances:[0f,0f,0f,0f],HandDropChances:[0f,0f],PatrolLeader:0b,CustomName:'{"text":"Warband Captain","color":"red"}',HandItems:[{id:"minecraft:iron_axe",count:1},{}],attributes:[{id:"minecraft:generic.max_health",base:40d}],Health:40f}
