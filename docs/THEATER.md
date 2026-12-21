@@ -31,6 +31,10 @@ from CurseForge and do not re-host them.
 1. In the CurseForge app, open your **All the Mods 10: Aeronautics** profile and click **Add More Content**.
 2. Search for these and install them: **WATERFrAMES**, **CreativeCore**, **WATERMeDIA: Multimedia API** and
    **WATERMeDIA: Binaries**. Pick the NeoForge 1.21.1 files whose versions match the table above.
+   **Pick the versions by hand.** The app installs the newest WATERFrAMES (3.0.0-alpha), which cannot talk to
+   the server's 2.1.23. The error is "waterframes:active channel missing on the server side". To fix it, open the
+   ⋮ menu on the WATERFrAMES row, choose Change version, and pick `NEOFORGE-mc1.21.1-v2.1.23`. Also install
+   CreativeCore `CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar`, which the alpha does not pull in.
 3. Start the game and join as usual. If a mod is missing or the versions differ, the server tells you which one
    when you connect.
 
