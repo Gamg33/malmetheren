@@ -18,7 +18,7 @@ fi
 
 # Reuse the whitelist and ops from the old server if they exist.
 OLD="$HOME/minecraft-server/.env"
-get_old() { [ -f "$OLD" ] && grep "^$1=" "$OLD" | head -1 | cut -d= -f2- | tr -d "'\""; }
+get_old() { [ -f "$OLD" ] || return 0; grep "^$1=" "$OLD" | head -1 | cut -d= -f2- | tr -d "'\""; }
 WL="$(get_old WHITELIST)"; OPS="$(get_old OPS)"
 
 if [ ! -f "$DIR/.env" ]; then
