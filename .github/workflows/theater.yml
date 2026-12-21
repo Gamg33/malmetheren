@@ -1,0 +1,123 @@
+name: Theater (ATM10A + WaterFrames)
+
+# Installs All the Mods 10: Aeronautics with ops/atm10a/install-atm10a.sh (same as on the home server),
+# including the extra CurseForge mods in its cf-mods list, boots it, places the Starlight Cinema with its
+# WaterFrames projector, restarts, and checks that everything is still there.
+on:
+  push:
+    paths:
+      - ops/atm10a/**
+      - tools/landmarks/**
+      - pack/datapacks/livingworld_landmarks/**
+      - .github/workflows/theater.yml
+  workflow_dispatch:
+    inputs:
+      atm_version:
+        description: ATM10A version to pin (part of the file name, e.g. 0.8.0); empty = newest
+        required: false
+        default: ""
+
+jobs:
+  theater:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SRV: /home/runner/atm10a-server
+      ORIGIN: "2000 150 2000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test the cinema template
+        run: |
+          pip install pillow numpy
+          python3 tools/landmarks/test_landmarks.py CinemaTests
+          python3 tools/landmarks/build.py starlight_cinema
+      - name: Stage the installer folder like the home server copy
+        run: |
+          K="$RUNNER_TEMP/atm10a"; mkdir -p "$K/datapacks"
+          cp ops/atm10a/install-atm10a.sh "$K/"
+          (cd pack/datapacks/livingworld_landmarks && zip -qr "$K/datapacks/livingworld_landmarks_datapack.zip" .)
+          # The installer also lists the demo and towers packs (built in other branches); stand-ins keep the
+          # server's DATAPACKS list valid here.
+          for n in demo towers; do
+            d=$(mktemp -d); printf '{"pack":{"pack_format":48,"description":"CI stand-in"}}\n' > "$d/pack.mcmeta"
+            (cd "$d" && zip -q "$K/datapacks/livingworld_${n}_datapack.zip" pack.mcmeta)
+          done
+          mkdir -p "$SRV" "$HOME/Desktop"
+          cat > "$SRV/.env" <<ENV
+          EULA=TRUE
+          SERVER_PORT=25565
+          MEMORY=9G
+          MEM_LIMIT=13g
+          ATM_VERSION=${{ inputs.atm_version }}
+          OPS=
+          WHITELIST=
+          MAX_PLAYERS=10
+          DIFFICULTY=normal
+          VIEW_DISTANCE=6
+          SIMULATION_DISTANCE=6
+          TZ=Etc/UTC
+          MOTD=CI
+          ENV
+          sed -i 's/^ *//' "$SRV/.env"
+      - name: Run the installer
+        run: bash "$RUNNER_TEMP/atm10a/install-atm10a.sh" < /dev/null
+      - name: First boot
+        run: |
+          cd "$SRV" && docker compose up -d
+          for i in $(seq 1 540); do
+            docker logs atm10a-server 2>&1 | grep -q 'Done (' && break
+            if [ -z "$(docker compose ps -q --status running)" ]; then echo "container stopped"; docker logs --tail 200 atm10a-server; exit 1; fi
+            sleep 10
+          done
+          docker logs atm10a-server 2>&1 | grep 'Done (' || { docker logs --tail 300 atm10a-server; exit 1; }
+      - name: Extra mods present
+        run: |
+          sudo ls "$SRV/data/mods" > "$RUNNER_TEMP/mods.txt"
+          echo "mods: $(wc -l < "$RUNNER_TEMP/mods.txt")"
+          grep -iE 'waterframes|creativecore|watermedia' "$RUNNER_TEMP/mods.txt" | tee "$RUNNER_TEMP/extra.txt"
+          grep -qi waterframes "$RUNNER_TEMP/extra.txt"
+          grep -qi watermedia "$RUNNER_TEMP/extra.txt"
+          # which pack version itzg installed
+          docker logs atm10a-server 2>&1 | grep -iE 'modpack|ATM10|curseforge' | head -20 | tee "$RUNNER_TEMP/pack.txt"
+          sudo find "$SRV/data" -maxdepth 2 -iname '*manifest*' -print -exec sh -c 'head -c 600 "$1"; echo' _ {} \; | tee -a "$RUNNER_TEMP/pack.txt"
+          { echo "### Extra mods"; sed 's/^/- /' "$RUNNER_TEMP/extra.txt"; echo; echo '```'; cat "$RUNNER_TEMP/pack.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Place the cinema and its projector
+        run: |
+          rc() { docker exec atm10a-server rcon-cli "$@"; }
+          read X Y Z <<< "$ORIGIN"
+          rc datapack list enabled
+          rc forceload add $X $Z $((X+24)) $((Z+35))
+          sleep 5
+          rc execute positioned $X $((Y+1)) $Z run function livingworld:theater/place | tee "$RUNNER_TEMP/place.txt"
+          sleep 2
+          ./.github/scripts/check_cinema.sh $X $Y $Z | tee "$RUNNER_TEMP/check1.txt"
+      - name: Restart and check again
+        run: |
+          rc() { docker exec atm10a-server rcon-cli "$@"; }
+          read X Y Z <<< "$ORIGIN"
+          rc save-all flush; sleep 5
+          cd "$SRV" && docker compose restart
+          since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          for i in $(seq 1 360); do docker logs --since "$since" atm10a-server 2>&1 | grep -q 'Done (' && break; sleep 10; done
+          docker logs --since "$since" atm10a-server 2>&1 | grep 'Done ('
+          rc forceload add $X $Z $((X+24)) $((Z+35)); sleep 5
+          cd "$GITHUB_WORKSPACE" && ./.github/scripts/check_cinema.sh $X $Y $Z | tee "$RUNNER_TEMP/check2.txt"
+          { echo "### Cinema checks (after restart)"; echo '```'; cat "$RUNNER_TEMP/check2.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p out
+          docker logs atm10a-server > out/container.log 2>&1 || true
+          sudo cp "$SRV/data/logs/latest.log" out/ 2>/dev/null || true
+          sudo cp "$SRV/docker-compose.yml" "$SRV/extras/cf-mods.txt" out/ 2>/dev/null || true
+          cp "$RUNNER_TEMP"/*.txt out/ 2>/dev/null || true
+          sudo chown -R "$(id -u)" out
+          grep -iE 'waterframes|watermedia|creativecore' out/latest.log | head -60 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theater-logs
+          path: out/
